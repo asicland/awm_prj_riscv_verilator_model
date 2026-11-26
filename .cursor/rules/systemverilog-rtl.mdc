@@ -1,0 +1,42 @@
+---
+description: SystemVerilog RTL and SoC integration conventions
+globs: "{riscv_design,riscv_awm}/**/*.{sv,v,svh,vh}"
+alwaysApply: false
+---
+
+# SystemVerilog / RTL
+
+## Folder roles
+
+- Upstream SoC RTL/TB wrappers: `riscv_design/`
+- AWorldMagic RTL / wrappers: `riscv_awm/`
+- Prefer adding AWorldMagic blocks under `riscv_awm/` and integrating at the wrapper boundary rather than rewriting vendored IP in `riscv_design/ips/`
+
+## SoC integration (`riscv_design/`)
+
+- Top for Verilator: `riscv_design/tb/wrappers/riscv_soc.sv`
+- FPGA pin top: `riscv_design/tb/wrappers/fpga_wrapper/fpga_wrapper.sv`
+- RI5CY ↔ AHB: `riscv_design/tb/wrappers/ri5cy_ahb_wrapper.sv`
+- Prefer edits in wrappers / `riscv_design/ips/utils` over vendored IP cores unless fixing the IP itself
+
+## Memory map (do not break silently)
+
+| Region | Base |
+|--------|------|
+| ROM | `0x1A00_0000` |
+| Debug | `0x1B00_0000` |
+| Verilator dump | `0x1C00_0000` |
+| IRAM | `0x2000_0000` |
+| DRAM | `0x3000_0000` |
+| AHB→APB / GPIO | `0x4000_0000` |
+| UART / Timer / IRQ / Reset | `0x4001_0000` … `0x4004_0000` |
+
+## Design constraints
+
+- Verilator path uses **SystemVerilog UART** (`apb_uart_sv`), not VHDL `apb_uart`
+- AHB converters are simplified (limited burst/split); keep new masters/slaves compatible
+- Out-of-range AHB: `riscv_design/ips/utils/filter_oor.sv` — preserve error reply behavior
+- Avoid duplicate Verilog macros that break Verilator (see `riscv_design/ips/utils/apb_timer`)
+- Match existing style: `logic`, synchronous reset conventions already used in the file
+- Keep FPGA vs Verilator differences gated in wrappers / Makefile file lists, not scattered `#ifdef`s without precedent
+---

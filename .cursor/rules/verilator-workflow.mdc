@@ -1,0 +1,43 @@
+---
+description: Verilator build, run, and C++ testbench conventions (riscv_design)
+globs: riscv_design/Makefile,riscv_design/tb/cpp/**/*.{cpp,h,hpp},riscv_design/tb/inc/**/*,riscv_design/docker-compose.yml,riscv_design/Dockerfile
+alwaysApply: false
+---
+
+# Verilator Workflow (`riscv_design/`)
+
+Build and run on Ubuntu from `riscv_design/` with its root `Makefile`. Do not invent alternate Verilator entry points unless asked.
+
+## Common targets
+
+Run these with cwd = `riscv_design/` (or prefix paths accordingly):
+
+- `make check` / `make install` — toolchain prerequisites
+- `make verilator` or `make all` — build `output_verilator/riscv_soc`
+- `make sw` / `make run` — build/run `sw/hello_world` ELF (VERILAT=1)
+- `make wave` — gtkwave on VCD
+- `make openocd` / `make gdb` — JTAG RBB debug
+
+## Useful variables
+
+- `EN_VCD=1`, `WAVEFORM_VCD=...` — VCD dump (large/slow)
+- `JTAG_BOOT=1`, `JTAG_PORT=8080` — remote bitbang
+- `IRAM_KB_SIZE` / `DRAM_KB_SIZE` — RAM sizing
+- `VERILAT=1` — SW stdout via Verilator dump peripheral (not UART)
+- `TEST_PROG`, `RISCV_TOOLCHAIN` (default `riscv-none-embed`)
+
+## C++ TB notes
+
+- Main harness: `riscv_design/tb/cpp/testbench.cpp`
+- ELF load into IRAM/DRAM; optional JTAG RBB in `riscv_design/tb/cpp/jtag_rbb.cpp`
+- Keep Verilator API usage compatible with project’s Verilator version (README: 4.018+)
+- Prefer Makefile flags over hard-coding sim options in C++
+
+## Minimal rebuild example
+
+```bash
+cd riscv_design
+make EN_VCD=1 all WAVEFORM_VCD=output_verilator/dumpfile.vcd
+./output_verilator/riscv_soc sw/hello_world/output/hello_world.elf
+```
+---

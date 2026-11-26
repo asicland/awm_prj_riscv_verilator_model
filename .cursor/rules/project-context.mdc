@@ -1,0 +1,67 @@
+---
+description: Workspace folder map, AWorldMagic related projects, Ubuntu build host
+alwaysApply: true
+---
+
+# Project Context
+
+이 워크스페이스는 AWorldMagic용 RISC-V 작업용이다. upstream Verilator SoC 모델 위에 AWorldMagic 산출물을 둔다.
+
+## Workspace folders
+
+| Folder | Role |
+|--------|------|
+| `riscv_awm/` | **AWorldMagic** — IP-XACT XML (component, design, busDef/absDef 등) 및 파생 작업 |
+| `riscv_design/` | **Upstream design** — [aignacio/riscv_verilator_model](https://github.com/aignacio/riscv_verilator_model) (README `#verilator`) |
+
+- `@riscv_awm` = AWorldMagic, `@riscv_design` = upstream Verilator SoC 소스.
+- 경로를 섞지 않는다. upstream RTL/TB/SW/Makefile은 `riscv_design/`, AWorldMagic 변경은 `riscv_awm/` (upstream 수정이 명시된 경우만 `riscv_design/`).
+- 가능하면 `riscv_awm/` 오버레이·래퍼로 확장하고, upstream 수정이 아니면 `riscv_design/` 대량 포크를 피한다.
+- 변경은 해당 폴더에 둔다. 예: IP-XACT/레지스터 맵 XML → `riscv_awm`, 그에 대응하는 upstream 패치가 필요할 때만 `riscv_design`.
+
+## 관련 경로 (이 저장소 밖)
+
+참고용 AWorldMagic 프로젝트 (현재):
+
+| 이름 | 경로 |
+|------|------|
+| `roa-project` | `C:\AsicLand\gitdev\awm-project\roa` |
+| `edgeai-project` | `C:\AsicLand\gitdev\awm-project\edgeai` (IP-XACT 본문: `EdgeAIProject/`) |
+
+앱·시드 데이터:
+
+- AWorldMagic 앱 소스: `C:\AsicLand\gitlab\al_sw_tools\AWorldMagic`
+- AWorldMagic 데이터 모음: `C:\AsicLand\gitlab\al_sw_tools\AWorldMagicData`
+
+앱 동작·시드·기존 AWM 관례 확인이 필요할 때만 위 경로를 **읽기**한다. 그 트리로 파일을 옮기거나, 그 변경을 이 프로젝트 작업으로 합치지 않는다. 저장소 밖 변경은 `outside-project-files.mdc`를 따른다.
+
+## Environment
+
+- Build/run host: **Ubuntu 22** (Verilator, make, riscv toolchain, gtkwave).
+- Editing: Windows Cursor via **Samba**. Prefer LF; respect `.editorconfig` (`riscv_design/.editorconfig` when present).
+- Windows-native Verilator/gcc를 가정하지 않는다. 빌드/실행 명령은 Ubuntu 호스트 기준, cwd는 보통 `riscv_design/`.
+- 리눅스 서버 절대경로(`/home/...`)는 이 Windows PC에서 열 수 없다. 사본이 워크스페이스에 없으면 사용자에게 묻는다.
+
+## `riscv_design/` layout (upstream)
+
+- `ips/` — third-party RTL (riscv, dbg, AHB/APB, uart_sv, common_cells, …)
+- `tb/wrappers/` — SoC top (`riscv_soc.sv`), CPU AHB wrapper, FPGA wrapper
+- `tb/cpp/` — Verilator C++ testbench (`testbench.cpp`, JTAG RBB)
+- `sw/` — firmware (`hello_world`, `boot_rom`, `common` API)
+- `fpga/` — Vivado TCL / constraints
+- `Makefile` — primary Verilator + FPGA entry point
+
+## Plan / Git
+
+- Plan 위치·이름·Created/Last Modified: `plan-file.mdc`
+- 커밋 영어 메시지: `git-commit-message.mdc`
+- 관련 plan을 같은 커밋에 stage: `git-commit-include-plan.mdc`
+- commit(+push) 뒤 한글 당일 기록: `git-commit-daily-work.mdc`
+- component/busDef/absDef 지칭·생성: `vlnv-reference.mdc`, `bus-abs-def.mdc`
+
+## References
+
+- Verilator usage: `riscv_design/README.md` `#verilator`
+- Verilator binary flow: https://verilator.org/guide/latest/example_binary.html
+- Prefer SV UART (`riscv_design/ips/apb_uart_sv`) over VHDL UART for simulation
+---

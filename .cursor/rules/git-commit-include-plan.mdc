@@ -1,0 +1,31 @@
+---
+description: git commit 시 이번 작업의 plan 파일을 같은 커밋에 stage한다
+alwaysApply: true
+---
+
+# Git commit includes the plan file
+
+에이전트가 **git commit**할 때, 커밋 메시지에 적는 `.cursor/plans/` 파일은 **그 커밋의 트리에도 있어야** 한다. 경로를 본문에만 적고 `git add`하지 않으면 규칙 위반이다.
+
+메시지 형식은 `git-commit-message.mdc`. 파일명·월 폴더는 `plan-file.mdc`.
+
+## Stage
+
+`git status`에서 `.cursor/plans/`를 확인하고, 이번 작업으로 만들거나 고친 plan만 코드와 **같은 커밋**에 넣는다.
+
+- 포함: 이번 작업에서 만들거나 고친 `{YYYY-MM}/{YYMMDDHHmm}_{slug}.plan.md`
+- 루트 UUID plan은 위 이름으로 옮긴 뒤 stage
+- 제외: 따르기만 한 plan, 다른 주제, `~$` 임시 파일
+
+## 커밋 전 확인
+
+1. `git diff --cached --name-only`에 메시지에 적을 **각 plan 파일 경로**가 있는지 본다.
+2. 없으면 `git commit`하지 말고 stage한 뒤 커밋한다.
+3. 커밋 후 `git show --stat --oneline HEAD`에 그 plan 경로가 있는지 확인한다.
+
+## 메시지
+
+- 맞음: `.cursor/plans/2026-11/2611261210_riscv-awm-bootstrap.plan.md`
+- 틀림: `.cursor/plans/2026-11/` 만 적기
+- 틀림: 본문에 plan 경로가 있는데 그 파일이 커밋에 없음
+---

@@ -1,0 +1,74 @@
+---
+description: git commit 시 상세한 영어 커밋 메시지 작성 규칙
+alwaysApply: true
+---
+
+# Git Commit Messages (English, detailed)
+
+에이전트가 **git commit**을 수행할 때 커밋 메시지는 **영어**로, **상세하게** 작성한다.
+
+## Language
+
+- Subject and body: **English only**
+- Do not write commit messages in Korean
+
+## Structure
+
+Use a multi-line message (HEREDOC / here-string), not a one-line summary only.
+
+한 커밋에 서로 다른 목적이 섞이면 커밋을 나눈다.
+
+```
+<Subject line: imperative, ~50–72 chars, why-focused>
+
+<body>
+```
+
+### Subject
+
+- Imperative mood: `Add`, `Fix`, `Update`, `Remove`
+- Focus on **why** / user-visible outcome when possible
+- No trailing period on the subject
+
+### Body (required when the change is non-trivial)
+
+1. **Motivation** — why this change was needed
+2. **What changed** — main folders (`riscv_awm`, `riscv_design`, rules, …) or behavior
+3. **How / approach** — important design choices
+4. **Scope / non-goals** — what was intentionally left unchanged
+5. **Plans** — each plan file this commit creates or modifies, as **full path including filename**. Plans only followed (not edited) are omitted.
+
+Skip a long body only for truly trivial one-file typos.
+
+## Examples
+
+**Good:**
+
+```
+Document riscv_awm vs riscv_design workspace layout
+
+Agents mixed AWorldMagic overlays with upstream Verilator paths.
+Clarify folder roles and point at roa/edgeai reference projects.
+Related plans:
+.cursor/plans/2026-11/2611261210_riscv-awm-bootstrap.plan.md
+```
+
+**Bad:**
+
+```
+커서 룰 수정
+```
+
+```
+update rules
+```
+
+## Checklist
+
+1. User asked for commit (do not commit unprompted)
+2. Stage related code + related `.cursor/plans/` per `git-commit-include-plan.mdc`
+3. Message in **English**, subject + **detailed body**
+4. If plans are in the commit, name each as `.cursor/plans/{YYYY-MM}/{file}.plan.md`
+5. Follow repo safety rules (no force push, no amend unless requested)
+6. Do not stage `doc/work-history/`. After commit (and push when requested) succeed, add the Korean daily entry (`git-commit-daily-work.mdc`). Leave the daily file unstaged.
+---
