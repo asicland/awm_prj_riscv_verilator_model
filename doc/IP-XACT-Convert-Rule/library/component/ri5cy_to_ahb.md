@@ -1,8 +1,12 @@
 # `ri5cy_to_ahb`
 
-flat component. VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. `chip` `riscv_soc` 인스턴스 `debug_unit_ahb_master`.
+flat component. VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. component는 하나다.
 
-`platform` `riscv_cpu` 안의 `instr_ahb`, `data_ahb`는 이 component가 아니다. 그 둘은 platform fileSet에 남긴다.
+| 인스턴스 | design |
+|---|---|
+| `debug_unit_ahb_master` | `chip` `riscv_soc` |
+| `instr_ahb` | `platform` `ri5cy_ahb_wrapper` |
+| `data_ahb` | `platform` `ri5cy_ahb_wrapper` |
 
 | 파라미터 | 기본값 | design 값 |
 |---|---|---|

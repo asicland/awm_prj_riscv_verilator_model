@@ -39,7 +39,7 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 `instr_ram`과 `data_ram`은 component가 하나다. flat 포트와 Verilog는 [library/component](../../library/component)다.
 
-`riscv_cpu`의 안쪽 `riscv_core`, `ri5cy_to_ahb` 두 개, `filter_oor` 두 개는 이 design의 인스턴스가 아니다. platform fileSet에 둔다.
+`riscv_cpu`의 안쪽 `riscv_core_i`, `instr_ahb`, `data_ahb`, `ahb_instr_filter`, `ahb_data_filter`는 이 design의 인스턴스가 아니다. `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`에 둔다.
 
 ## 경계 포트
 

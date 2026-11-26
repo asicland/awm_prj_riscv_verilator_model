@@ -146,7 +146,7 @@ debug 모듈과 AHB 변환기 사이다. AHB가 아니다.
 | absDef | `aignacio:if_wire:ri5cy_mem_master:1.0` |
 | absDef | `aignacio:if_wire:ri5cy_mem_slave:1.0` |
 
-`ri5cy_mem_master`는 `i_dm_top`의 master 포트와 `ri5cy_to_ahb` 사이다. requester가 master다.
+`ri5cy_mem_master`는 requester가 master다. `i_dm_top`의 master 포트와 `debug_unit_ahb_master`, 그리고 `riscv_core_i`의 `instr`·`data`와 `instr_ahb`·`data_ahb`가 이 absDef다.
 
 | logical | 폭 | master 방향 |
 |---|---|---|

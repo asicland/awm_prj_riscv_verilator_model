@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>aignacio</ipxact:vendor>
+	<ipxact:library>platform</ipxact:library>
+	<ipxact:name>ri5cy_ahb_wrapper.design</ipxact:name>
+	<ipxact:version>1.0</ipxact:version>
+	<ipxact:componentInstances>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>riscv_core_i</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="riscv_core" version="1.0"/>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>instr_ahb</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="ri5cy_to_ahb" version="1.0"/>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>data_ahb</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="ri5cy_to_ahb" version="1.0"/>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>ahb_instr_filter</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="filter_oor" version="1.0"/>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>ahb_data_filter</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="filter_oor" version="1.0"/>
+		</ipxact:componentInstance>
+	</ipxact:componentInstances>
+	<ipxact:interconnections>
+		<ipxact:interconnection>
+			<ipxact:name>clk</ipxact:name>
+			<ipxact:hierInterface busRef="clk"/>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="clk"/>
+			<ipxact:activeInterface componentRef="instr_ahb" busRef="clk"/>
+			<ipxact:activeInterface componentRef="data_ahb" busRef="clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>rst</ipxact:name>
+			<ipxact:hierInterface busRef="rst"/>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="rst"/>
+			<ipxact:activeInterface componentRef="instr_ahb" busRef="rst"/>
+			<ipxact:activeInterface componentRef="data_ahb" busRef="rst"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>instr_mem</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="instr"/>
+			<ipxact:activeInterface componentRef="instr_ahb" busRef="mem"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>data_mem</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="data"/>
+			<ipxact:activeInterface componentRef="data_ahb" busRef="mem"/>
+		</ipxact:interconnection>
+	</ipxact:interconnections>
+	<ipxact:adHocConnections>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hsel_to_filter</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hsel_o">
+				</ipxact:internalPortReference>
+				<ipxact:internalPortReference componentRef="ahb_instr_filter" portRef="input_sel_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hsel_from_filter</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="ahb_instr_filter" portRef="valid_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hsel_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_haddr</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="haddr_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_haddr_o">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="ahb_instr_filter" portRef="addr_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hwdata_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hwdata_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hwdata_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hwrite_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hwrite_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hwrite_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hsize_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hsize_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hsize_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hburst_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hburst_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hburst_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hprot_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hprot_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hprot_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_htrans_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="htrans_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_htrans_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hmastlock_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hmastlock_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hmastlock_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hready_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hready_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="instr_hready_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hrdata_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="instr_hrdata_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hrdata_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hreadyout_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="instr_hreadyout_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hreadyout_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_hresp_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="instr_hresp_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hresp_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hsel_to_filter</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hsel_o">
+				</ipxact:internalPortReference>
+				<ipxact:internalPortReference componentRef="ahb_data_filter" portRef="input_sel_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hsel_from_filter</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="ahb_data_filter" portRef="valid_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hsel_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_haddr</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="haddr_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_haddr_o">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="ahb_data_filter" portRef="addr_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hwdata_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hwdata_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hwdata_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hwrite_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hwrite_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hwrite_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hsize_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hsize_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hsize_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hburst_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hburst_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hburst_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hprot_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hprot_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hprot_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_htrans_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="htrans_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_htrans_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hmastlock_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hmastlock_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hmastlock_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hready_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hready_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="data_hready_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hrdata_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="data_hrdata_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hrdata_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hreadyout_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="data_hreadyout_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hreadyout_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>data_hresp_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="data_hresp_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="data_ahb" portRef="hresp_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_we</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="we_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+			<ipxact:tiedValue>0</ipxact:tiedValue>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_be</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="be_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+			<ipxact:tiedValue>0xF</ipxact:tiedValue>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>instr_wdata</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="instr_ahb" portRef="wdata_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+			<ipxact:tiedValue>0</ipxact:tiedValue>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>clk_en_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="clk_en_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="clock_en_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>boot_addr_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="boot_addr_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="boot_addr_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>core_id_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="core_id_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="core_id_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>cluster_id_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="cluster_id_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="cluster_id_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>fetch_enable_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="fetch_enable_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="fetch_enable_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>debug_req_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="debug_req_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="debug_req_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>irq_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="irq_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>irq_id_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="irq_id_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_id_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>irq_sec_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="irq_sec_i">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_sec_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>core_busy_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="core_busy_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="core_busy_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>sec_lvl_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="sec_lvl_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="sec_lvl_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>irq_ack_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_ack_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="irq_ack_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>irq_id_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_id_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="irq_id_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_req_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_req_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_req_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_ready_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_ready_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_ready_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_gnt_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_gnt_i">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_gnt_i">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_operands_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_operands_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_operands_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_op_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_op_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_op_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_flags_o</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_flags_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_flags_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_valid_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_valid_i">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_valid_i">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_result_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_result_i">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_result_i">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apu_master_flags_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="apu_master_flags_i">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="apu_master_flags_i">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>fregfile_disable_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="fregfile_disable_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+			<ipxact:tiedValue>0</ipxact:tiedValue>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>test_en_i</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="test_en_i">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+			<ipxact:tiedValue>0</ipxact:tiedValue>
+		</ipxact:adHocConnection>
+	</ipxact:adHocConnections>
+	<ipxact:description>RI5CY AHB platform design. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. HSEL is ad-hoc through filter_oor, so AHB is not an interconnection. Instruction we, be, and wdata are tied. error_o and ext_perf_counters_i are open. apu_master_type_o is omitted because WAPUTYPE is 0. Active-low core_rstn.</ipxact:description>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:design>

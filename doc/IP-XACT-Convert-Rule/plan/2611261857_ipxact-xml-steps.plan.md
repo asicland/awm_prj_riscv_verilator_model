@@ -79,13 +79,21 @@ absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-ge
 
 입력은 [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md)다.
 
-component `aignacio:platform:ri5cy_ahb_wrapper:1.0`을 만든다. view는 `rtl`이고 fileSet에 `ri5cy_ahb_wrapper.sv`, `SRC_RI5CY`, `COMMON_CELLS`, `SRC_FPNEW`를 둔다. `ips/riscv/tb/**`와 `register_file_test_wrap.sv`는 뺀다.
+한 폴더에 세 파일이다.
+
+- component `aignacio:platform:ri5cy_ahb_wrapper:1.0`
+- design `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`
+- designConfig `aignacio:platform:ri5cy_ahb_wrapper.designcfg:1.0`
+
+view 이름은 `hierarchy`다. leaf fileSet은 없다. `ri5cy_ahb_wrapper.sv`는 fileSet에 넣지 않는다.
+
+인스턴스 다섯 개다. `riscv_core_i`는 `aignacio:ip:riscv_core:1.0`이다. `instr_ahb`와 `data_ahb`는 `aignacio:ip:ri5cy_to_ahb:1.0`이다. `ahb_instr_filter`와 `ahb_data_filter`는 `aignacio:ip:filter_oor:1.0`이다. `SRC_RI5CY`, `COMMON_CELLS`, `SRC_FPNEW`에서 `ips/riscv/tb/**`와 `register_file_test_wrap.sv`를 뺀 파일은 `riscv_core` fileSet이다. 파이프라인 스테이지는 component로 쪼개지 않는다.
 
 ### 3.1 interconnection
 
-안쪽 `riscv_core`, `ri5cy_to_ahb`, `filter_oor`는 component가 아니다. platform design의 `componentInstance`로 두지 않는다. 그 문서가 design XML을 만들지 않는다고 적은 이유다.
+인스턴스 사이 연결과 경계 portMap은 [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md)다. `HSEL`은 `filter_oor`가 가르므로 AHB interconnection에서 빼고 ad-hoc로 둔다. 명령 메모리의 `we`, `be`, `wdata`는 `instr_ahb`의 상수다.
 
-이 단계에서 수행하는 연결은 경계 버스의 portMap이다.
+경계 버스는 다음이다.
 
 | 인터페이스 | role | 버스 |
 |---|---|---|
@@ -136,7 +144,7 @@ hier 버스는 `riscv_soc.md`의 경계 표다. `core_clk`와 `periph_clk`는 �
 
 - `rvm_design/` 수정
 - 이미 있는 클록, 리셋, `wire_mosi` XML을 다시 만들기
-- RI5CY 파이프라인, `filter_oor`, IRQ 인코더를 새 component로 쪼개기
+- RI5CY 파이프라인 스테이지와 IRQ 인코더를 새 component로 쪼개기
 - vendor `amba.com`, `arm.com`, version `roa`
 - Kactus2 좌표
 - 문서에 없는 레지스터 비트 필드

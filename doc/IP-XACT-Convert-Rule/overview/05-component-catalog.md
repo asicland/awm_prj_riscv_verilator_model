@@ -14,7 +14,7 @@ leaf는 `aignacio:ip:<module>:1.0`이다. 계층은 `aignacio:platform:riscv_soc
 
 ## `ri5cy_ahb_wrapper`
 
-VLNV `aignacio:ip:ri5cy_ahb_wrapper:1.0`. 인스턴스 `riscv_cpu`.
+VLNV `aignacio:platform:ri5cy_ahb_wrapper:1.0`. 인스턴스 `riscv_cpu`.
 
 | 버스 이름 | 방향 | abstraction | 물리 포트 |
 |---|---|---|---|
@@ -27,12 +27,30 @@ AHB 물리 이름은 `instr_hsel_o`, `instr_haddr_o`, `instr_hwdata_o`, `instr_h
 
 버스로 묶지 않는 포트: `clk_en_i`, `boot_addr_i[31:0]`, `core_id_i[3:0]`, `cluster_id_i[5:0]`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, `debug_req_i`, `sec_lvl_o`, `irq_i`, `irq_id_i[4:0]`, `irq_ack_o`, `irq_id_o[4:0]`, `irq_sec_i`, APU 포트 전부.
 
-fileSet은 `Makefile`의 `SRC_RI5CY`, `COMMON_CELLS`, `SRC_FPNEW`에서 다음을 뺀 파일과 `tb/wrappers/ri5cy_ahb_wrapper.sv`다.
+이 component의 view는 `hierarchy`이고 design은 `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`이다. leaf용 fileSet은 없다. 인스턴스는 `riscv_core_i`, `instr_ahb`, `data_ahb`, `ahb_instr_filter`, `ahb_data_filter`다. 연결과 파라미터는 [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md)다.
 
-- `ips/riscv/tb/**`
-- `ips/riscv/rtl/register_file_test_wrap.sv`
+## `riscv_core`
 
-파라미터는 래퍼 포트 목록의 기본값을 적는다. `riscv_soc`가 넘기는 값은 `` `AHB_HADDR_SIZE `` 등 `config_soc.v`와 `config_ri5cy.v`의 값이다. `` `define ``을 숫자로 바꿀 때는 그 헤더를 읽고, 없는 값은 비운다.
+VLNV `aignacio:ip:riscv_core:1.0`. 인스턴스 `riscv_core_i`.
+
+| 버스 | 방향 | 물리 |
+|---|---|---|
+| `clk` | slave, `wire_1ch` | `clk_i` |
+| `rst` | slave, `wire:hw` | `rst_ni` |
+| `instr` | master, `ri5cy_mem_master` | `instr_req_o`, `instr_addr_o`, `instr_gnt_i`, `instr_rvalid_i`, `instr_rdata_i` |
+| `data` | master, `ri5cy_mem_master` | `data_req_o`, `data_we_o`, `data_be_o`, `data_addr_o`, `data_wdata_o`, `data_gnt_i`, `data_rvalid_i`, `data_rdata_i` |
+
+명령 포트에는 `we`, `be`, `wdata`가 없다. 파이프라인 스테이지는 이 fileSet에 남긴다.
+
+fileSet은 `Makefile`의 `SRC_RI5CY`, `COMMON_CELLS`, `SRC_FPNEW`에서 `ips/riscv/tb/**`와 `ips/riscv/rtl/register_file_test_wrap.sv`를 뺀 것이다.
+
+## `filter_oor`
+
+VLNV `aignacio:ip:filter_oor:1.0`. 인스턴스 `ahb_instr_filter`, `ahb_data_filter`. component는 하나다. `riscv_soc`의 직접 인스턴스가 아니다.
+
+버스 인터페이스는 없다. `addr_i[31:0]`, `input_sel_i`, `valid_o`, `error_o`는 ad-hoc다.
+
+fileSet: `ips/utils/filter_oor.sv`. `tb/inc/config_soc.v`는 include다.
 
 ## `dmi_jtag`
 
@@ -78,7 +96,7 @@ fileSet: `ips/common_cells/src/rstgen.sv`만. `ips/fpnew` 아래 사본은 넣�
 
 ## `ri5cy_to_ahb`
 
-VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. 인스턴스 `debug_unit_ahb_master`.
+VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. 인스턴스 `debug_unit_ahb_master`, `instr_ahb`, `data_ahb`. component는 하나다.
 
 | 버스 | 방향 |
 |---|---|

@@ -547,7 +547,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>RI5CY memory slave to AHB master. Used as debug_unit_ahb_master. The platform instr_ahb and data_ahb instances are not this component. Active-low rstn.</ipxact:description>
+	<ipxact:description>RI5CY memory slave to AHB master. Instances are debug_unit_ahb_master, instr_ahb, and data_ahb. Active-low rstn.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="AHB_ADDR_WIDTH" resolve="user" type="longint">
 			<ipxact:name>AHB_ADDR_WIDTH</ipxact:name>

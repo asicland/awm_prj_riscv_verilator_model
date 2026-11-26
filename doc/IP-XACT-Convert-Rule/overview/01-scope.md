@@ -18,7 +18,7 @@
 
 `rvm_design/tb/wrappers/riscv_soc.sv`에 인스턴스된 블록과, 그 블록이 실제로 연결하는 버스다.
 
-- RI5CY를 감싼 `ri5cy_ahb_wrapper` 한 개. 파이프라인 스테이지는 별도 component로 쪼개지 않는다.
+- RI5CY를 감싼 `ri5cy_ahb_wrapper` 한 개. 그 안은 `riscv_core`, `ri5cy_to_ahb` 두 개, `filter_oor` 두 개다. 파이프라인 스테이지는 별도 component로 쪼개지 않는다.
 - JTAG debug (`dmi_jtag`, `dm_top`)와 AHB 변환기 (`ri5cy_to_ahb`, `ahb_to_ri5cy`). `tb/inc/config_soc.v`가 `USE_RI5CY`와 `USE_RI5CY_JTAG`를 정의한다.
 - AHB interconnect, ROM, IRAM, DRAM, Verilator dump slave, AHB–APB bridge, APB mux.
 - APB slave 다섯 개: GPIO, SystemVerilog UART, timer, event unit, reset control.
@@ -32,8 +32,8 @@
 |---|---|
 | `tb/wrappers/fpga_wrapper/fpga_wrapper.sv` (`artix_wrapper`) | FPGA 전용. MMCM으로 `core_clk`와 `periph_clk`를 나누고 `USE_SAME_CLOCK_CORE_PERIPH`를 0으로 넘긴다. 다음 단계 |
 | `ips/apb_uart/` VHDL `apb_uart` | FPGA 전용. Verilator는 `ifdef VERILATOR` 안에서 `apb_uart_sv`를 쓴다 |
-| `ips/utils/filter_oor.sv` | 파일은 있으나 `riscv_soc`에 인스턴스가 없다 |
-| `ips/riscv/rtl/` 내부 모듈 | `ri5cy_ahb_wrapper`의 fileSet으로만 포함한다 |
+| `ips/utils/filter_oor.sv`를 `riscv_soc` 직접 인스턴스로 두기 | `chip`에는 인스턴스가 없다. `aignacio:ip:filter_oor:1.0`은 platform design의 `ahb_instr_filter`, `ahb_data_filter`다 |
+| `ips/riscv/rtl/` 파이프라인 모듈을 component로 쪼개기 | `aignacio:ip:riscv_core:1.0`의 fileSet으로만 포함한다 |
 | `tb/cpp/`, `sw/`, `fpga/` | 시뮬레이션 하네스, 펌웨어, Vivado 스크립트 |
 | ROA의 CMU, pad, SFR, `amba.com` 라이브러리 | 이 SoC에 대응 블록이 없다. XML을 가져오지 않는다 |
 | Kactus2 좌표, `kactus2:portPosition` | 연결 정보가 아니다 |

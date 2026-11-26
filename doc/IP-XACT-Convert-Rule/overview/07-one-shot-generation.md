@@ -61,7 +61,7 @@ logical 폭과 방향은 카탈로그와 같아야 한다.
 - `aignacio:platform:riscv_soc.design:1.0`
 - `aignacio:platform:riscv_soc.designcfg:1.0`
 
-design의 인스턴스 집합은 [06-design-connections.md](06-design-connections.md)와 같아야 한다. `artix_wrapper`, VHDL UART, `filter_oor`가 있으면 실패다.
+`chip` design의 인스턴스 집합은 [06-design-connections.md](06-design-connections.md)와 같아야 한다. `artix_wrapper`, VHDL UART, `filter_oor`가 그 design에 있으면 실패다. `filter_oor`는 `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`의 `ahb_instr_filter`, `ahb_data_filter`다.
 
 ## 5. 생성 뒤 검사
 
@@ -71,13 +71,15 @@ XML을 만든 뒤 다음을 센다. 설명을 고쳐서 숫자를 맞추지 않�
 |---|---|
 | 새로 만든 busDef 파일 | 5. 공통 `asicland:if_*`는 다시 세지 않는다 |
 | 새로 만든 absDef 파일 | 6 |
-| `library/.../ip/` component | 17. SRAM 모듈은 component 1개 |
+| `library/.../ip/` component | 19. SRAM 모듈은 component 1개. `riscv_core`와 `filter_oor`를 포함한다 |
 | design 인스턴스 | 18. CPU, JTAG, DM, rstgen, AHB 변환 2, interconnect, ROM, dump, SRAM 2, bridge, mux, GPIO, UART, timer, event, rst_ctrl |
 | AHB master interconnection | 3 |
 | AHB slave interconnection | 6 |
 | APB decode interconnection | 브리지–mux 1, mux–슬레이브 5 |
 | `periph_clk`에 연결된 인스턴스 | 0 |
-| VHDL 파일, `filter_oor`, `fpga_wrapper` | 0 |
+| VHDL 파일, `fpga_wrapper` | 0 |
+| `chip` design 안의 `filter_oor` 인스턴스 | 0 |
+| `ips/utils/filter_oor.sv`를 fileSet으로 가진 component | `aignacio:ip:filter_oor:1.0` 하나 |
 | Kactus2 좌표 요소 | 0 |
 
 추가로 주소 여섯 개와 APB 다섯 개의 베이스, 끝, 마스크가 [03-soc-inventory.md](03-soc-inventory.md)와 같은지 본다.

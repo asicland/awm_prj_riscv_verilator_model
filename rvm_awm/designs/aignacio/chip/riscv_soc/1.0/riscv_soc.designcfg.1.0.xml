@@ -7,7 +7,7 @@
 	<ipxact:designRef vendor="aignacio" library="chip" name="riscv_soc.design" version="1.0"/>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>riscv_cpu</ipxact:instanceName>
-		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:viewName>hierarchy</ipxact:viewName>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>i_dmi_jtag</ipxact:instanceName>

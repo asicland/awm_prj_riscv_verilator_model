@@ -23,7 +23,7 @@ flowchart TB
   chip["chip<br/>riscv_soc"]
   plat["platform<br/>riscv_cpu<br/>ri5cy_ahb_wrapper"]
   flatChip["flat<br/>chip에 직접 있는 leaf 17개"]
-  flatCpu["flat RTL<br/>riscv_core, ri5cy_to_ahb 2, filter_oor 2"]
+  flatCpu["flat<br/>riscv_core_i · ri5cy_to_ahb 2 · filter_oor 2"]
   flatSys["flat<br/>clk_mmcm · mmcm"]
 
   sys --> chip
@@ -70,17 +70,17 @@ flat component 문서는 모듈당 하나다. 포트와 Verilog 목록은 [libra
 
 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv`. `chip`이 이 design 하나만 인스턴스한다.
 
-안쪽은 `flat` RTL이다. 별도 component로 나누지 않고, 이 platform의 fileSet에 둔다. [01-scope.md](01-scope.md)와 같다.
+안쪽 다섯 인스턴스는 `flat` component다. design이 그 인스턴스를 연결한다. [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md). 파이프라인 스테이지는 `riscv_core` fileSet에 남긴다.
 
-| 인스턴스 | 모듈 |
-|---|---|
-| `riscv_core_i` | `riscv_core` |
-| `instr_ahb` | `ri5cy_to_ahb` |
-| `data_ahb` | `ri5cy_to_ahb` |
-| `ahb_instr_filter` | `filter_oor` |
-| `ahb_data_filter` | `filter_oor` |
+| 인스턴스 | 모듈 | component |
+|---|---|---|
+| `riscv_core_i` | `riscv_core` | `aignacio:ip:riscv_core:1.0` |
+| `instr_ahb` | `ri5cy_to_ahb` | `aignacio:ip:ri5cy_to_ahb:1.0` |
+| `data_ahb` | `ri5cy_to_ahb` | `aignacio:ip:ri5cy_to_ahb:1.0` |
+| `ahb_instr_filter` | `filter_oor` | `aignacio:ip:filter_oor:1.0` |
+| `ahb_data_filter` | `filter_oor` | `aignacio:ip:filter_oor:1.0` |
 
-`filter_oor`는 `riscv_soc`의 직접 인스턴스가 아니다.
+`instr_ahb`와 `data_ahb`는 `chip`의 `debug_unit_ahb_master`와 component가 같다. `filter_oor`는 `riscv_soc`의 직접 인스턴스가 아니다.
 
 ## `system` `artix_wrapper`
 

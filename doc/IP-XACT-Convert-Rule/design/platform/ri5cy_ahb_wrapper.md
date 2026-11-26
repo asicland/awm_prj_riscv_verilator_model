@@ -7,22 +7,101 @@ RTL은 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv`다. vendor는 `aignacio`, l
 | 객체 | VLNV |
 |---|---|
 | component | `aignacio:platform:ri5cy_ahb_wrapper:1.0` |
+| design | `aignacio:platform:ri5cy_ahb_wrapper.design:1.0` |
+| designConfig | `aignacio:platform:ri5cy_ahb_wrapper.designcfg:1.0` |
 
-안쪽 `riscv_core`, `ri5cy_to_ahb`, `filter_oor`는 component로 나누지 않는다. view는 `rtl`이고 fileSet에 둔다. design XML은 만들지 않는다. `chip`의 `debug_unit_ahb_master`가 쓰는 `aignacio:ip:ri5cy_to_ahb:1.0`과 이 fileSet의 `instr_ahb`, `data_ahb`는 다른 인스턴스다.
+한 폴더에 세 파일이다. view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은 없다. `tb/wrappers/ri5cy_ahb_wrapper.sv`는 연결의 원본이고 fileSet에 넣지 않는다. 인스턴스 view는 `rtl`이다. designConfig의 designRef는 위 design이다.
 
-fileSet은 `tb/wrappers/ri5cy_ahb_wrapper.sv`와 Makefile의 `SRC_RI5CY`, `COMMON_CELLS`, `SRC_FPNEW`다. `ips/riscv/tb/**`와 `ips/riscv/rtl/register_file_test_wrap.sv`는 뺀다. 경로는 `$(REPO_DESIGN)/`다.
+## 직접 인스턴스
 
-## fileSet 안의 인스턴스
+다섯 개다. 모두 `flat`이다. 파이프라인 스테이지는 `riscv_core` 안에 남긴다.
 
-| 인스턴스 | 모듈 |
+| 인스턴스 | component |
 |---|---|
-| `riscv_core_i` | `riscv_core` |
-| `instr_ahb` | `ri5cy_to_ahb` |
-| `data_ahb` | `ri5cy_to_ahb` |
-| `ahb_instr_filter` | `filter_oor` |
-| `ahb_data_filter` | `filter_oor` |
+| `riscv_core_i` | `aignacio:ip:riscv_core:1.0` |
+| `instr_ahb` | `aignacio:ip:ri5cy_to_ahb:1.0` |
+| `data_ahb` | `aignacio:ip:ri5cy_to_ahb:1.0` |
+| `ahb_instr_filter` | `aignacio:ip:filter_oor:1.0` |
+| `ahb_data_filter` | `aignacio:ip:filter_oor:1.0` |
 
-`filter_oor`는 `riscv_soc`의 직접 인스턴스가 아니다.
+`instr_ahb`와 `data_ahb`는 `chip`의 `debug_unit_ahb_master`와 같은 component다. `filter_oor`는 `riscv_soc`의 직접 인스턴스가 아니다. 포트와 Verilog는 [library/component](../../library/component)다.
+
+`riscv_core_i`에 넘기는 파라미터는 래퍼 기본값이다. `SHARED_INT_MULT`만 래퍼에 없고 모듈 기본값 0이다. `instr_ahb`와 `data_ahb`의 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`는 래퍼의 같은 이름 파라미터이고 기본값은 32다.
+
+## design 연결
+
+design VLNV는 `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`이다.
+
+### 클록
+
+버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:wire_1ch:1.0`이다. logical `clk`를 연결한다.
+
+hier `clk`에 연결하는 인스턴스: `riscv_core_i.clk`, `instr_ahb.clk`, `data_ahb.clk`. `ahb_instr_filter`와 `ahb_data_filter`에는 클록이 없다.
+
+### 리셋
+
+버스는 `asicland:if_reset:reset:1.0`, abstraction은 `asicland:if_reset:wire:hw`이다. logical `reset_hw`를 연결한다.
+
+hier `rst`에 연결하는 인스턴스: `riscv_core_i.rst`, `instr_ahb.rst`, `data_ahb.rst`. 필터에는 리셋이 없다. `core_rstn`은 active-low다.
+
+### RI5CY 메모리
+
+버스는 `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0`이다.
+
+| interconnection | 쪽 A | 쪽 B |
+|---|---|---|
+| `instr_mem` | `riscv_core_i.instr` | `instr_ahb.mem` |
+| `data_mem` | `riscv_core_i.data` | `data_ahb.mem` |
+
+`riscv_core_i.instr`에는 `we`, `be`, `wdata` 핀이 없다. `instr_ahb`의 그 세 포트는 interconnection에 넣지 않고 ad-hoc 상수다. `we_i`는 0, `be_i`는 `4'hf`, `wdata_i`는 0이다. `data_mem`은 여덟 logical을 모두 잇는다.
+
+### AHB
+
+`instr_ahb.ahb`와 hier `ahb_instr`, `data_ahb.ahb`와 hier `ahb_data`는 같은 `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0`이다. `HSEL`은 그 interconnection에 넣지 않는다. 필터가 그 넷을 가른다.
+
+| interconnection | 쪽 A | 쪽 B | 빼는 logical |
+|---|---|---|---|
+| `ahb_instr_bus` | `instr_ahb.ahb` | hier `ahb_instr` | `HSEL` |
+| `ahb_data_bus` | `data_ahb.ahb` | hier `ahb_data` | `HSEL` |
+
+`HADDR`는 변환기 `haddr_o`와 hier 포트와 필터 `addr_i`가 한 넷이다. hier와 변환기의 `HADDR`는 위 interconnection이다. 필터 `addr_i`는 그 넷의 ad-hoc 탭이다.
+
+`HSEL`과 필터는 ad-hoc다.
+
+| 소스 | 목적지 |
+|---|---|
+| `instr_ahb.hsel_o` | `ahb_instr_filter.input_sel_i` |
+| `ahb_instr_filter.valid_o` | hier `instr_hsel_o` |
+| `instr_ahb.haddr_o` | `ahb_instr_filter.addr_i` |
+| `data_ahb.hsel_o` | `ahb_data_filter.input_sel_i` |
+| `ahb_data_filter.valid_o` | hier `data_hsel_o` |
+| `data_ahb.haddr_o` | `ahb_data_filter.addr_i` |
+
+### 래퍼로 통과하는 ad-hoc
+
+| 소스 | 목적지 |
+|---|---|
+| hier `clk_en_i` | `riscv_core_i.clock_en_i` |
+| hier `boot_addr_i` | `riscv_core_i.boot_addr_i` |
+| hier `core_id_i` | `riscv_core_i.core_id_i` |
+| hier `cluster_id_i` | `riscv_core_i.cluster_id_i` |
+| hier `fetch_enable_i` | `riscv_core_i.fetch_enable_i` |
+| `riscv_core_i.core_busy_o` | hier `core_busy_o` |
+| hier `debug_req_i` | `riscv_core_i.debug_req_i` |
+| `riscv_core_i.sec_lvl_o` | hier `sec_lvl_o` |
+| hier `irq_i` | `riscv_core_i.irq_i` |
+| hier `irq_id_i` | `riscv_core_i.irq_id_i` |
+| `riscv_core_i.irq_ack_o` | hier `irq_ack_o` |
+| `riscv_core_i.irq_id_o` | hier `irq_id_o` |
+| hier `irq_sec_i` | `riscv_core_i.irq_sec_i` |
+| APU 포트 | hier와 `riscv_core_i`의 같은 이름 |
+
+상수 0: `riscv_core_i.fregfile_disable_i`, `riscv_core_i.test_en_i`.
+
+### 열지 않는 포트
+
+- `ahb_instr_filter.error_o`, `ahb_data_filter.error_o`
+- `riscv_core_i.ext_perf_counters_i`. 래퍼 RTL은 이 포트를 비워 둔다. `N_EXT_PERF_COUNTERS`는 0이다.
 
 ## 경계 포트
 

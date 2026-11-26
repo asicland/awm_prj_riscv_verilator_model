@@ -85,8 +85,9 @@ designConfig는 그 design을 가리키고, 인스턴스 `riscv_cpu`의 view를 
 - `ips/riscv/rtl/register_file_test_wrap.sv`
 - `ips/apb_uart/**` (VHDL)
 - `ips/apb_uart_sv/apb_uart_sv.sv` (모듈 이름이 `apb_uart.sv`와 같다. Makefile은 `apb_uart.sv`를 지정한다)
-- `ips/utils/filter_oor.sv`
 - 각 IP의 `docs/`, `bench/`, `tb/`
+
+`ips/utils/filter_oor.sv`는 `aignacio:ip:filter_oor:1.0`의 fileSet이다. `ri5cy_ahb_wrapper`와 `riscv_soc`의 fileSet에는 넣지 않는다.
 
 `isIncludeFile`은 `*.svh`, `*.vh`, `` `include `` 되는 패키지와 define 파일에만 `true`다.
 
