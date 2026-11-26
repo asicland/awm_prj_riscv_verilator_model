@@ -1,21 +1,23 @@
 ---
-description: roa-project / edgeai-project는 참고용 AWorldMagic 저장소 경로다
+description: ROA / edgeai-project는 참고용 AWorldMagic 저장소 경로다
 alwaysApply: true
 ---
 
 # Related AWorldMagic projects
 
-대화에서 아래 이름을 쓰면 해당 경로를 가리킨다. **기본 작업 대상은 이 워크스페이스**다. 이름을 말하지 않으면 여기(`riscv_awm` / `riscv_design`)를 고친다.
+대화에서 아래 이름을 쓰면 해당 경로를 가리킨다. **기본 작업 대상은 RVM(이 워크스페이스)**이다. 이름을 말하지 않으면 RVM의 `rvm_awm/` / `rvm_design/`을 고친다. `RVM`은 아래 외부 경로가 아니다 (`project-context.mdc`).
+
+**ROA** 는 AWorldMagic 프로젝트 `C:\AsicLand\gitdev\awm-project\roa` 를 의미한다. `roa-project` 도 같은 경로다.
 
 | Alias | Path |
 |-------|------|
-| `roa-project` | `C:\AsicLand\gitdev\awm-project\roa` |
+| `ROA`, `roa-project` | `C:\AsicLand\gitdev\awm-project\roa` |
 | `edgeai-project` | `C:\AsicLand\gitdev\awm-project\edgeai` |
 
-- `roa-project`: IP-XACT/RTL은 `roa_awm`, `roa_design`, 시뮬 `roa_sim`, 합성 `roa_impl`
+- `ROA`: IP-XACT/RTL은 `roa_awm`, `roa_design`, 시뮬 `roa_sim`, 합성 `roa_impl`
 - `edgeai-project`: 본문은 `EdgeAIProject/` 아래. IP-XACT/RTL은 `EGAI_01N_awm`, `EGAI_01N_design` 등
 - AWorldMagic 앱·Data 트리와 구분한다 (`project-context.mdc`)
 - 참고로 **읽기**는 가능. **쓰기/삭제/이동**은 `outside-project-files.mdc` — 사용자가 그 경로 변경을 명시한 요청에서만
 
-예: "`roa-project`의 busDef 규칙을 참고하라" → `C:\AsicLand\gitdev\awm-project\roa`의 rule/파일을 읽고, 결과 반영은 이 워크스페이스에 한다.
+예: "`ROA`의 busDef 규칙을 참고하라" → `C:\AsicLand\gitdev\awm-project\roa`의 rule/파일을 읽고, 결과 반영은 이 워크스페이스에 한다.
 ---

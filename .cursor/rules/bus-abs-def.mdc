@@ -5,7 +5,7 @@ alwaysApply: true
 
 # busDef / absDef 생성
 
-VLNV는 `vendor:library:name:version`이다. 폴더는 `riscv_awm/library/` 아래 그 순서다. (`roa-project` / `edgeai-project`와 동일한 IP-XACT 관례)
+VLNV는 `vendor:library:name:version`이다. 폴더는 `rvm_awm/library/` 아래 그 순서다. (`roa-project` / `edgeai-project`와 동일한 IP-XACT 관례)
 
 ## busDef
 
@@ -13,7 +13,7 @@ VLNV는 `vendor:library:name:version`이다. 폴더는 `riscv_awm/library/` 아�
 
 ```
 asicland:if_clock:riscv_clk:1.0
-→ riscv_awm/library/asicland/if_clock/riscv_clk/1.0/riscv_clk.1.0.xml
+→ rvm_awm/library/asicland/if_clock/riscv_clk/1.0/riscv_clk.1.0.xml
 ```
 
 파일 이름은 `{name}.{version}.xml`이다. `ipxact:name`에는 `.absDef`를 붙이지 않는다.
@@ -27,7 +27,7 @@ asicland:if_clock:riscv_clk:1.0
 ```
 absDef  asicland:if_wire:wire_mosi_bit1:1.0
 refBusDef  asicland:if_wire:wire_mosi:1.0
-→ riscv_awm/library/asicland/if_wire/wire_mosi_bit1/1.0/wire_mosi_bit1.absDef.1.0.xml
+→ rvm_awm/library/asicland/if_wire/wire_mosi_bit1/1.0/wire_mosi_bit1.absDef.1.0.xml
 ```
 
 참고: `edgeai-project`는 absDef를 busDef와 **같은 버전 폴더**에 두는 변형이 있다. 이 워크스페이스는 명시적으로 다르지 않으면 **roa-project 방식**(absDef 자체 VLNV 폴더)을 따른다.

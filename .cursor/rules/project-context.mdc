@@ -1,23 +1,32 @@
 ---
-description: Workspace folder map, AWorldMagic related projects, Ubuntu build host
+description: RVM project name, workspace folder map, related projects, Ubuntu build host
 alwaysApply: true
 ---
 
 # Project Context
 
-이 워크스페이스는 AWorldMagic용 RISC-V 작업용이다. upstream Verilator SoC 모델 위에 AWorldMagic 산출물을 둔다.
+이 프로젝트의 이름은 **RVM**이다. `rvm`, `RVM`, `RVM 프로젝트`는 모두 이 저장소 전체를 가리킨다.
+
+- `RVM`은 **r**iscv_**v**erilator_**m**odel의 약자다.
+- 대화, 계획, 커밋 메시지, 주석에서 이 저장소를 부를 때 `RVM`이라고 쓴다.
+- `rvm_awm/`, `rvm_design/`은 RVM 안의 폴더다. `RVM`이 그 폴더 중 하나만 뜻하지 않는다.
+- `ROA`, `edgeai-project`는 다른 저장소다 (`related-awm-projects.mdc`).
+
+예: "RVM의 busDef" → 이 워크스페이스 `rvm_awm/`의 busDef.
+
+RVM은 AWorldMagic용 RISC-V 작업용이다. upstream Verilator SoC 모델 위에 AWorldMagic 산출물을 둔다.
 
 ## Workspace folders
 
 | Folder | Role |
 |--------|------|
-| `riscv_awm/` | **AWorldMagic** — IP-XACT XML (component, design, busDef/absDef 등) 및 파생 작업 |
-| `riscv_design/` | **Upstream design** — [aignacio/riscv_verilator_model](https://github.com/aignacio/riscv_verilator_model) (README `#verilator`) |
+| `rvm_awm/` | **AWorldMagic** — IP-XACT XML (component, design, busDef/absDef 등) 및 파생 작업 |
+| `rvm_design/` | **Upstream design** — [aignacio/riscv_verilator_model](https://github.com/aignacio/riscv_verilator_model) (README `#verilator`) |
 
-- `@riscv_awm` = AWorldMagic, `@riscv_design` = upstream Verilator SoC 소스.
-- 경로를 섞지 않는다. upstream RTL/TB/SW/Makefile은 `riscv_design/`, AWorldMagic 변경은 `riscv_awm/` (upstream 수정이 명시된 경우만 `riscv_design/`).
-- 가능하면 `riscv_awm/` 오버레이·래퍼로 확장하고, upstream 수정이 아니면 `riscv_design/` 대량 포크를 피한다.
-- 변경은 해당 폴더에 둔다. 예: IP-XACT/레지스터 맵 XML → `riscv_awm`, 그에 대응하는 upstream 패치가 필요할 때만 `riscv_design`.
+- `@rvm_awm` = AWorldMagic, `@rvm_design` = upstream Verilator SoC 소스.
+- 경로를 섞지 않는다. upstream RTL/TB/SW/Makefile은 `rvm_design/`, AWorldMagic 변경은 `rvm_awm/` (upstream 수정이 명시된 경우만 `rvm_design/`).
+- 가능하면 `rvm_awm/` 오버레이·래퍼로 확장하고, upstream 수정이 아니면 `rvm_design/` 대량 포크를 피한다.
+- 변경은 해당 폴더에 둔다. 예: IP-XACT/레지스터 맵 XML → `rvm_awm`, 그에 대응하는 upstream 패치가 필요할 때만 `rvm_design`.
 
 ## 관련 경로 (이 저장소 밖)
 
@@ -25,7 +34,7 @@ alwaysApply: true
 
 | 이름 | 경로 |
 |------|------|
-| `roa-project` | `C:\AsicLand\gitdev\awm-project\roa` |
+| `ROA` (`roa-project`) | `C:\AsicLand\gitdev\awm-project\roa` |
 | `edgeai-project` | `C:\AsicLand\gitdev\awm-project\edgeai` (IP-XACT 본문: `EdgeAIProject/`) |
 
 앱·시드 데이터:
@@ -38,11 +47,11 @@ alwaysApply: true
 ## Environment
 
 - Build/run host: **Ubuntu 22** (Verilator, make, riscv toolchain, gtkwave).
-- Editing: Windows Cursor via **Samba**. Prefer LF; respect `.editorconfig` (`riscv_design/.editorconfig` when present).
-- Windows-native Verilator/gcc를 가정하지 않는다. 빌드/실행 명령은 Ubuntu 호스트 기준, cwd는 보통 `riscv_design/`.
+- Editing: Windows Cursor via **Samba**. Prefer LF; respect `.editorconfig` (`rvm_design/.editorconfig` when present).
+- Windows-native Verilator/gcc를 가정하지 않는다. 빌드/실행 명령은 Ubuntu 호스트 기준, cwd는 보통 `rvm_design/`.
 - 리눅스 서버 절대경로(`/home/...`)는 이 Windows PC에서 열 수 없다. 사본이 워크스페이스에 없으면 사용자에게 묻는다.
 
-## `riscv_design/` layout (upstream)
+## `rvm_design/` layout (upstream)
 
 - `ips/` — third-party RTL (riscv, dbg, AHB/APB, uart_sv, common_cells, …)
 - `tb/wrappers/` — SoC top (`riscv_soc.sv`), CPU AHB wrapper, FPGA wrapper
@@ -61,7 +70,7 @@ alwaysApply: true
 
 ## References
 
-- Verilator usage: `riscv_design/README.md` `#verilator`
+- Verilator usage: `rvm_design/README.md` `#verilator`
 - Verilator binary flow: https://verilator.org/guide/latest/example_binary.html
-- Prefer SV UART (`riscv_design/ips/apb_uart_sv`) over VHDL UART for simulation
+- Prefer SV UART (`rvm_design/ips/apb_uart_sv`) over VHDL UART for simulation
 ---

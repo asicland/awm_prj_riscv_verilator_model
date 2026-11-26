@@ -33,7 +33,7 @@ Use a multi-line message (HEREDOC / here-string), not a one-line summary only.
 ### Body (required when the change is non-trivial)
 
 1. **Motivation** — why this change was needed
-2. **What changed** — main folders (`riscv_awm`, `riscv_design`, rules, …) or behavior
+2. **What changed** — main folders (`rvm_awm`, `rvm_design`, rules, …) or behavior
 3. **How / approach** — important design choices
 4. **Scope / non-goals** — what was intentionally left unchanged
 5. **Plans** — each plan file this commit creates or modifies, as **full path including filename**. Plans only followed (not edited) are omitted.
@@ -45,12 +45,12 @@ Skip a long body only for truly trivial one-file typos.
 **Good:**
 
 ```
-Document riscv_awm vs riscv_design workspace layout
+Document rvm_awm vs rvm_design workspace layout
 
 Agents mixed AWorldMagic overlays with upstream Verilator paths.
 Clarify folder roles and point at roa/edgeai reference projects.
 Related plans:
-.cursor/plans/2026-11/2611261210_riscv-awm-bootstrap.plan.md
+.cursor/plans/2026-11/2611261210_rvm-awm-bootstrap.plan.md
 ```
 
 **Bad:**

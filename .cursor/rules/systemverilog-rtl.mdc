@@ -1,6 +1,6 @@
 ---
 description: SystemVerilog RTL and SoC integration conventions
-globs: "{riscv_design,riscv_awm}/**/*.{sv,v,svh,vh}"
+globs: "{rvm_design,rvm_awm}/**/*.{sv,v,svh,vh}"
 alwaysApply: false
 ---
 
@@ -8,16 +8,16 @@ alwaysApply: false
 
 ## Folder roles
 
-- Upstream SoC RTL/TB wrappers: `riscv_design/`
-- AWorldMagic RTL / wrappers: `riscv_awm/`
-- Prefer adding AWorldMagic blocks under `riscv_awm/` and integrating at the wrapper boundary rather than rewriting vendored IP in `riscv_design/ips/`
+- Upstream SoC RTL/TB wrappers: `rvm_design/`
+- AWorldMagic RTL / wrappers: `rvm_awm/`
+- Prefer adding AWorldMagic blocks under `rvm_awm/` and integrating at the wrapper boundary rather than rewriting vendored IP in `rvm_design/ips/`
 
-## SoC integration (`riscv_design/`)
+## SoC integration (`rvm_design/`)
 
-- Top for Verilator: `riscv_design/tb/wrappers/riscv_soc.sv`
-- FPGA pin top: `riscv_design/tb/wrappers/fpga_wrapper/fpga_wrapper.sv`
-- RI5CY ↔ AHB: `riscv_design/tb/wrappers/ri5cy_ahb_wrapper.sv`
-- Prefer edits in wrappers / `riscv_design/ips/utils` over vendored IP cores unless fixing the IP itself
+- Top for Verilator: `rvm_design/tb/wrappers/riscv_soc.sv`
+- FPGA pin top: `rvm_design/tb/wrappers/fpga_wrapper/fpga_wrapper.sv`
+- RI5CY ↔ AHB: `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv`
+- Prefer edits in wrappers / `rvm_design/ips/utils` over vendored IP cores unless fixing the IP itself
 
 ## Memory map (do not break silently)
 
@@ -35,8 +35,8 @@ alwaysApply: false
 
 - Verilator path uses **SystemVerilog UART** (`apb_uart_sv`), not VHDL `apb_uart`
 - AHB converters are simplified (limited burst/split); keep new masters/slaves compatible
-- Out-of-range AHB: `riscv_design/ips/utils/filter_oor.sv` — preserve error reply behavior
-- Avoid duplicate Verilog macros that break Verilator (see `riscv_design/ips/utils/apb_timer`)
+- Out-of-range AHB: `rvm_design/ips/utils/filter_oor.sv` — preserve error reply behavior
+- Avoid duplicate Verilog macros that break Verilator (see `rvm_design/ips/utils/apb_timer`)
 - Match existing style: `logic`, synchronous reset conventions already used in the file
 - Keep FPGA vs Verilator differences gated in wrappers / Makefile file lists, not scattered `#ifdef`s without precedent
 ---

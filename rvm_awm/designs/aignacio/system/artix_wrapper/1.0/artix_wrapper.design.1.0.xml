@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>aignacio</ipxact:vendor>
+	<ipxact:library>system</ipxact:library>
+	<ipxact:name>artix_wrapper.design</ipxact:name>
+	<ipxact:version>1.0</ipxact:version>
+	<ipxact:componentInstances>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>riscv</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="chip" name="riscv_soc" version="1.0"/>
+		</ipxact:componentInstance>
+	</ipxact:componentInstances>
+	<ipxact:interconnections>
+		<ipxact:interconnection>
+			<ipxact:name>reset_n</ipxact:name>
+			<ipxact:hierInterface busRef="reset_n"/>
+			<ipxact:activeInterface componentRef="riscv" busRef="reset_n"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>jtag_in</ipxact:name>
+			<ipxact:hierInterface busRef="jtag_in"/>
+			<ipxact:activeInterface componentRef="riscv" busRef="jtag_in"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>jtag_tdo</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv" busRef="jtag_tdo"/>
+			<ipxact:hierInterface busRef="jtag_tdo"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>serial_rx</ipxact:name>
+			<ipxact:hierInterface busRef="serial_rx"/>
+			<ipxact:activeInterface componentRef="riscv" busRef="serial_rx"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>serial_tx</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv" busRef="serial_tx"/>
+			<ipxact:hierInterface busRef="serial_tx"/>
+		</ipxact:interconnection>
+	</ipxact:interconnections>
+	<ipxact:adHocConnections>
+		<ipxact:adHocConnection>
+			<ipxact:name>jtag_trstn</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="reset_n">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv" portRef="jtag_trstn">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>gpio_out</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv" portRef="gpio_out">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="gpio_out">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>gpio_in</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:externalPortReference portRef="gpio_in">
+				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv" portRef="gpio_in">
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>tx_mirror</ipxact:name>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="riscv" portRef="tx_o">
+				</ipxact:internalPortReference>
+				<ipxact:externalPortReference portRef="tx_mirror_o">
+				</ipxact:externalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+	</ipxact:adHocConnections>
+	<ipxact:description>artix_wrapper. clk_mmcm is module mmcm and is not a component instance. RTL connects clk_sys to mmcm and mmcm core_clk and periph_clk to riscv. Those clocks are not component interconnections. fetch_enable_i is mmcm locked, and clk_locked is the same locked signal. rx_mirror_i is not connected to riscv_soc. tx_mirror_o equals riscv tx_o. jtag_trstn equals reset_n. USE_SAME_CLOCK_CORE_PERIPH is 0.</ipxact:description>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:design>

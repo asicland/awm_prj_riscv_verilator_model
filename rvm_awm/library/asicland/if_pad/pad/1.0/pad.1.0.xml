@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:busDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:AWM="https://asicland.com" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>asicland</ipxact:vendor>
+	<ipxact:library>if_pad</ipxact:library>
+	<ipxact:name>pad</ipxact:name>
+	<ipxact:version>1.0</ipxact:version>
+	<ipxact:directConnection>true</ipxact:directConnection>
+	<ipxact:isAddressable>false</ipxact:isAddressable>
+	<ipxact:description>Driver-strength bits are outputs when the interface is a master, and inputs when the interface is a slave.
+
+A bidirectional digital pad uses six core-side signals, matching asicland:interface:pad_if:roa.
+I: data driven from the core onto the pad. Master output, slave input.
+OE: active-high output enable. Master output, slave input.
+O: data received from the pad into the core. Master input, slave output.
+DS: drive strength. 0 is 4 mA, 1 is 8 mA. Master output, slave input.
+PUE: pull-up enable. 1 turns the pull-up on. Master output, slave input.
+PDE: pull-down enable. 1 turns the pull-down on. Master output, slave input.
+
+qspi_dual uses the same six signals on each pin as *_out, *_oe, *_in, *_ds, *_pue, and *_pde.
+
+TSMC PDUW0408CDG uses different pin names.
+I matches I.
+OEN is the output enable and is active-low. OE here is active-high.
+C is data from the pad to the core and matches O.
+DS matches DS.
+Pull is a single PE pin. Pull-up versus pull-down is selected by the cell PS parameter, not by separate PUE and PDE pins.
+IE is an input enable that gates C. pad_if has no IE.
+PAD is the external pin and is not a core-side logical port.</ipxact:description>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:busDefinition>

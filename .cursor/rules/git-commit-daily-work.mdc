@@ -39,9 +39,9 @@ git log -1 --format=%s
 ```markdown
 # 2026-11-26 작업 기록
 
-## 12:10 — riscv_awm / riscv_design 폴더 역할 Cursor rule 정리
+## 12:10 — rvm_awm / rvm_design 폴더 역할 Cursor rule 정리
 
-- 커밋: `a1b2c3d4e5f6` — 2026-11-26 12:10 — Document riscv_awm vs riscv_design workspace layout
+- 커밋: `a1b2c3d4e5f6` — 2026-11-26 12:10 — Document rvm_awm vs rvm_design workspace layout
 - AWorldMagic(roa/edgeai) 관례를 참고해 폴더 역할과 외부 프로젝트 참조 규칙을 맞췄다.
 - 이번 커밋에 넣지 않은 다른 수정은 적지 않았다.
 ```

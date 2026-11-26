@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:abstractionDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>asicland</ipxact:vendor>
+	<ipxact:library>if_reset</ipxact:library>
+	<ipxact:name>wire</ipxact:name>
+	<ipxact:version>sw</ipxact:version>
+	<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
+	<ipxact:extends vendor="asicland" library="if_reset" name="wire" version="base"/>
+	<ipxact:ports>
+		<ipxact:port>
+			<ipxact:logicalName>reset_sw</ipxact:logicalName>
+			<ipxact:description>reset_sw. Default 0. Presence required.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+
+	</ipxact:ports>
+	<ipxact:description>Software reset wire. Extends wire:base. reset_sw is required. reset_hw stays illegal.</ipxact:description>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:abstractionDefinition>

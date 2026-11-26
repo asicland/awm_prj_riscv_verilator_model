@@ -1,16 +1,16 @@
 ---
-description: Verilator build, run, and C++ testbench conventions (riscv_design)
-globs: riscv_design/Makefile,riscv_design/tb/cpp/**/*.{cpp,h,hpp},riscv_design/tb/inc/**/*,riscv_design/docker-compose.yml,riscv_design/Dockerfile
+description: Verilator build, run, and C++ testbench conventions (rvm_design)
+globs: rvm_design/Makefile,rvm_design/tb/cpp/**/*.{cpp,h,hpp},rvm_design/tb/inc/**/*,rvm_design/docker-compose.yml,rvm_design/Dockerfile
 alwaysApply: false
 ---
 
-# Verilator Workflow (`riscv_design/`)
+# Verilator Workflow (`rvm_design/`)
 
-Build and run on Ubuntu from `riscv_design/` with its root `Makefile`. Do not invent alternate Verilator entry points unless asked.
+Build and run on Ubuntu from `rvm_design/` with its root `Makefile`. Do not invent alternate Verilator entry points unless asked.
 
 ## Common targets
 
-Run these with cwd = `riscv_design/` (or prefix paths accordingly):
+Run these with cwd = `rvm_design/` (or prefix paths accordingly):
 
 - `make check` / `make install` — toolchain prerequisites
 - `make verilator` or `make all` — build `output_verilator/riscv_soc`
@@ -28,15 +28,15 @@ Run these with cwd = `riscv_design/` (or prefix paths accordingly):
 
 ## C++ TB notes
 
-- Main harness: `riscv_design/tb/cpp/testbench.cpp`
-- ELF load into IRAM/DRAM; optional JTAG RBB in `riscv_design/tb/cpp/jtag_rbb.cpp`
+- Main harness: `rvm_design/tb/cpp/testbench.cpp`
+- ELF load into IRAM/DRAM; optional JTAG RBB in `rvm_design/tb/cpp/jtag_rbb.cpp`
 - Keep Verilator API usage compatible with project’s Verilator version (README: 4.018+)
 - Prefer Makefile flags over hard-coding sim options in C++
 
 ## Minimal rebuild example
 
 ```bash
-cd riscv_design
+cd rvm_design
 make EN_VCD=1 all WAVEFORM_VCD=output_verilator/dumpfile.vcd
 ./output_verilator/riscv_soc sw/hello_world/output/hello_world.elf
 ```

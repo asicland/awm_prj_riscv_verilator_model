@@ -25,7 +25,7 @@ alwaysApply: true
 전체 경로 예:
 
 ```
-.cursor/plans/2026-11/2611261210_riscv-awm-bootstrap.plan.md
+.cursor/plans/2026-11/2611261210_rvm-awm-bootstrap.plan.md
 ```
 
 | 자리 | 의미 | 예 |

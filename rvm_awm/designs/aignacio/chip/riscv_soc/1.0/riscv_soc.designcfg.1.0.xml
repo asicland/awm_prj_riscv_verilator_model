@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:designConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>aignacio</ipxact:vendor>
+	<ipxact:library>chip</ipxact:library>
+	<ipxact:name>riscv_soc.designcfg</ipxact:name>
+	<ipxact:version>1.0</ipxact:version>
+	<ipxact:designRef vendor="aignacio" library="chip" name="riscv_soc.design" version="1.0"/>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>riscv_cpu</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>i_dmi_jtag</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="IdcodeValue">0x249511C3</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>i_dm_top</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="NrHarts">1</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="BusWidth">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="SelectableHarts">1</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>i_rstgen_main</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>debug_unit_ahb_master</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>ahb_slave_debug_unit</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>ahb_interconnect</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="MASTERS">3</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="SLAVES">6</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HADDR_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HDATA_SIZE">32</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>ahb_riscv_rom</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="JTAG_BOOT">0</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="AHB_ADDR_WIDTH">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="AHB_DATA_WIDTH">32</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>printf_verilator</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>instr_ram</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="MEM_SIZE">0</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="MEM_DEPTH">8192</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HADDR_SIZE">15</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HDATA_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="TECHNOLOGY">GENERIC</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="REGISTERED_OUTPUT">NO</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>data_ram</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="MEM_SIZE">0</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="MEM_DEPTH">8192</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HADDR_SIZE">15</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HDATA_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="TECHNOLOGY">GENERIC</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="REGISTERED_OUTPUT">NO</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>ahb_to_apb</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="HADDR_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="HDATA_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="PADDR_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="PDATA_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="SYNC_DEPTH">3</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>apb_bus</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="PADDR_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="PDATA_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="SLAVES">5</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>gpio</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="APB_ADDR_WIDTH">16</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>apb_uart</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="APB_ADDR_WIDTH">16</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>apb_timer</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="APB_ADDR_WIDTH">16</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="TIMER_CNT">2</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>apb_event_unit</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="APB_ADDR_WIDTH">16</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>rst_ctrl</ipxact:instanceName>
+		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:configurableElementValues>
+			<ipxact:configurableElementValue referenceId="PADDR_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="PDATA_SIZE">32</ipxact:configurableElementValue>
+			<ipxact:configurableElementValue referenceId="DEFAULT_BOOT_ADDR">0x1A000000</ipxact:configurableElementValue>
+		</ipxact:configurableElementValues>
+	</ipxact:viewConfiguration>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:designConfiguration>

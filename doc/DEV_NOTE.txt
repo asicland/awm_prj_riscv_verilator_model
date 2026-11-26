@@ -3,3 +3,5 @@
 https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/tag/v15.2.0-1
 
 
+//EXPORT PATH
+export PATH=~/opt/toolchains/xpack-riscv-none-elf-gcc-15.2.0-1/bin/:$PATH

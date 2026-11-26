@@ -1,17 +1,17 @@
 ---
-description: RISC-V firmware and peripheral API conventions under riscv_design/sw
-globs: riscv_design/sw/**/*.{c,h,S,ld,makefile,Makefile}
+description: RISC-V firmware and peripheral API conventions under rvm_design/sw
+globs: rvm_design/sw/**/*.{c,h,S,ld,makefile,Makefile}
 alwaysApply: false
 ---
 
-# Firmware (`riscv_design/sw/`)
+# Firmware (`rvm_design/sw/`)
 
-- Examples live under `riscv_design/sw/<prog>/` (default `hello_world`); shared API in `riscv_design/sw/common`
-- Build via `riscv_design` Makefile: `make sw TEST_PROG=hello_world` (cwd = `riscv_design/`)
+- Examples live under `rvm_design/sw/<prog>/` (default `hello_world`); shared API in `rvm_design/sw/common`
+- Build via `rvm_design` Makefile: `make sw TEST_PROG=hello_world` (cwd = `rvm_design/`)
 - `VERILAT=1` (default for Verilator): `printf` / `_write` goes to **Verilator dump** MMIO, not UART
 - `VERILAT=0` for FPGA UART stdout
 - Use `RISCV_TOOLCHAIN` prefix (default `riscv-none-embed`); keep newlib-compatible 32-bit code
 - Honor SoC memory map (IRAM `0x2000_0000`, DRAM `0x3000_0000`, peripherals at `0x4000_xxxx`)
 - Prefer existing `sw/common` drivers for GPIO/UART/timer/IRQ over ad-hoc MMIO
-- AWorldMagic firmware extensions belong under `riscv_awm/` unless deliberately patching upstream examples
+- AWorldMagic firmware extensions belong under `rvm_awm/` unless deliberately patching upstream examples
 ---
