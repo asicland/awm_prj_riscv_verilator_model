@@ -1304,10 +1304,19 @@
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 			</ipxact:file>
 			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/apb_event_unit/generic_service_unit.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/apb_event_unit/sleep_unit.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/apb_event_unit/include/defines_event_unit.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
+			<ipxact:dependency>$(REPO_DESIGN)/ips/apb_event_unit/include</ipxact:dependency>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
 	<ipxact:description>APB event unit. irq_i[k] maps to event0_irq_ik and irq_o[k] maps to event0_irq_ok. defines_event_unit.sv has index defines, not byte offsets, so this memory map has the window only. clk_i, event_i, fetch_enable_i, fetch_enable_o, clk_gate_core_o, and core_busy_i are ad-hoc. Active-low HRESETn. RTL APB_ADDR_WIDTH default is 12. This SoC uses 16.</ipxact:description>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ipxact:design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+<ipxact:design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:AWM="https://asicland.com" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
 	<ipxact:vendor>aignacio</ipxact:vendor>
 	<ipxact:library>system</ipxact:library>
 	<ipxact:name>artix_wrapper.design</ipxact:name>
@@ -8,18 +8,28 @@
 		<ipxact:componentInstance>
 			<ipxact:instanceName>riscv</ipxact:instanceName>
 			<ipxact:componentRef vendor="aignacio" library="chip" name="riscv_soc" version="1.0"/>
+			<ipxact:vendorExtensions>
+				<kactus2:uuid>{b337a568-464c-4d23-8294-a961ee4566e2}</kactus2:uuid>
+				<kactus2:position x="280" y="60"/>
+				<kactus2:adHocVisibilities>
+					<kactus2:adHocVisible portName="jtag_trstn" x="110" y="30"/>
+					<kactus2:adHocVisible portName="gpio_out" x="110" y="40"/>
+					<kactus2:adHocVisible portName="gpio_in" x="110" y="30"/>
+					<kactus2:adHocVisible portName="tx_o" x="110" y="40"/>
+				</kactus2:adHocVisibilities>
+			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 	</ipxact:componentInstances>
 	<ipxact:interconnections>
 		<ipxact:interconnection>
 			<ipxact:name>reset_n</ipxact:name>
-			<ipxact:hierInterface busRef="reset_n"/>
 			<ipxact:activeInterface componentRef="riscv" busRef="reset_n"/>
+			<ipxact:hierInterface busRef="reset_n"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>jtag_in</ipxact:name>
-			<ipxact:hierInterface busRef="jtag_in"/>
 			<ipxact:activeInterface componentRef="riscv" busRef="jtag_in"/>
+			<ipxact:hierInterface busRef="jtag_in"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>jtag_tdo</ipxact:name>
@@ -28,8 +38,8 @@
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>serial_rx</ipxact:name>
-			<ipxact:hierInterface busRef="serial_rx"/>
 			<ipxact:activeInterface componentRef="riscv" busRef="serial_rx"/>
+			<ipxact:hierInterface busRef="serial_rx"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>serial_tx</ipxact:name>
@@ -41,42 +51,124 @@
 		<ipxact:adHocConnection>
 			<ipxact:name>jtag_trstn</ipxact:name>
 			<ipxact:portReferences>
-				<ipxact:externalPortReference portRef="reset_n">
-				</ipxact:externalPortReference>
-				<ipxact:internalPortReference componentRef="riscv" portRef="jtag_trstn">
-				</ipxact:internalPortReference>
+				<ipxact:internalPortReference componentRef="riscv" portRef="jtag_trstn"/>
+				<ipxact:externalPortReference portRef="reset_n"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>gpio_out</ipxact:name>
 			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="riscv" portRef="gpio_out">
-				</ipxact:internalPortReference>
-				<ipxact:externalPortReference portRef="gpio_out">
-				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv" portRef="gpio_out"/>
+				<ipxact:externalPortReference portRef="gpio_out"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>gpio_in</ipxact:name>
 			<ipxact:portReferences>
-				<ipxact:externalPortReference portRef="gpio_in">
-				</ipxact:externalPortReference>
-				<ipxact:internalPortReference componentRef="riscv" portRef="gpio_in">
-				</ipxact:internalPortReference>
+				<ipxact:internalPortReference componentRef="riscv" portRef="gpio_in"/>
+				<ipxact:externalPortReference portRef="gpio_in"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>tx_mirror</ipxact:name>
 			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="riscv" portRef="tx_o">
-				</ipxact:internalPortReference>
-				<ipxact:externalPortReference portRef="tx_mirror_o">
-				</ipxact:externalPortReference>
+				<ipxact:internalPortReference componentRef="riscv" portRef="tx_o"/>
+				<ipxact:externalPortReference portRef="tx_mirror_o"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 	</ipxact:adHocConnections>
 	<ipxact:description>artix_wrapper. clk_mmcm is module mmcm and is not a component instance. RTL connects clk_sys to mmcm and mmcm core_clk and periph_clk to riscv. Those clocks are not component interconnections. fetch_enable_i is mmcm locked, and clk_locked is the same locked signal. rx_mirror_i is not connected to riscv_soc. tx_mirror_o equals riscv tx_o. jtag_trstn equals reset_n. USE_SAME_CLOCK_CORE_PERIPH is 0.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
+		<kactus2:columnLayout>
+			<kactus2:column name="IO" contentType="0" allowedItems="1" minWidth="119" width="119" x="0"/>
+			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="120"/>
+			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="440"/>
+			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="760"/>
+		</kactus2:columnLayout>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>clk_sys</kactus2:name>
+			<kactus2:position x="60" y="500"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>reset_n</kactus2:name>
+			<kactus2:position x="60" y="460"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>jtag_in</kactus2:name>
+			<kactus2:position x="60" y="420"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>jtag_tdo</kactus2:name>
+			<kactus2:position x="60" y="380"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>serial_rx</kactus2:name>
+			<kactus2:position x="60" y="340"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>serial_tx</kactus2:name>
+			<kactus2:position x="60" y="300"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>serial_rx_mirror</kactus2:name>
+			<kactus2:position x="60" y="260"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>serial_tx_mirror</kactus2:name>
+			<kactus2:position x="60" y="220"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:routes>
+			<kactus2:route kactus2:connRef="reset_n" kactus2:offPage="true">
+				<kactus2:position x="420" y="200"/>
+				<kactus2:position x="90" y="460"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="jtag_in" kactus2:offPage="true">
+				<kactus2:position x="140" y="160"/>
+				<kactus2:position x="90" y="420"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="jtag_tdo" kactus2:offPage="true">
+				<kactus2:position x="420" y="240"/>
+				<kactus2:position x="90" y="380"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="serial_rx" kactus2:offPage="true">
+				<kactus2:position x="140" y="130"/>
+				<kactus2:position x="90" y="340"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="serial_tx" kactus2:offPage="true">
+				<kactus2:position x="420" y="220"/>
+				<kactus2:position x="90" y="300"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="jtag_trstn" kactus2:offPage="true">
+				<kactus2:position x="90" y="180"/>
+				<kactus2:position x="420" y="160"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="gpio_out" kactus2:offPage="true">
+				<kactus2:position x="90" y="140"/>
+				<kactus2:position x="420" y="140"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="gpio_in" kactus2:offPage="true">
+				<kactus2:position x="90" y="100"/>
+				<kactus2:position x="420" y="120"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="tx_mirror" kactus2:offPage="true">
+				<kactus2:position x="90" y="60"/>
+				<kactus2:position x="420" y="100"/>
+			</kactus2:route>
+		</kactus2:routes>
+		<kactus2:adHocVisibilities>
+			<kactus2:adHocVisible portName="reset_n" x="60" y="180"/>
+			<kactus2:adHocVisible portName="gpio_out" x="60" y="140"/>
+			<kactus2:adHocVisible portName="gpio_in" x="60" y="100"/>
+			<kactus2:adHocVisible portName="tx_mirror_o" x="60" y="60"/>
+		</kactus2:adHocVisibilities>
 	</ipxact:vendorExtensions>
 </ipxact:design>

@@ -641,7 +641,6 @@
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/riscv-dbg/src/dm_pkg.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>

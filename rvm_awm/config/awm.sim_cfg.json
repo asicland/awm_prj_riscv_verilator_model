@@ -1,0 +1,39 @@
+{
+    "tool_server":{
+        "remote": true,
+        "remote_server_addr": "10.10.10.224",
+        "remote_server_port_number": 59830,
+        "remote_server_prject_root_path": "/home/hthwang/bin/AWorldMagic/Project"
+    },
+
+
+    "test_case": {
+        "xml_file": "${REPO_SIM}/sim/test_case.xml",
+        "source_path": "${REPO_DESIGN}/sw",
+        "tc_build_sh_file": "${REPO_AWM}/simulation/tc_build.sh",
+        "tc_build_log_path": "${REPO_AWM}/simulation/output/${AWM_TEST_BENCH}/${AWM_TEST_CASE}",
+        "tc_build_log_file_name": "awm_tc_remote.log"
+    },
+    
+    "test_bench": {
+        "sh_path_file": "${REPO_AWM}/simulation/make_tb.sh",
+        "awm_log_path_file": "${REPO_AWM}/simulation/output/maketb_tb_roa_remote.log",
+        "tb_path": "${REPO_SIM}/sim",
+        "tb_name-soc-type": "awm_tb_${AWM_DESIGN_TOP}_${AWM_DATE_MMDD}_${AWM_TIME_HHmmss}",
+        "tb_name": "awm_tb_${AWM_DESIGN_TOP}_latest",
+        "sim_rtl_flist_path": "#{test_bench.tb_path}/#{test_bench.tb_name}",
+        "sim_rtl_flist_name": "sim_list.f"
+    },
+
+    "regression": {
+        "sh_path_file": "${REPO_AWM}/simulation/regression.sh",
+        "awm_log_path_file": "${REPO_AWM}/simulation/output/regression_tb_roa_remote.log"
+    },
+
+    "synthesis": {
+        "sh_path_file": "${REPO_AWM}/simulation/synthesis.sh",
+        "awm_log_path_file": "${REPO_AWM}/simulation/output/synthesis_tb_roa_remote_${AWM_DATE_MMDD}_${AWM_TIME_HHmmss}.log"
+    }
+
+}
+

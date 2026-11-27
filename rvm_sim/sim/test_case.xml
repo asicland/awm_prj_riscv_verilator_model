@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root>
+    <Testcases>
+        <Testcase>hello_world</Testcase>
+        <Plusarg></Plusarg>
+    </Testcases>
+    
+    <Testcases>
+        <Testcase>boot_rom</Testcase>
+        <Plusarg></Plusarg>
+    </Testcases>
+
+</Root>
+

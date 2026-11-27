@@ -762,12 +762,10 @@
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/riscv/rtl/include/apu_core_package.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/riscv/rtl/include/riscv_defines.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/riscv/rtl/riscv_alu.sv</ipxact:name>
@@ -862,6 +860,14 @@
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 			</ipxact:file>
 			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/riscv/rtl/register_file_test_wrap.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/riscv/tb/core/cluster_clock_gating.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/common_cells/include/common_cells/registers.svh</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
@@ -889,12 +895,10 @@
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/fpnew/src/fpnew_pkg.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/fpnew/src/fpu_div_sqrt_mvp/hdl/defs_div_sqrt_mvp.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/fpnew/src/fpu_div_sqrt_mvp/hdl/preprocess_mvp.sv</ipxact:name>
@@ -972,6 +976,7 @@
 				<ipxact:name>$(REPO_DESIGN)/ips/fpnew/src/common_cells/src/rr_arb_tree.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 			</ipxact:file>
+			<ipxact:dependency>$(REPO_DESIGN)/ips/common_cells/include</ipxact:dependency>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
 	<ipxact:description>RI5CY core. Instance riscv_core_i is in aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Pipeline stages stay in this file set. Instruction port has no we, be, or wdata. apu is aignacio:if_apu:apu_master_rtl:all. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o are omitted. irq_i and fregfile_disable_i stay ad-hoc. SHARED_INT_MULT default is 0. Active-low rst_ni. clock_en_i is ad-hoc.</ipxact:description>

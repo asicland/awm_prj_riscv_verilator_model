@@ -2265,7 +2265,10 @@
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/ahb3lite_pkg/rtl/verilog/ahb3lite_pkg.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
+			</ipxact:file>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/utils/ahb3lite_if.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>

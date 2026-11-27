@@ -369,14 +369,27 @@
 		<ipxact:views>
 			<ipxact:view>
 				<ipxact:name>hierarchy</ipxact:name>
+				<ipxact:componentInstantiationRef>instantiation</ipxact:componentInstantiationRef>
 				<ipxact:designInstantiationRef>design</ipxact:designInstantiationRef>
+				<ipxact:designConfigurationInstantiationRef>ri5cy_ahb_wrapper.designcfg</ipxact:designConfigurationInstantiationRef>
 			</ipxact:view>
 		</ipxact:views>
 		<ipxact:instantiations>
+			<ipxact:componentInstantiation>
+				<ipxact:name>instantiation</ipxact:name>
+				<ipxact:moduleName>ri5cy_ahb_wrapper</ipxact:moduleName>
+				<ipxact:fileSetRef>
+					<ipxact:localName>rtlSource</ipxact:localName>
+				</ipxact:fileSetRef>
+			</ipxact:componentInstantiation>
 			<ipxact:designInstantiation>
 				<ipxact:name>design</ipxact:name>
 				<ipxact:designRef vendor="aignacio" library="platform" name="ri5cy_ahb_wrapper.design" version="1.0"/>
 			</ipxact:designInstantiation>
+			<ipxact:designConfigurationInstantiation>
+				<ipxact:name>ri5cy_ahb_wrapper.designcfg</ipxact:name>
+				<ipxact:designConfigurationRef vendor="aignacio" library="platform" name="ri5cy_ahb_wrapper.designcfg" version="1.0"/>
+			</ipxact:designConfigurationInstantiation>
 		</ipxact:instantiations>
 		<ipxact:ports>
 			<ipxact:port>
@@ -981,7 +994,16 @@
 			</ipxact:port>
 		</ipxact:ports>
 	</ipxact:model>
-	<ipxact:description>RI5CY AHB platform. View hierarchy references aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr and ahb_data use asicland:if_ahb:ahb3lite_rtl:all. apu uses aignacio:if_apu:apu_master_rtl:all. Leaf file set is empty. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o are omitted. Active-low core_rstn.</ipxact:description>
+	<ipxact:fileSets>
+		<ipxact:fileSet>
+			<ipxact:name>rtlSource</ipxact:name>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/tb/wrappers/ri5cy_ahb_wrapper.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+		</ipxact:fileSet>
+	</ipxact:fileSets>
+	<ipxact:description>RI5CY AHB platform. View hierarchy references aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr and ahb_data use asicland:if_ahb:ahb3lite_rtl:all. apu uses aignacio:if_apu:apu_master_rtl:all. rtlSource is $(REPO_DESIGN)/tb/wrappers/ri5cy_ahb_wrapper.sv. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o are omitted. Active-low core_rstn.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="AHB_ADDR_WIDTH" resolve="user" type="longint">
 			<ipxact:name>AHB_ADDR_WIDTH</ipxact:name>

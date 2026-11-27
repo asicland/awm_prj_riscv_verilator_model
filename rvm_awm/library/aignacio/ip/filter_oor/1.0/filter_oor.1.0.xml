@@ -83,6 +83,7 @@
 				<ipxact:fileType>verilogSource</ipxact:fileType>
 				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
 			</ipxact:file>
+			<ipxact:dependency>$(REPO_DESIGN)/tb/inc</ipxact:dependency>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
 	<ipxact:description>Out-of-range AHB select filter. Instances ahb_instr_filter and ahb_data_filter are in aignacio:platform:ri5cy_ahb_wrapper.design:1.0. No bus interfaces. error_o is left open. Not a direct instance of aignacio:chip:riscv_soc:1.0.</ipxact:description>

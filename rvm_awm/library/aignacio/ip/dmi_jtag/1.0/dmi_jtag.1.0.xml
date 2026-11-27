@@ -405,7 +405,14 @@
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/ips/riscv-dbg/src/dm_pkg.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
-				<ipxact:isIncludeFile>true</ipxact:isIncludeFile>
+			</ipxact:file>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/utils/cluster_clock_inverter.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/ips/utils/pulp_clock_mux2.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>

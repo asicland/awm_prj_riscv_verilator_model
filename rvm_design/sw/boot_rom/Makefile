@@ -17,7 +17,7 @@ CFLAGS	:=	-march=rv32im 			\
 						# -mstrict-align = Add this to avoid misaligned access
 LDFLAGS	:=	-g 												\
 						-Wl,-gc-sections 					\
-						-Wl,-Map=output/image.map \
+						-Wl,-Map=$(ODIR)/image.map \
 						-march=rv32im 						\
 						-mabi=ilp32 							\
 						-nostartfiles 						\
@@ -40,7 +40,7 @@ _OBJ    		+=	$(patsubst $(COMMON)/API/src/%,%.o,$(basename $(wildcard $(COMMON)/
 _OBJ    		+=	$(patsubst src/%,%.o,$(basename $(wildcard src/*.c)))
 OBJ					:=	$(patsubst %,$(TEMP)/%,$(_OBJ))
 
-$(shell   mkdir -p $(ODIR)_temp)
+$(shell   mkdir -p $(TEMP))
 $(shell   mkdir -p $(ODIR))
 
 .PHONY: all clean default debug

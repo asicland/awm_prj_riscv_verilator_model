@@ -24,8 +24,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>reset_n</ipxact:name>
@@ -46,8 +45,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>jtag_in</ipxact:name>
@@ -84,8 +82,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>jtag_tdo</ipxact:name>
@@ -125,8 +122,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>serial_tx</ipxact:name>
@@ -166,8 +162,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>serial_tx_mirror</ipxact:name>
@@ -194,175 +189,198 @@
 		<ipxact:views>
 			<ipxact:view>
 				<ipxact:name>hierarchy</ipxact:name>
+				<ipxact:componentInstantiationRef>instantiation</ipxact:componentInstantiationRef>
 				<ipxact:designInstantiationRef>design</ipxact:designInstantiationRef>
+				<ipxact:designConfigurationInstantiationRef>artix_wrapper.designcfg</ipxact:designConfigurationInstantiationRef>
 			</ipxact:view>
 		</ipxact:views>
 		<ipxact:instantiations>
+			<ipxact:componentInstantiation>
+				<ipxact:name>instantiation</ipxact:name>
+				<ipxact:moduleName>artix_wrapper</ipxact:moduleName>
+				<ipxact:fileSetRef>
+					<ipxact:localName>rtlSource</ipxact:localName>
+				</ipxact:fileSetRef>
+			</ipxact:componentInstantiation>
 			<ipxact:designInstantiation>
 				<ipxact:name>design</ipxact:name>
 				<ipxact:designRef vendor="aignacio" library="system" name="artix_wrapper.design" version="1.0"/>
 			</ipxact:designInstantiation>
+			<ipxact:designConfigurationInstantiation>
+				<ipxact:name>artix_wrapper.designcfg</ipxact:name>
+				<ipxact:designConfigurationRef vendor="aignacio" library="system" name="artix_wrapper.designcfg" version="1.0"/>
+			</ipxact:designConfigurationInstantiation>
 		</ipxact:instantiations>
 		<ipxact:ports>
-		<ipxact:port>
-			<ipxact:name>clk_sys</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>reset_n</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>jtag_tck</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>jtag_tms</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>jtag_tdi</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>jtag_tdo</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>rx_i</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>tx_o</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>rx_mirror_i</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>tx_mirror_o</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>gpio_out</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>11</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>gpio_in</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>3</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>clk_locked</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>clk_sys</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>reset_n</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>jtag_tck</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>jtag_tms</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>jtag_tdi</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>jtag_tdo</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>rx_i</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>tx_o</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>rx_mirror_i</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>tx_mirror_o</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>gpio_out</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>11</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>gpio_in</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>3</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>clk_locked</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
 		</ipxact:ports>
 	</ipxact:model>
-	<ipxact:description>FPGA wrapper. mmcm is not a component, so clk_sys is not wired to riscv_soc clocks. rx_mirror_i is an unconnected pin. gpio_out, gpio_in, and clk_locked are ad-hoc. VHDL apb_uart is not an instance. USE_SAME_CLOCK_CORE_PERIPH on riscv is 0.</ipxact:description>
+	<ipxact:fileSets>
+		<ipxact:fileSet>
+			<ipxact:name>rtlSource</ipxact:name>
+			<ipxact:file>
+				<ipxact:name>$(REPO_DESIGN)/tb/wrappers/fpga_wrapper/fpga_wrapper.sv</ipxact:name>
+				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+			</ipxact:file>
+			<ipxact:dependency>$(REPO_DESIGN)/tb/inc</ipxact:dependency>
+		</ipxact:fileSet>
+	</ipxact:fileSets>
+	<ipxact:description>FPGA wrapper. rtlSource is $(REPO_DESIGN)/tb/wrappers/fpga_wrapper/fpga_wrapper.sv. mmcm is not a component, so clk_sys is not wired to riscv_soc clocks. rx_mirror_i is an unconnected pin. gpio_out, gpio_in, and clk_locked are ad-hoc. VHDL apb_uart is not an instance. USE_SAME_CLOCK_CORE_PERIPH on riscv is 0.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:kts_attributes>
