@@ -25,7 +25,7 @@
 					<kactus2:adHocVisible portName="irq_sec_i" x="110" y="30"/>
 					<kactus2:adHocVisible portName="sec_lvl_o" x="110" y="40"/>
 				</kactus2:adHocVisibilities>
-				<kactus2:position x="280" y="60"/>
+				<kactus2:position x="400" y="60"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -33,11 +33,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ri5cy_to_ahb" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{7faf47d6-0ade-4e7b-97fe-46830becf5ea}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="haddr_o" x="110" y="30"/>
-					<kactus2:adHocVisible portName="hsel_o" x="110" y="30"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="920" y="60"/>
+				<kactus2:position x="1040" y="60"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -45,11 +41,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ri5cy_to_ahb" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{e224b50e-0431-4b7b-a9d1-768d1fe84dc9}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="haddr_o" x="110" y="30"/>
-					<kactus2:adHocVisible portName="hsel_o" x="110" y="30"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="920" y="270"/>
+				<kactus2:position x="1040" y="240"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -57,12 +49,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="filter_oor" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{77458ab1-fd61-415d-b4fb-ea0c1a39fc30}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="addr_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="input_sel_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="valid_o" x="110" y="40"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="600" y="190"/>
+				<kactus2:position x="720" y="180"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -70,30 +57,11 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="filter_oor" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{5dceae37-ad99-4332-80d5-16e3db4f9a37}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="addr_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="input_sel_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="valid_o" x="110" y="40"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="600" y="60"/>
+				<kactus2:position x="720" y="60"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 	</ipxact:componentInstances>
 	<ipxact:interconnections>
-		<ipxact:interconnection>
-			<ipxact:name>clk</ipxact:name>
-			<ipxact:activeInterface componentRef="riscv_core_i" busRef="clk"/>
-			<ipxact:activeInterface componentRef="instr_ahb" busRef="clk"/>
-			<ipxact:activeInterface componentRef="data_ahb" busRef="clk"/>
-			<ipxact:hierInterface busRef="clk"/>
-		</ipxact:interconnection>
-		<ipxact:interconnection>
-			<ipxact:name>rst</ipxact:name>
-			<ipxact:activeInterface componentRef="riscv_core_i" busRef="rst"/>
-			<ipxact:activeInterface componentRef="instr_ahb" busRef="rst"/>
-			<ipxact:activeInterface componentRef="data_ahb" busRef="rst"/>
-			<ipxact:hierInterface busRef="rst"/>
-		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>instr_mem</ipxact:name>
 			<ipxact:activeInterface componentRef="riscv_core_i" busRef="instr"/>
@@ -107,62 +75,69 @@
 		<ipxact:interconnection>
 			<ipxact:name>ahb_instr_bus</ipxact:name>
 			<ipxact:activeInterface componentRef="instr_ahb" busRef="ahb"/>
+			<ipxact:activeInterface componentRef="ahb_instr_filter" busRef="haddr"/>
+			<ipxact:activeInterface componentRef="ahb_instr_filter" busRef="hsel_o"/>
 			<ipxact:hierInterface busRef="ahb_instr"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>instr_hsel</ipxact:name>
+			<ipxact:activeInterface componentRef="instr_ahb" busRef="hsel"/>
+			<ipxact:activeInterface componentRef="ahb_instr_filter" busRef="hsel_i"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>ahb_data_bus</ipxact:name>
 			<ipxact:activeInterface componentRef="data_ahb" busRef="ahb"/>
+			<ipxact:activeInterface componentRef="ahb_data_filter" busRef="haddr"/>
+			<ipxact:activeInterface componentRef="ahb_data_filter" busRef="hsel_o"/>
 			<ipxact:hierInterface busRef="ahb_data"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>data_hsel</ipxact:name>
+			<ipxact:activeInterface componentRef="data_ahb" busRef="hsel"/>
+			<ipxact:activeInterface componentRef="ahb_data_filter" busRef="hsel_i"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>apu</ipxact:name>
 			<ipxact:activeInterface componentRef="riscv_core_i" busRef="apu"/>
 			<ipxact:hierInterface busRef="apu"/>
 		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_data_filter_hsel_o_to_ahb_data</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_data_filter" busRef="hsel_o"/>
+			<ipxact:hierInterface busRef="ahb_data"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_instr_filter_hsel_o_to_ahb_instr</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_instr_filter" busRef="hsel_o"/>
+			<ipxact:hierInterface busRef="ahb_instr"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>instr_ahb_clk_to_clk</ipxact:name>
+			<ipxact:activeInterface componentRef="instr_ahb" busRef="clk"/>
+			<ipxact:hierInterface busRef="clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>data_ahb_clk_to_clk</ipxact:name>
+			<ipxact:activeInterface componentRef="data_ahb" busRef="clk"/>
+			<ipxact:hierInterface busRef="clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>data_ahb_rst_to_rst</ipxact:name>
+			<ipxact:activeInterface componentRef="data_ahb" busRef="rst"/>
+			<ipxact:hierInterface busRef="rst"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>instr_ahb_rst_to_rst</ipxact:name>
+			<ipxact:activeInterface componentRef="instr_ahb" busRef="rst"/>
+			<ipxact:hierInterface busRef="rst"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>riscv_core_i_rst_to_rst</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="rst"/>
+			<ipxact:hierInterface busRef="rst"/>
+		</ipxact:interconnection>
 	</ipxact:interconnections>
 	<ipxact:adHocConnections>
-		<ipxact:adHocConnection>
-			<ipxact:name>instr_hsel_to_filter</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="instr_ahb" portRef="hsel_o"/>
-				<ipxact:internalPortReference componentRef="ahb_instr_filter" portRef="input_sel_i"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>instr_hsel_from_filter</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_instr_filter" portRef="valid_o"/>
-				<ipxact:externalPortReference portRef="instr_hsel_o"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>instr_haddr</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="instr_ahb" portRef="haddr_o"/>
-				<ipxact:internalPortReference componentRef="ahb_instr_filter" portRef="addr_i"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>data_hsel_to_filter</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="data_ahb" portRef="hsel_o"/>
-				<ipxact:internalPortReference componentRef="ahb_data_filter" portRef="input_sel_i"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>data_hsel_from_filter</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_data_filter" portRef="valid_o"/>
-				<ipxact:externalPortReference portRef="data_hsel_o"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>data_haddr</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="data_ahb" portRef="haddr_o"/>
-				<ipxact:internalPortReference componentRef="ahb_data_filter" portRef="addr_i"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>instr_we</ipxact:name>
 			<ipxact:tiedValue>0</ipxact:tiedValue>
@@ -290,161 +265,164 @@
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 	</ipxact:adHocConnections>
-	<ipxact:description>RI5CY AHB platform design. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr_bus and ahb_data_bus connect ri5cy_to_ahb.ahb to hier ahb_instr and ahb_data. HSEL stays ad-hoc through filter_oor. HADDR is also tapped ad-hoc to filter addr_i. apu connects riscv_core_i.apu to hier apu. Instruction we, be, and wdata are tied. error_o and ext_perf_counters_i are open. apu_master_type_o is omitted because WAPUTYPE is 0. Active-low core_rstn.</ipxact:description>
+	<ipxact:description>RI5CY AHB platform design. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr_bus connects instr_ahb.ahb, ahb_instr_filter.haddr, and ahb_instr_filter.hsel_o to hier ahb_instr. ahb_data_bus does the same for data. HADDR is on the converter, the filter haddr, and hier. Hier HSEL is driven by filter hsel_o. instr_hsel and data_hsel connect converter hsel to filter hsel_i. apu connects riscv_core_i.apu to hier apu. Instruction we, be, and wdata are tied. error_o and ext_perf_counters_i are open. apu_master_type_o is omitted because WAPUTYPE is 0. Active-low core_rstn.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:columnLayout>
 			<kactus2:column name="IO" contentType="0" allowedItems="1" minWidth="119" width="119" x="0"/>
-			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="120"/>
-			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="440"/>
-			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="760"/>
+			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="240"/>
+			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="560"/>
+			<kactus2:column name="Components" contentType="2" allowedItems="2" minWidth="319" width="319" x="880"/>
+			<kactus2:column name="Ad-Hoc" contentType="0" allowedItems="1" minWidth="119" width="119" x="120"/>
 		</kactus2:columnLayout>
 		<kactus2:routes>
-			<kactus2:route kactus2:connRef="clk" kactus2:offPage="true">
-				<kactus2:position x="420" y="360"/>
-				<kactus2:position x="90" y="2150"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="rst" kactus2:offPage="true">
-				<kactus2:position x="140" y="100"/>
-				<kactus2:position x="90" y="2110"/>
-			</kactus2:route>
 			<kactus2:route kactus2:connRef="instr_mem" kactus2:offPage="true">
-				<kactus2:position x="420" y="380"/>
-				<kactus2:position x="1060" y="150"/>
+				<kactus2:position x="540" y="380"/>
+				<kactus2:position x="1180" y="130"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="data_mem" kactus2:offPage="true">
-				<kactus2:position x="140" y="130"/>
-				<kactus2:position x="1060" y="360"/>
+				<kactus2:position x="260" y="130"/>
+				<kactus2:position x="1180" y="310"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_instr_bus" kactus2:offPage="true">
-				<kactus2:position x="780" y="130"/>
-				<kactus2:position x="90" y="2070"/>
+				<kactus2:position x="900" y="130"/>
+				<kactus2:position x="860" y="220"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_data_bus" kactus2:offPage="true">
-				<kactus2:position x="780" y="340"/>
-				<kactus2:position x="90" y="2030"/>
+				<kactus2:position x="900" y="310"/>
+				<kactus2:position x="860" y="100"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="apu" kactus2:offPage="true">
-				<kactus2:position x="420" y="400"/>
-				<kactus2:position x="90" y="70"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="instr_hsel_to_filter" kactus2:offPage="true">
-				<kactus2:position x="1060" y="90"/>
-				<kactus2:position x="740" y="250"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="instr_hsel_from_filter" kactus2:offPage="true">
-				<kactus2:position x="90" y="1990"/>
-				<kactus2:position x="740" y="230"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="instr_haddr" kactus2:offPage="true">
-				<kactus2:position x="1060" y="110"/>
-				<kactus2:position x="740" y="270"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="data_hsel_to_filter" kactus2:offPage="true">
-				<kactus2:position x="1060" y="300"/>
-				<kactus2:position x="740" y="120"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="data_hsel_from_filter" kactus2:offPage="true">
-				<kactus2:position x="90" y="400"/>
-				<kactus2:position x="740" y="100"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="data_haddr" kactus2:offPage="true">
-				<kactus2:position x="1060" y="320"/>
-				<kactus2:position x="740" y="140"/>
+				<kactus2:position x="540" y="400"/>
+				<kactus2:position x="90" y="160"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="clk_en_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="850"/>
-				<kactus2:position x="420" y="320"/>
+				<kactus2:position x="210" y="670"/>
+				<kactus2:position x="540" y="320"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="boot_addr_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="780"/>
-				<kactus2:position x="420" y="340"/>
+				<kactus2:position x="210" y="620"/>
+				<kactus2:position x="540" y="340"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="core_id_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="730"/>
-				<kactus2:position x="420" y="260"/>
+				<kactus2:position x="210" y="540"/>
+				<kactus2:position x="540" y="260"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="cluster_id_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="690"/>
-				<kactus2:position x="420" y="300"/>
+				<kactus2:position x="210" y="580"/>
+				<kactus2:position x="540" y="300"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="fetch_enable_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="630"/>
-				<kactus2:position x="420" y="220"/>
+				<kactus2:position x="210" y="470"/>
+				<kactus2:position x="540" y="220"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="debug_req_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="580"/>
-				<kactus2:position x="420" y="240"/>
+				<kactus2:position x="210" y="340"/>
+				<kactus2:position x="540" y="240"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="irq_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="330"/>
-				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="210" y="270"/>
+				<kactus2:position x="540" y="180"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="irq_id_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="270"/>
-				<kactus2:position x="420" y="160"/>
+				<kactus2:position x="210" y="220"/>
+				<kactus2:position x="540" y="160"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="irq_sec_i" kactus2:offPage="true">
-				<kactus2:position x="90" y="230"/>
-				<kactus2:position x="420" y="120"/>
+				<kactus2:position x="210" y="180"/>
+				<kactus2:position x="540" y="120"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="core_busy_o" kactus2:offPage="true">
-				<kactus2:position x="90" y="520"/>
-				<kactus2:position x="420" y="280"/>
+				<kactus2:position x="210" y="430"/>
+				<kactus2:position x="540" y="280"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="sec_lvl_o" kactus2:offPage="true">
-				<kactus2:position x="90" y="470"/>
-				<kactus2:position x="420" y="100"/>
+				<kactus2:position x="210" y="380"/>
+				<kactus2:position x="540" y="100"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="irq_ack_o" kactus2:offPage="true">
-				<kactus2:position x="90" y="150"/>
-				<kactus2:position x="420" y="200"/>
+				<kactus2:position x="210" y="80"/>
+				<kactus2:position x="540" y="200"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="irq_id_o" kactus2:offPage="true">
-				<kactus2:position x="90" y="190"/>
-				<kactus2:position x="420" y="140"/>
+				<kactus2:position x="210" y="130"/>
+				<kactus2:position x="540" y="140"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="instr_hsel" kactus2:offPage="true">
+				<kactus2:position x="1180" y="160"/>
+				<kactus2:position x="580" y="220"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="data_hsel" kactus2:offPage="true">
+				<kactus2:position x="1180" y="340"/>
+				<kactus2:position x="580" y="100"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_data_filter_hsel_o_to_ahb_data" kactus2:offPage="true">
+				<kactus2:position x="860" y="130"/>
+				<kactus2:position x="90" y="70"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_instr_filter_hsel_o_to_ahb_instr" kactus2:offPage="true">
+				<kactus2:position x="860" y="250"/>
+				<kactus2:position x="90" y="110"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="instr_ahb_clk_to_clk" kactus2:offPage="true">
+				<kactus2:position x="1180" y="100"/>
+				<kactus2:position x="90" y="460"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="data_ahb_clk_to_clk" kactus2:offPage="true">
+				<kactus2:position x="1180" y="280"/>
+				<kactus2:position x="90" y="460"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="data_ahb_rst_to_rst" kactus2:offPage="true">
+				<kactus2:position x="900" y="280"/>
+				<kactus2:position x="90" y="400"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="instr_ahb_rst_to_rst" kactus2:offPage="true">
+				<kactus2:position x="900" y="100"/>
+				<kactus2:position x="90" y="400"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="riscv_core_i_rst_to_rst" kactus2:offPage="false">
+				<kactus2:position x="260" y="100"/>
+				<kactus2:position x="90" y="400"/>
 			</kactus2:route>
 		</kactus2:routes>
 		<kactus2:adHocVisibilities>
-			<kactus2:adHocVisible portName="boot_addr_i" x="60" y="780"/>
-			<kactus2:adHocVisible portName="clk_en_i" x="60" y="850"/>
-			<kactus2:adHocVisible portName="cluster_id_i" x="60" y="690"/>
-			<kactus2:adHocVisible portName="core_busy_o" x="60" y="520"/>
-			<kactus2:adHocVisible portName="core_id_i" x="60" y="730"/>
-			<kactus2:adHocVisible portName="data_hsel_o" x="60" y="400"/>
-			<kactus2:adHocVisible portName="debug_req_i" x="60" y="580"/>
-			<kactus2:adHocVisible portName="fetch_enable_i" x="60" y="630"/>
-			<kactus2:adHocVisible portName="instr_hsel_o" x="60" y="1990"/>
-			<kactus2:adHocVisible portName="irq_ack_o" x="60" y="150"/>
-			<kactus2:adHocVisible portName="irq_i" x="60" y="330"/>
-			<kactus2:adHocVisible portName="irq_id_i" x="60" y="270"/>
-			<kactus2:adHocVisible portName="irq_id_o" x="60" y="190"/>
-			<kactus2:adHocVisible portName="irq_sec_i" x="60" y="230"/>
-			<kactus2:adHocVisible portName="sec_lvl_o" x="60" y="470"/>
+			<kactus2:adHocVisible portName="boot_addr_i" x="180" y="620"/>
+			<kactus2:adHocVisible portName="clk_en_i" x="180" y="670"/>
+			<kactus2:adHocVisible portName="cluster_id_i" x="180" y="580"/>
+			<kactus2:adHocVisible portName="core_busy_o" x="180" y="430"/>
+			<kactus2:adHocVisible portName="core_id_i" x="180" y="540"/>
+			<kactus2:adHocVisible portName="debug_req_i" x="180" y="340"/>
+			<kactus2:adHocVisible portName="fetch_enable_i" x="180" y="470"/>
+			<kactus2:adHocVisible portName="irq_ack_o" x="180" y="80"/>
+			<kactus2:adHocVisible portName="irq_i" x="180" y="270"/>
+			<kactus2:adHocVisible portName="irq_id_i" x="180" y="220"/>
+			<kactus2:adHocVisible portName="irq_id_o" x="180" y="130"/>
+			<kactus2:adHocVisible portName="irq_sec_i" x="180" y="180"/>
+			<kactus2:adHocVisible portName="sec_lvl_o" x="180" y="380"/>
 		</kactus2:adHocVisibilities>
 		<kactus2:interfaceGraphics>
 			<kactus2:name>clk</kactus2:name>
-			<kactus2:position x="60" y="2150"/>
+			<kactus2:position x="60" y="460"/>
 			<kactus2:direction x="1" y="0"/>
 		</kactus2:interfaceGraphics>
 		<kactus2:interfaceGraphics>
 			<kactus2:name>rst</kactus2:name>
-			<kactus2:position x="60" y="2110"/>
+			<kactus2:position x="60" y="400"/>
 			<kactus2:direction x="1" y="0"/>
 		</kactus2:interfaceGraphics>
 		<kactus2:interfaceGraphics>
 			<kactus2:name>ahb_instr</kactus2:name>
-			<kactus2:position x="60" y="2070"/>
+			<kactus2:position x="60" y="110"/>
 			<kactus2:direction x="1" y="0"/>
 		</kactus2:interfaceGraphics>
 		<kactus2:interfaceGraphics>
 			<kactus2:name>ahb_data</kactus2:name>
-			<kactus2:position x="60" y="2030"/>
+			<kactus2:position x="60" y="70"/>
 			<kactus2:direction x="1" y="0"/>
 		</kactus2:interfaceGraphics>
 		<kactus2:interfaceGraphics>
 			<kactus2:name>apu</kactus2:name>
-			<kactus2:position x="60" y="70"/>
+			<kactus2:position x="60" y="160"/>
 			<kactus2:direction x="1" y="0"/>
 		</kactus2:interfaceGraphics>
 	</ipxact:vendorExtensions>

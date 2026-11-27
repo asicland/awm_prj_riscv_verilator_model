@@ -50,7 +50,7 @@ fileSet은 `Makefile`의 `SRC_RI5CY`, `COMMON_CELLS`, `SRC_FPNEW`에서 `ips/ris
 
 VLNV `aignacio:ip:filter_oor:1.0`. 인스턴스 `ahb_instr_filter`, `ahb_data_filter`. component는 하나다. `riscv_soc`의 직접 인스턴스가 아니다.
 
-버스 인터페이스는 없다. `addr_i[31:0]`, `input_sel_i`, `valid_o`, `error_o`는 ad-hoc다.
+`haddr`는 slave `asicland:if_ahb:ahb3lite_rtl:haddr`다. `hsel_i`는 slave, `hsel_o`는 master이고 absDef는 `asicland:if_ahb:ahb3lite_rtl:hsel`이다. `error_o`는 ad-hoc다.
 
 fileSet: `ips/utils/filter_oor.sv`. `tb/inc/config_soc.v`는 include다.
 

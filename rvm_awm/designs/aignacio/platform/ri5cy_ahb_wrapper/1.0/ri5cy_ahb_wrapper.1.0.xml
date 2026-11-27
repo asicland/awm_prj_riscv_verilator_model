@@ -21,6 +21,12 @@
 								<ipxact:name>core_clk</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>clk_en</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:logicalTieOff>1'h0</ipxact:logicalTieOff>
+						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
@@ -419,7 +425,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hsel_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -431,7 +437,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_haddr_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>31</ipxact:left>
@@ -443,7 +449,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hwdata_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>31</ipxact:left>
@@ -455,7 +461,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hrdata_i</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>31</ipxact:left>
@@ -467,7 +473,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hwrite_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -479,7 +485,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hsize_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>2</ipxact:left>
@@ -491,7 +497,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hburst_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>2</ipxact:left>
@@ -503,7 +509,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hprot_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>3</ipxact:left>
@@ -515,7 +521,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_htrans_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>1</ipxact:left>
@@ -527,7 +533,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hmastlock_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -539,7 +545,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hready_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -551,7 +557,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hreadyout_i</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -563,7 +569,7 @@
 			<ipxact:port>
 				<ipxact:name>instr_hresp_i</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -575,7 +581,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hsel_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -587,7 +593,7 @@
 			<ipxact:port>
 				<ipxact:name>data_haddr_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>31</ipxact:left>
@@ -599,7 +605,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hwdata_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>31</ipxact:left>
@@ -611,7 +617,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hrdata_i</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>31</ipxact:left>
@@ -623,7 +629,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hwrite_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -635,7 +641,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hsize_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>2</ipxact:left>
@@ -647,7 +653,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hburst_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>2</ipxact:left>
@@ -659,7 +665,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hprot_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>3</ipxact:left>
@@ -671,7 +677,7 @@
 			<ipxact:port>
 				<ipxact:name>data_htrans_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>1</ipxact:left>
@@ -683,7 +689,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hmastlock_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -695,7 +701,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hready_o</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -707,7 +713,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hreadyout_i</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>
@@ -719,7 +725,7 @@
 			<ipxact:port>
 				<ipxact:name>data_hresp_i</ipxact:name>
 				<ipxact:wire>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 					<ipxact:vectors>
 						<ipxact:vector>
 							<ipxact:left>0</ipxact:left>

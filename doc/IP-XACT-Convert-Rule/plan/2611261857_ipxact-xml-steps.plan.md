@@ -91,7 +91,7 @@ view 이름은 `hierarchy`다. leaf fileSet은 없다. `ri5cy_ahb_wrapper.sv`는
 
 ### 3.1 interconnection
 
-인스턴스 사이 연결과 경계 portMap은 [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md)다. `HSEL`은 `filter_oor`가 가르므로 AHB interconnection에서 빼고 ad-hoc로 둔다. 명령 메모리의 `we`, `be`, `wdata`는 `instr_ahb`의 상수다.
+인스턴스 사이 연결과 경계 portMap은 [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md)다. `HADDR`와 hier `HSEL`은 `ahb_instr_bus`와 `ahb_data_bus`다. 변환기 `hsel`은 `instr_hsel`과 `data_hsel`로 필터 `hsel_i`에 잇는다. 명령 메모리의 `we`, `be`, `wdata`는 `instr_ahb`의 상수다.
 
 경계 버스는 다음이다.
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ipxact:designConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+<ipxact:designConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:AWM="https://asicland.com" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
 	<ipxact:vendor>aignacio</ipxact:vendor>
 	<ipxact:library>platform</ipxact:library>
 	<ipxact:name>ri5cy_ahb_wrapper.designcfg</ipxact:name>
@@ -7,53 +7,23 @@
 	<ipxact:designRef vendor="aignacio" library="platform" name="ri5cy_ahb_wrapper.design" version="1.0"/>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>riscv_core_i</ipxact:instanceName>
-		<ipxact:viewName>rtl</ipxact:viewName>
-		<ipxact:configurableElementValues>
-			<ipxact:configurableElementValue referenceId="N_EXT_PERF_COUNTERS">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="INSTR_RDATA_WIDTH">32</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="PULP_SECURE">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="N_PMP_ENTRIES">16</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="USE_PMP">1</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="PULP_CLUSTER">1</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="FPU">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="Zfinx">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="FP_DIVSQRT">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="SHARED_FP">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="SHARED_DSP_MULT">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="SHARED_INT_MULT">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="SHARED_INT_DIV">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="SHARED_FP_DIVSQRT">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="WAPUTYPE">0</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="APU_NARGS_CPU">3</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="APU_WOP_CPU">6</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="APU_NDSFLAGS_CPU">15</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="APU_NUSFLAGS_CPU">5</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="DM_HaltAddress">0x1A110800</ipxact:configurableElementValue>
-		</ipxact:configurableElementValues>
+		<ipxact:view viewRef=""/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>instr_ahb</ipxact:instanceName>
-		<ipxact:viewName>rtl</ipxact:viewName>
-		<ipxact:configurableElementValues>
-			<ipxact:configurableElementValue referenceId="AHB_ADDR_WIDTH">32</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="AHB_DATA_WIDTH">32</ipxact:configurableElementValue>
-		</ipxact:configurableElementValues>
+		<ipxact:view viewRef=""/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>data_ahb</ipxact:instanceName>
-		<ipxact:viewName>rtl</ipxact:viewName>
-		<ipxact:configurableElementValues>
-			<ipxact:configurableElementValue referenceId="AHB_ADDR_WIDTH">32</ipxact:configurableElementValue>
-			<ipxact:configurableElementValue referenceId="AHB_DATA_WIDTH">32</ipxact:configurableElementValue>
-		</ipxact:configurableElementValues>
+		<ipxact:view viewRef=""/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_instr_filter</ipxact:instanceName>
-		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:view viewRef=""/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_data_filter</ipxact:instanceName>
-		<ipxact:viewName>rtl</ipxact:viewName>
+		<ipxact:view viewRef=""/>
 	</ipxact:viewConfiguration>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>

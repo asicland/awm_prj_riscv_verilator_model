@@ -57,25 +57,34 @@ hier `rst`에 연결하는 인스턴스: `riscv_core_i.rst`, `instr_ahb.rst`, `d
 
 ### AHB
 
-`instr_ahb.ahb`와 `data_ahb.ahb`의 absDef는 `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다. hier `ahb_instr`과 `ahb_data`는 경계의 `asicland:if_ahb:ahb3lite_rtl:all`이다. 이 interconnection에 `HSEL`은 없다. 변환기 `HSEL`은 `asicland:if_ahb:ahb3lite_rtl:hsel`이고 필터 `input_sel_i`로 간다. 필터에는 버스 인터페이스가 없다.
+`ahb_instr_bus`와 `ahb_data_bus`가 명령 AHB와 데이터 AHB를 경계로 내보낸다. busType은 `asicland:if_ahb:ahb3lite:1.0`이다.
 
-| interconnection | 쪽 A | 쪽 B | 쪽 A absDef |
-|---|---|---|---|
-| `ahb_instr_bus` | `instr_ahb.ahb` | hier `ahb_instr` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
-| `ahb_data_bus` | `data_ahb.ahb` | hier `ahb_data` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
+`instr_ahb.ahb`와 `data_ahb.ahb`의 absDef는 `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다. hier `ahb_instr`과 `ahb_data`는 `asicland:if_ahb:ahb3lite_rtl:all`이다. 변환기 `ahb`에는 `HSEL`이 없다.
 
-`HADDR`는 변환기 `haddr_o`와 hier 포트와 필터 `addr_i`가 한 넷이다. hier와 변환기의 `HADDR`는 위 interconnection이다. 필터 `addr_i`는 그 넷의 ad-hoc 탭이다.
+필터 `haddr`의 absDef는 `asicland:if_ahb:ahb3lite_rtl:haddr`다. `HADDR`는 변환기 `ahb`, 필터 `haddr`, hier가 한 interconnection이다.
 
-`hsel` 버스와 필터 `valid_o`, `HADDR` 탭이다.
+필터 `hsel_o`의 absDef는 `asicland:if_ahb:ahb3lite_rtl:hsel`이다. hier `HSEL`은 이 인터페이스가 구동한다. 변환기 `hsel`은 그 넷에 없다.
 
-| 종류 | 소스 | 목적지 |
+변환기 `hsel`과 필터 `hsel_i`는 별도 interconnection이다. absDef는 둘 다 `asicland:if_ahb:ahb3lite_rtl:hsel`이다.
+
+| interconnection | 참여자 | absDef |
 |---|---|---|
-| 버스 `hsel` | `instr_ahb.hsel` | `ahb_instr_filter.input_sel_i` |
-| ad-hoc | `ahb_instr_filter.valid_o` | hier `instr_hsel_o` |
-| ad-hoc | `instr_ahb.haddr_o` | `ahb_instr_filter.addr_i` |
-| 버스 `hsel` | `data_ahb.hsel` | `ahb_data_filter.input_sel_i` |
-| ad-hoc | `ahb_data_filter.valid_o` | hier `data_hsel_o` |
-| ad-hoc | `data_ahb.haddr_o` | `ahb_data_filter.addr_i` |
+| `ahb_instr_bus` | `instr_ahb.ahb` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
+| `ahb_instr_bus` | `ahb_instr_filter.haddr` | `asicland:if_ahb:ahb3lite_rtl:haddr` |
+| `ahb_instr_bus` | `ahb_instr_filter.hsel_o` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| `ahb_instr_bus` | hier `ahb_instr` | `asicland:if_ahb:ahb3lite_rtl:all` |
+| `instr_hsel` | `instr_ahb.hsel` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| `instr_hsel` | `ahb_instr_filter.hsel_i` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| `ahb_data_bus` | `data_ahb.ahb` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
+| `ahb_data_bus` | `ahb_data_filter.haddr` | `asicland:if_ahb:ahb3lite_rtl:haddr` |
+| `ahb_data_bus` | `ahb_data_filter.hsel_o` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| `ahb_data_bus` | hier `ahb_data` | `asicland:if_ahb:ahb3lite_rtl:all` |
+| `data_hsel` | `data_ahb.hsel` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| `data_hsel` | `ahb_data_filter.hsel_i` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+
+`ahb_instr_bus`에서 `HADDR`는 세 참여자에 있다. `HSEL`은 `ahb_instr_filter.hsel_o`와 hier `ahb_instr`만 잇는다. 그 밖 logical은 `instr_ahb.ahb`와 hier `ahb_instr`만 잇는다. `ahb_data_bus`도 같다.
+
+`instr_hsel`과 `data_hsel`의 logical은 `HSEL`이다. `error_o`는 interconnection에 넣지 않는다.
 
 `riscv_core_i.apu`는 hier `apu`다. interconnection 이름은 `apu`다. absDef는 `aignacio:if_apu:apu_master_rtl:all`이다.
 
@@ -145,12 +154,11 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 | 버스 | `clk` | hier `clk` (`core_clk`) |
 | 버스 | `rst` | hier `rst` (`core_rstn`) |
 | 버스 | `mem` | `riscv_core_i.instr`. interconnection `instr_mem` |
-| 버스 | `ahb` | hier `ahb_instr`. interconnection `ahb_instr_bus`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
-| 버스 | `hsel` | `ahb_instr_filter.input_sel_i`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `ahb` | `ahb_instr_bus`. hier `ahb_instr`, `ahb_instr_filter.haddr`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
+| 버스 | `hsel` | `instr_hsel`. `ahb_instr_filter.hsel_i`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
 | ad-hoc | `we_i` | 상수 0 |
 | ad-hoc | `be_i` | 상수 `4'hf` |
 | ad-hoc | `wdata_i` | 상수 0 |
-| ad-hoc | `haddr_o` | `ahb_instr_filter.addr_i`. hier `instr_haddr_o`와 같은 넷이고, hier 쪽은 `ahb_instr_bus`의 `HADDR`다 |
 
 ### `data_ahb`
 
@@ -161,33 +169,89 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 | 버스 | `clk` | hier `clk` (`core_clk`) |
 | 버스 | `rst` | hier `rst` (`core_rstn`) |
 | 버스 | `mem` | `riscv_core_i.data`. interconnection `data_mem` |
-| 버스 | `ahb` | hier `ahb_data`. interconnection `ahb_data_bus`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
-| 버스 | `hsel` | `ahb_data_filter.input_sel_i`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| ad-hoc | `haddr_o` | `ahb_data_filter.addr_i`. hier `data_haddr_o`와 같은 넷이고, hier 쪽은 `ahb_data_bus`의 `HADDR`다 |
+| 버스 | `ahb` | `ahb_data_bus`. hier `ahb_data`, `ahb_data_filter.haddr`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
+| 버스 | `hsel` | `data_hsel`. `ahb_data_filter.hsel_i`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
 
 ### `ahb_instr_filter`
 
-`aignacio:ip:filter_oor:1.0`. 버스 인터페이스는 없다.
+`aignacio:ip:filter_oor:1.0`.
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| ad-hoc | `addr_i` | `instr_ahb.haddr_o` |
-| ad-hoc | `input_sel_i` | `instr_ahb.hsel_o` |
-| ad-hoc | `valid_o` | hier `instr_hsel_o`. `ahb_instr`의 `HSEL` |
+| 버스 | `haddr` | `ahb_instr_bus`. `instr_ahb.ahb`의 `HADDR`, hier `ahb_instr`의 `HADDR`. absDef `asicland:if_ahb:ahb3lite_rtl:haddr` |
+| 버스 | `hsel_i` | `instr_hsel`. `instr_ahb.hsel`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `hsel_o` | `ahb_instr_bus`. hier `ahb_instr`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
 | ad-hoc | `error_o` | 연결 없음 |
 
 ### `ahb_data_filter`
 
-`aignacio:ip:filter_oor:1.0`. 버스 인터페이스는 없다.
+`aignacio:ip:filter_oor:1.0`.
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| ad-hoc | `addr_i` | `data_ahb.haddr_o` |
-| ad-hoc | `input_sel_i` | `data_ahb.hsel_o` |
-| ad-hoc | `valid_o` | hier `data_hsel_o`. `ahb_data`의 `HSEL` |
+| 버스 | `haddr` | `ahb_data_bus`. `data_ahb.ahb`의 `HADDR`, hier `ahb_data`의 `HADDR`. absDef `asicland:if_ahb:ahb3lite_rtl:haddr` |
+| 버스 | `hsel_i` | `data_hsel`. `data_ahb.hsel`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `hsel_o` | `ahb_data_bus`. hier `ahb_data`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
 | ad-hoc | `error_o` | 연결 없음 |
 
 ## 경계 포트
+
+physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다. `N_EXT_PERF_COUNTERS`와 `WAPUTYPE`가 0이면 그 두 포트 폭은 0이다.
+
+| 포트 | 방향 | 폭 |
+|---|---|---|
+| `core_clk` | in | 1 |
+| `core_rstn` | in | 1 |
+| `clk_en_i` | in | 1 |
+| `boot_addr_i` | in | 32 |
+| `core_id_i` | in | 4 |
+| `cluster_id_i` | in | 6 |
+| `fetch_enable_i` | in | 1 |
+| `core_busy_o` | out | 1 |
+| `ext_perf_counters_i` | in | `N_EXT_PERF_COUNTERS` |
+| `debug_req_i` | in | 1 |
+| `sec_lvl_o` | out | 1 |
+| `irq_i` | in | 1 |
+| `irq_id_i` | in | 5 |
+| `irq_ack_o` | out | 1 |
+| `irq_id_o` | out | 5 |
+| `irq_sec_i` | in | 1 |
+| `apu_master_req_o` | out | 1 |
+| `apu_master_ready_o` | out | 1 |
+| `apu_master_gnt_i` | in | 1 |
+| `apu_master_operands_o` | out | `APU_NARGS_CPU` × 32 |
+| `apu_master_op_o` | out | `APU_WOP_CPU` |
+| `apu_master_type_o` | out | `WAPUTYPE` |
+| `apu_master_flags_o` | out | `APU_NDSFLAGS_CPU` |
+| `apu_master_valid_i` | in | 1 |
+| `apu_master_result_i` | in | 32 |
+| `apu_master_flags_i` | in | `APU_NUSFLAGS_CPU` |
+| `instr_hsel_o` | out | 1 |
+| `instr_haddr_o` | out | `AHB_ADDR_WIDTH` |
+| `instr_hwdata_o` | out | `AHB_DATA_WIDTH` |
+| `instr_hwrite_o` | out | 1 |
+| `instr_hsize_o` | out | 3 |
+| `instr_hburst_o` | out | 3 |
+| `instr_hprot_o` | out | 4 |
+| `instr_htrans_o` | out | 2 |
+| `instr_hmastlock_o` | out | 1 |
+| `instr_hready_o` | out | 1 |
+| `instr_hrdata_i` | in | `AHB_DATA_WIDTH` |
+| `instr_hreadyout_i` | in | 1 |
+| `instr_hresp_i` | in | 1 |
+| `data_hsel_o` | out | 1 |
+| `data_haddr_o` | out | `AHB_ADDR_WIDTH` |
+| `data_hwdata_o` | out | `AHB_DATA_WIDTH` |
+| `data_hwrite_o` | out | 1 |
+| `data_hsize_o` | out | 3 |
+| `data_hburst_o` | out | 3 |
+| `data_hprot_o` | out | 4 |
+| `data_htrans_o` | out | 2 |
+| `data_hmastlock_o` | out | 1 |
+| `data_hready_o` | out | 1 |
+| `data_hrdata_i` | in | `AHB_DATA_WIDTH` |
+| `data_hreadyout_i` | in | 1 |
+| `data_hresp_i` | in | 1 |
 
 클록은 `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0`의 `clk`다. 리셋은 `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw`의 `reset_hw`다. 둘 다 slave다. AHB 두 개는 `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` master다. `HMASTLOCK` 핀이 있다.
 
@@ -248,4 +312,4 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 
 `apu`의 물리 이름과 logical 이름은 같다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다. `chip`은 이 인터페이스를 interconnection으로 잇지 않는다. 입력은 상수 0이고 출력은 열린다.
 
-ad-hoc: `boot_addr_i[31:0]`, `core_id_i[3:0]`, `cluster_id_i[5:0]`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, `debug_req_i`, `sec_lvl_o`, `irq_i`, `irq_id_i[4:0]`, `irq_ack_o`, `irq_id_o[4:0]`, `irq_sec_i`.
+ad-hoc: `clk_en_i`, `boot_addr_i[31:0]`, `core_id_i[3:0]`, `cluster_id_i[5:0]`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, `debug_req_i`, `sec_lvl_o`, `irq_i`, `irq_id_i[4:0]`, `irq_ack_o`, `irq_id_o[4:0]`, `irq_sec_i`.

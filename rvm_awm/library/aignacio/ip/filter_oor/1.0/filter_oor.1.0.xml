@@ -4,6 +4,70 @@
 	<ipxact:library>ip</ipxact:library>
 	<ipxact:name>filter_oor</ipxact:name>
 	<ipxact:version>1.0</ipxact:version>
+	<ipxact:busInterfaces>
+		<ipxact:busInterface>
+			<ipxact:name>haddr</ipxact:name>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="haddr"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>HADDR</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>addr_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave>
+			</ipxact:slave>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>hsel_i</ipxact:name>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="hsel"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>HSEL</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>input_sel_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave>
+			</ipxact:slave>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>hsel_o</ipxact:name>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="hsel"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>HSEL</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>valid_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+	</ipxact:busInterfaces>
 	<ipxact:model>
 		<ipxact:views>
 			<ipxact:view>
@@ -86,7 +150,7 @@
 			<ipxact:dependency>$(REPO_DESIGN)/tb/inc</ipxact:dependency>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>Out-of-range AHB select filter. Instances ahb_instr_filter and ahb_data_filter are in aignacio:platform:ri5cy_ahb_wrapper.design:1.0. No bus interfaces. error_o is left open. Not a direct instance of aignacio:chip:riscv_soc:1.0.</ipxact:description>
+	<ipxact:description>Out-of-range AHB select filter. Instances ahb_instr_filter and ahb_data_filter are in aignacio:platform:ri5cy_ahb_wrapper.design:1.0. haddr is a slave on asicland:if_ahb:ahb3lite_rtl:haddr. hsel_i is a slave and hsel_o is a master on asicland:if_ahb:ahb3lite_rtl:hsel. error_o is left open. Not a direct instance of aignacio:chip:riscv_soc:1.0.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:kts_attributes>

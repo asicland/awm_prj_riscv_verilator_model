@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ipxact:abstractionDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+<ipxact:abstractionDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:AWM="https://asicland.com" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
 	<ipxact:vendor>aignacio</ipxact:vendor>
 	<ipxact:library>if_apu</ipxact:library>
 	<ipxact:name>apu_master_rtl</ipxact:name>
@@ -92,12 +92,12 @@
 			<ipxact:description>apu_master_type_o. Width 0. Presence required.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
-					<ipxact:presence>required</ipxact:presence>
+					<ipxact:presence>illegal</ipxact:presence>
 					<ipxact:width>0</ipxact:width>
 					<ipxact:direction>out</ipxact:direction>
 				</ipxact:onMaster>
 				<ipxact:onSlave>
-					<ipxact:presence>required</ipxact:presence>
+					<ipxact:presence>illegal</ipxact:presence>
 					<ipxact:width>0</ipxact:width>
 					<ipxact:direction>in</ipxact:direction>
 				</ipxact:onSlave>
