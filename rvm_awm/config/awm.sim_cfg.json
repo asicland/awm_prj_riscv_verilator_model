@@ -1,9 +1,18 @@
 {
     "tool_server":{
-        "remote": true,
-        "remote_server_addr": "10.10.10.224",
-        "remote_server_port_number": 59830,
-        "remote_server_prject_root_path": "/home/hthwang/bin/AWorldMagic/Project"
+
+        "type": "wsl",
+        "type-note": "remote/wsl/local",
+
+        "remote": {
+            "server_addr": "10.10.10.224",
+            "server_port_number": 59830,
+            "server_prject_root_path": "/home/hthwang/bin/AWorldMagic/Project"
+        },
+
+        "wsl": {
+            "note": "describe  wsl property in this object"
+        }
     },
 
 

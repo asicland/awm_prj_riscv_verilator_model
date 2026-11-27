@@ -1,6 +1,6 @@
 #!/bin/bash
 export MAIN_APP=AWorldMagic
-
+export PATH=${HOME}/bin/local/verilator/5.052/bin/:$PATH
 
 . "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 # link_ip_lib
