@@ -20,12 +20,13 @@ VLNV `aignacio:platform:ri5cy_ahb_wrapper:1.0`. 인스턴스 `riscv_cpu`.
 |---|---|---|---|
 | `clk` | slave | `wire_1ch` | `core_clk` |
 | `rst` | slave | `wire:hw` | `core_rstn` |
-| `ahb_instr` | master | `ahb3lite_rtl` | `instr_h*` |
-| `ahb_data` | master | `ahb3lite_rtl` | `data_h*` |
+| `ahb_instr` | master | `ahb3lite_rtl:all` | `instr_h*` |
+| `ahb_data` | master | `ahb3lite_rtl:all` | `data_h*` |
+| `apu` | master | `apu_master_rtl:all` | `apu_master_*` |
 
 AHB 물리 이름은 `instr_hsel_o`, `instr_haddr_o`, `instr_hwdata_o`, `instr_hwrite_o`, `instr_hsize_o`, `instr_hburst_o`, `instr_hprot_o`, `instr_htrans_o`, `instr_hmastlock_o`, `instr_hready_o`, `instr_hrdata_i`, `instr_hreadyout_i`, `instr_hresp_i`다. data 쪽은 `data_` 접두다.
 
-버스로 묶지 않는 포트: `clk_en_i`, `boot_addr_i[31:0]`, `core_id_i[3:0]`, `cluster_id_i[5:0]`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, `debug_req_i`, `sec_lvl_o`, `irq_i`, `irq_id_i[4:0]`, `irq_ack_o`, `irq_id_o[4:0]`, `irq_sec_i`, APU 포트 전부.
+버스로 묶지 않는 포트: `clk_en_i`, `boot_addr_i[31:0]`, `core_id_i[3:0]`, `cluster_id_i[5:0]`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, `debug_req_i`, `sec_lvl_o`, `irq_i`, `irq_id_i[4:0]`, `irq_ack_o`, `irq_id_o[4:0]`, `irq_sec_i`.
 
 이 component의 view는 `hierarchy`이고 design은 `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`이다. leaf용 fileSet은 없다. 인스턴스는 `riscv_core_i`, `instr_ahb`, `data_ahb`, `ahb_instr_filter`, `ahb_data_filter`다. 연결과 파라미터는 [design/platform/ri5cy_ahb_wrapper.md](../design/platform/ri5cy_ahb_wrapper.md)다.
 
@@ -39,6 +40,7 @@ VLNV `aignacio:ip:riscv_core:1.0`. 인스턴스 `riscv_core_i`.
 | `rst` | slave, `wire:hw` | `rst_ni` |
 | `instr` | master, `ri5cy_mem_master` | `instr_req_o`, `instr_addr_o`, `instr_gnt_i`, `instr_rvalid_i`, `instr_rdata_i` |
 | `data` | master, `ri5cy_mem_master` | `data_req_o`, `data_we_o`, `data_be_o`, `data_addr_o`, `data_wdata_o`, `data_gnt_i`, `data_rvalid_i`, `data_rdata_i` |
+| `apu` | master, `apu_master_rtl:all` | `apu_master_*` |
 
 명령 포트에는 `we`, `be`, `wdata`가 없다. 파이프라인 스테이지는 이 fileSet에 남긴다.
 
@@ -103,7 +105,7 @@ VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. 인스턴스 `debug_unit_ahb_master`, `inst
 | `clk` | slave, 물리 `clk` |
 | `rst` | slave, 물리 `rstn` |
 | `mem` | slave, `ri5cy_mem_master` |
-| `ahb` | master, `ahb3lite_rtl` |
+| `ahb` | master, `ahb3lite_rtl:all` |
 
 fileSet: `ips/utils/ri5cy_to_ahb.sv`.
 

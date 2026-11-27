@@ -2,36 +2,52 @@
 
 공통 `asicland:if_*` 버스는 [08-asicland-if-bus.md](08-asicland-if-bus.md)에 있다. 그 버스는 `rvm_awm/library/asicland/`에 이미 있으므로 이 문서에서 정의하지 않는다. 클록, 리셋, 단방향 와이어의 interconnection은 그 버스를 쓴다.
 
-이 문서는 그 공통 버스에 없는 버스만 적는다. AHB3-Lite, APB4 absDef, APB 디코드, IRQ, event의 vendor는 `asicland`다. DMI, RI5CY, 그리고 busDef `aignacio:if_apb:apb4:1.0`의 vendor는 `aignacio`다. 이 표와 08에 없는 버스는 만들지 않는다. absDef의 `ipxact:name`에는 `.absDef`를 붙이지 않는다.
+이 문서는 그 공통 버스에 없는 버스만 적는다. AHB3-Lite, APB4 absDef, APB 디코드, IRQ, event의 vendor는 `asicland`다. DMI, RI5CY, APU, 그리고 busDef `aignacio:if_apb:apb4:1.0`의 vendor는 `aignacio`다. 이 표와 08에 없는 버스는 만들지 않는다. absDef의 `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
 방향은 initiator를 master로 본다. `onMaster` 방향을 적고, `onSlave`는 그 반대다. 폭은 `config_soc.v` 기본값이다.
 
 ## AHB3-Lite
 
-이 버스만 vendor가 `asicland`다. 신호, `ahb_dummy`에서 빼는 클록·리셋, portMap은 [library/ipxact-bus/ahb3lite.md](library/ipxact-bus/ahb3lite.md)다.
+이 버스만 vendor가 `asicland`다. 신호, `ahb_dummy`에서 빼는 클록·리셋, portMap, extend는 [library/ipxact-bus/ahb3lite.md](library/ipxact-bus/ahb3lite.md)다.
 
 | 종류 | VLNV |
 |---|---|
 | busDef | `asicland:if_ahb:ahb3lite:1.0` |
-| absDef | `asicland:if_ahb:ahb3lite_rtl:1.0` |
+| absDef | `asicland:if_ahb:ahb3lite_absdef:1.0` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:all` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:haddr` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hwdata` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hrdata` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hwrite` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hsize` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hburst` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hprot` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:htrans` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hmastlock` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hready` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hreadyout` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:hresp` |
 
-| logical | 폭 | master 방향 | presence |
-|---|---|---|---|
-| `HSEL` | 1 | out | required |
-| `HADDR` | 32 | out | required |
-| `HWDATA` | 32 | out | required |
-| `HRDATA` | 32 | in | required |
-| `HWRITE` | 1 | out | required |
-| `HSIZE` | 3 | out | required |
-| `HBURST` | 3 | out | required |
-| `HPROT` | 4 | out | required |
-| `HTRANS` | 2 | out | required |
-| `HMASTLOCK` | 1 | out | required |
-| `HREADY` | 1 | out | required |
-| `HREADYOUT` | 1 | in | required |
-| `HRESP` | 1 | in | required |
+`ahb3lite_absdef`의 logical presence는 전부 `illegal`이다. `ahb3lite_rtl:all`과 logical 하나짜리 `ahb3lite_rtl:*`는 `ahb3lite_absdef`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. 이 SoC의 AHB 인터페이스는 `ahb3lite_rtl:all`을 쓴다.
 
-`ahb_dummy`와 `ahb3lite_sram1rw`에는 `HMASTLOCK` 포트가 없다. 그 component의 portMap에서는 이 logical만 생략한다. absDef의 presence는 required로 두고, 없는 물리 포트는 연결하지 않는다.
+| logical | 폭 | master 방향 | `ahb3lite_absdef` presence | `required` |
+|---|---|---|---|---|
+| `HSEL` | 1 | out | `illegal` | `all`, `hsel` |
+| `HADDR` | 32 | out | `illegal` | `all`, `haddr` |
+| `HWDATA` | 32 | out | `illegal` | `all`, `hwdata` |
+| `HRDATA` | 32 | in | `illegal` | `all`, `hrdata` |
+| `HWRITE` | 1 | out | `illegal` | `all`, `hwrite` |
+| `HSIZE` | 3 | out | `illegal` | `all`, `hsize` |
+| `HBURST` | 3 | out | `illegal` | `all`, `hburst` |
+| `HPROT` | 4 | out | `illegal` | `all`, `hprot` |
+| `HTRANS` | 2 | out | `illegal` | `all`, `htrans` |
+| `HMASTLOCK` | 1 | out | `illegal` | `all`, `hmastlock` |
+| `HREADY` | 1 | out | `illegal` | `all`, `hready` |
+| `HREADYOUT` | 1 | in | `illegal` | `all`, `hreadyout` |
+| `HRESP` | 1 | in | `illegal` | `all`, `hresp` |
+
+`ahb_dummy`와 `ahb3lite_sram1rw`에는 `HMASTLOCK` 포트가 없다. 그 component의 portMap에서는 이 logical만 생략한다. 인터페이스 absDef는 `asicland:if_ahb:ahb3lite_rtl:all`이고, 그 presence는 required로 둔다. 없는 물리 포트는 연결하지 않는다.
 
 ## APB4
 
@@ -171,3 +187,25 @@ debug 모듈과 AHB 변환기 사이다. AHB가 아니다.
 | `rdata` | 32 | in |
 
 `dm_gnt`와 `dm_rvalid` 플롭은 이 버스에 넣지 않는다.
+
+## APU
+
+RI5CY `apu_master_*`다. logical, 폭, extend는 [library/ipxact-bus/aignacio/apu_master.md](../library/ipxact-bus/aignacio/apu_master.md)다.
+
+| 종류 | VLNV |
+|---|---|
+| busDef | `aignacio:if_apu:apu_master:1.0` |
+| absDef | `aignacio:if_apu:apu_master_absdef:1.0` |
+| absDef | `aignacio:if_apu:apu_master_rtl:all` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_req_o` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_ready_o` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_gnt_i` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_operands_o` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_op_o` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_type_o` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_flags_o` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_valid_i` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_result_i` |
+| absDef | `aignacio:if_apu:apu_master_rtl:apu_master_flags_i` |
+
+`apu_master_absdef`의 logical presence는 전부 `illegal`이다. `apu_master_rtl:all`과 logical 이름 version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 이름인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. `riscv_core`와 `ri5cy_ahb_wrapper`의 `apu`는 `apu_master_rtl:all` master다. `fregfile_disable_i`는 이 버스가 아니다.

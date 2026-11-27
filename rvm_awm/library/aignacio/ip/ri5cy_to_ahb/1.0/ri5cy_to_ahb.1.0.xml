@@ -131,16 +131,8 @@
 			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="1.0"/>
+					<ipxact:abstractionRef vendor="aignacio" library="if_ahb" name="ahb3lite_rtl" version="intr_ahb"/>
 					<ipxact:portMaps>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>HSEL</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>hsel_o</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
@@ -235,6 +227,27 @@
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hresp_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>hsel</ipxact:name>
+			<ipxact:description>HSEL is not on ahb. The filter has no bus interface, so the design connects hsel_o ad-hoc.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="hsel"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>HSEL</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>hsel_o</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>
@@ -547,7 +560,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>RI5CY memory slave to AHB master. Instances are debug_unit_ahb_master, instr_ahb, and data_ahb. Active-low rstn.</ipxact:description>
+	<ipxact:description>RI5CY memory slave to AHB master. Instances are debug_unit_ahb_master, instr_ahb, and data_ahb. ahb uses aignacio:if_ahb:ahb3lite_rtl:intr_ahb. hsel uses asicland:if_ahb:ahb3lite_rtl:hsel. Active-low rstn.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="AHB_ADDR_WIDTH" resolve="user" type="longint">
 			<ipxact:name>AHB_ADDR_WIDTH</ipxact:name>

@@ -15,12 +15,29 @@ plan은 이 순서를 한 작업으로 적는다. 앞 단계 XML이 있어야 �
 - `asicland:if_apb:apb4_decode:1.0`
 - `aignacio:if_wire:dmi:1.0`
 - `aignacio:if_wire:ri5cy_mem:1.0`
+- `aignacio:if_apu:apu_master:1.0`
 
 ## 2. absDef
 
 각 absDef의 `busType`은 1번 VLNV다. `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
-- `asicland:if_ahb:ahb3lite_rtl:1.0`
+AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`이다. `ahb3lite_rtl` version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. APU도 같다. `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다.
+
+- `asicland:if_ahb:ahb3lite_absdef:1.0`
+- `asicland:if_ahb:ahb3lite_rtl:all`
+- `asicland:if_ahb:ahb3lite_rtl:hsel`
+- `asicland:if_ahb:ahb3lite_rtl:haddr`
+- `asicland:if_ahb:ahb3lite_rtl:hwdata`
+- `asicland:if_ahb:ahb3lite_rtl:hrdata`
+- `asicland:if_ahb:ahb3lite_rtl:hwrite`
+- `asicland:if_ahb:ahb3lite_rtl:hsize`
+- `asicland:if_ahb:ahb3lite_rtl:hburst`
+- `asicland:if_ahb:ahb3lite_rtl:hprot`
+- `asicland:if_ahb:ahb3lite_rtl:htrans`
+- `asicland:if_ahb:ahb3lite_rtl:hmastlock`
+- `asicland:if_ahb:ahb3lite_rtl:hready`
+- `asicland:if_ahb:ahb3lite_rtl:hreadyout`
+- `asicland:if_ahb:ahb3lite_rtl:hresp`
 - `asicland:if_intr:absdef_ip0:1.0`
 - `asicland:if_intr:absdef_ip1:1.0`
 - `asicland:if_intr:absdef_ip2:1.0`
@@ -37,6 +54,18 @@ plan은 이 순서를 한 작업으로 적는다. 앞 단계 XML이 있어야 �
 - `aignacio:if_wire:dmi_link:1.0`
 - `aignacio:if_wire:ri5cy_mem_master:1.0`
 - `aignacio:if_wire:ri5cy_mem_slave:1.0`
+- `aignacio:if_apu:apu_master_absdef:1.0`
+- `aignacio:if_apu:apu_master_rtl:all`
+- `aignacio:if_apu:apu_master_rtl:apu_master_req_o`
+- `aignacio:if_apu:apu_master_rtl:apu_master_ready_o`
+- `aignacio:if_apu:apu_master_rtl:apu_master_gnt_i`
+- `aignacio:if_apu:apu_master_rtl:apu_master_operands_o`
+- `aignacio:if_apu:apu_master_rtl:apu_master_op_o`
+- `aignacio:if_apu:apu_master_rtl:apu_master_type_o`
+- `aignacio:if_apu:apu_master_rtl:apu_master_flags_o`
+- `aignacio:if_apu:apu_master_rtl:apu_master_valid_i`
+- `aignacio:if_apu:apu_master_rtl:apu_master_result_i`
+- `aignacio:if_apu:apu_master_rtl:apu_master_flags_i`
 
 logical 폭과 방향은 카탈로그와 같아야 한다.
 
@@ -69,8 +98,8 @@ XML을 만든 뒤 다음을 센다. 설명을 고쳐서 숫자를 맞추지 않�
 
 | 항목 | 기대 |
 |---|---|
-| 새로 만든 busDef 파일 | 5. 공통 `asicland:if_*`는 다시 세지 않는다 |
-| 새로 만든 absDef 파일 | 6 |
+| 새로 만든 busDef 파일 | 8. 공통 `asicland:if_*`는 다시 세지 않는다 |
+| 새로 만든 absDef 파일 | 43 |
 | `library/.../ip/` component | 19. SRAM 모듈은 component 1개. `riscv_core`와 `filter_oor`를 포함한다 |
 | design 인스턴스 | 18. CPU, JTAG, DM, rstgen, AHB 변환 2, interconnect, ROM, dump, SRAM 2, bridge, mux, GPIO, UART, timer, event, rst_ctrl |
 | AHB master interconnection | 3 |

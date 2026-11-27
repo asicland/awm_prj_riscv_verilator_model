@@ -54,16 +54,6 @@ flat component. VLNV `aignacio:ip:riscv_core:1.0`. `platform` `ri5cy_ahb_wrapper
 | `data_addr_o` | out | 32 |
 | `data_wdata_o` | out | 32 |
 | `data_rdata_i` | in | 32 |
-| `apu_master_req_o` | out | 1 |
-| `apu_master_ready_o` | out | 1 |
-| `apu_master_gnt_i` | in | 1 |
-| `apu_master_operands_o` | out | `APU_NARGS_CPU` × 32 |
-| `apu_master_op_o` | out | `APU_WOP_CPU` |
-| `apu_master_type_o` | out | `WAPUTYPE` |
-| `apu_master_flags_o` | out | `APU_NDSFLAGS_CPU` |
-| `apu_master_valid_i` | in | 1 |
-| `apu_master_result_i` | in | 32 |
-| `apu_master_flags_i` | in | `APU_NUSFLAGS_CPU` |
 | `irq_i` | in | 1 |
 | `irq_id_i` | in | 5 |
 | `irq_ack_o` | out | 1 |
@@ -77,9 +67,11 @@ flat component. VLNV `aignacio:ip:riscv_core:1.0`. `platform` `ri5cy_ahb_wrapper
 
 명령 포트에는 `we`, `be`, `wdata`가 없다.
 
+`apu_master_req_o`, `apu_master_ready_o`, `apu_master_gnt_i`, `apu_master_operands_o`, `apu_master_op_o`, `apu_master_type_o`, `apu_master_flags_o`, `apu_master_valid_i`, `apu_master_result_i`, `apu_master_flags_i`는 인터페이스 `apu`다. absDef는 `aignacio:if_apu:apu_master_rtl:all`이다. 폭은 [apu_master.md](../ipxact-bus/aignacio/apu_master.md)다.
+
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `instr`과 `data`는 `ri5cy_mem_master` master다. requester가 master다. 명령 쪽에는 핀이 없는 `we`, `be`, `wdata`를 portMap에 넣지 않는다. 데이터 쪽은 여덟 logical을 모두 넣는다.
+클록과 리셋은 slave다. `instr`과 `data`는 `ri5cy_mem_master` master다. requester가 master다. 명령 쪽에는 핀이 없는 `we`, `be`, `wdata`를 portMap에 넣지 않는다. 데이터 쪽은 여덟 logical을 모두 넣는다. `apu`는 master이고 absDef는 `aignacio:if_apu:apu_master_rtl:all`이다. 그 logical presence는 required다. 물리 이름과 logical 이름은 같다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
@@ -98,10 +90,20 @@ flat component. VLNV `aignacio:ip:riscv_core:1.0`. `platform` `ri5cy_ahb_wrapper
 | `data_gnt_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `gnt` |
 | `data_rvalid_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `rvalid` |
 | `data_rdata_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `rdata` |
+| `apu_master_req_o` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_req_o` |
+| `apu_master_ready_o` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_ready_o` |
+| `apu_master_gnt_i` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_gnt_i` |
+| `apu_master_operands_o` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_operands_o` |
+| `apu_master_op_o` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_op_o` |
+| `apu_master_type_o` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_type_o` |
+| `apu_master_flags_o` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_flags_o` |
+| `apu_master_valid_i` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_valid_i` |
+| `apu_master_result_i` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_result_i` |
+| `apu_master_flags_i` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_flags_i` |
 
-인터페이스 이름은 `clk`, `rst`, `instr`, `data`다. `rst_ni`는 active-low다. polarity는 리셋 인터페이스 description에 적는다. `wire_1ch`의 `clk_en`은 required지만 이 핀이 아니다. `clock_en_i`는 ad-hoc다.
+인터페이스 이름은 `clk`, `rst`, `instr`, `data`, `apu`다. `rst_ni`는 active-low다. polarity는 리셋 인터페이스 description에 적는다. `wire_1ch`의 `clk_en`은 required지만 이 핀이 아니다. `clock_en_i`는 ad-hoc다.
 
-ad-hoc: `clock_en_i`, `test_en_i`, `fregfile_disable_i`, `boot_addr_i`, `core_id_i`, `cluster_id_i`, `irq_i`, `irq_id_i`, `irq_ack_o`, `irq_id_o`, `irq_sec_i`, `sec_lvl_o`, `debug_req_i`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, APU 포트 전부.
+ad-hoc: `clock_en_i`, `test_en_i`, `fregfile_disable_i`, `boot_addr_i`, `core_id_i`, `cluster_id_i`, `irq_i`, `irq_id_i`, `irq_ack_o`, `irq_id_o`, `irq_sec_i`, `sec_lvl_o`, `debug_req_i`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`.
 
 ## Verilog
 

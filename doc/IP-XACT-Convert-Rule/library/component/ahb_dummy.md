@@ -30,32 +30,32 @@ flat component. VLNV `aignacio:ip:ahb_dummy:1.0`. `chip` `riscv_soc` 인스턴�
 
 ## IP-XACT 버스
 
-이 포트는 버스 세 개로 나눈다. AHB 신호의 busDef는 `asicland:if_ahb:ahb3lite:1.0`이다. vendor `asicland`, library `if_ahb`, name `ahb3lite`, version `1.0`. 방향이 있는 logical 포트는 absDef `asicland:if_ahb:ahb3lite_rtl:1.0`에 있고, 그 `busType`이 이 busDef다. ARM `amba.com` 버스를 참조하지 않는다.
+이 포트는 버스 세 개로 나눈다. AHB 신호의 busDef는 `asicland:if_ahb:ahb3lite:1.0`이다. vendor `asicland`, library `if_ahb`, name `ahb3lite`, version `1.0`. 방향이 있는 logical 포트는 absDef `asicland:if_ahb:ahb3lite_absdef:1.0`에 있고 presence는 `illegal`이다. 이 인터페이스의 abstraction은 그것을 extend한 `asicland:if_ahb:ahb3lite_rtl:all`이다. `busType`은 위 busDef다. ARM `amba.com` 버스를 참조하지 않는다.
 
-인터페이스 이름은 `ahb`이고 role은 slave다. `onSlave` 방향이 아래 물리 방향과 같다. `onMaster`는 그 반대다. logical 이름과 물리 이름은 같다. presence는 required다.
+인터페이스 이름은 `ahb`이고 role은 slave다. `onSlave` 방향이 아래 물리 방향과 같다. `onMaster`는 그 반대다. logical 이름과 물리 이름은 같다. `ahb3lite_rtl:all`의 presence는 required다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `HSEL` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HSEL` |
-| `HADDR` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HADDR` |
-| `HWDATA` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HWDATA` |
-| `HRDATA` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HRDATA` |
-| `HWRITE` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HWRITE` |
-| `HSIZE` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HSIZE` |
-| `HBURST` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HBURST` |
-| `HPROT` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HPROT` |
-| `HTRANS` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HTRANS` |
-| `HREADYOUT` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HREADYOUT` |
-| `HREADY` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HREADY` |
-| `HRESP` | `asicland:if_ahb:ahb3lite_rtl:1.0` | `HRESP` |
+| `HSEL` | `asicland:if_ahb:ahb3lite_rtl:all` | `HSEL` |
+| `HADDR` | `asicland:if_ahb:ahb3lite_rtl:all` | `HADDR` |
+| `HWDATA` | `asicland:if_ahb:ahb3lite_rtl:all` | `HWDATA` |
+| `HRDATA` | `asicland:if_ahb:ahb3lite_rtl:all` | `HRDATA` |
+| `HWRITE` | `asicland:if_ahb:ahb3lite_rtl:all` | `HWRITE` |
+| `HSIZE` | `asicland:if_ahb:ahb3lite_rtl:all` | `HSIZE` |
+| `HBURST` | `asicland:if_ahb:ahb3lite_rtl:all` | `HBURST` |
+| `HPROT` | `asicland:if_ahb:ahb3lite_rtl:all` | `HPROT` |
+| `HTRANS` | `asicland:if_ahb:ahb3lite_rtl:all` | `HTRANS` |
+| `HREADYOUT` | `asicland:if_ahb:ahb3lite_rtl:all` | `HREADYOUT` |
+| `HREADY` | `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
+| `HRESP` | `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
 
 `HCLK`는 `asicland:if_clock:ahb_bus:1.0`의 `ahb_bus_hclk`에 연결한다. 이 absDef의 required logical은 그 포트뿐이다. `HRESETn`은 `asicland:if_reset:ahb_bus:1.0`의 `ahb_bus_hresetn_hw`에 연결한다. active-low는 이 인터페이스 description에 적는다. 같은 absDef의 `ahb_bus_hresetn_sw`는 required이지만 이 모듈에 핀이 없으므로 portMap에 넣지 않는다.
 
 `HADDR`의 물리 폭은 `HADDR_SIZE`, `HWDATA`와 `HRDATA`의 물리 폭은 `HDATA_SIZE`다. 기본값은 32다. absDef logical 폭도 32다.
 
-absDef에는 `HMASTLOCK`이 required로 있다. 이 모듈에는 그 핀이 없으므로 portMap에서만 뺀다. 핀을 추가하지 않는다.
+`ahb3lite_rtl:all`에는 `HMASTLOCK`이 required로 있다. 이 모듈에는 그 핀이 없으므로 portMap에서만 뺀다. 핀을 추가하지 않는다.
 
 ## Verilog
 

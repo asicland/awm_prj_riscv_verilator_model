@@ -179,6 +179,91 @@
 			</ipxact:abstractionTypes>
 			<ipxact:master/>
 		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>apu</ipxact:name>
+			<ipxact:description>apu_master_type_o is omitted because WAPUTYPE is 0. irq_i stays ad-hoc.</ipxact:description>
+			<ipxact:busType vendor="aignacio" library="if_apu" name="apu_master" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="if_apu" name="apu_master_rtl" version="all"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_req_o</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_req_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_ready_o</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_ready_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_gnt_i</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_gnt_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_operands_o</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_operands_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_op_o</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_op_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_flags_o</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_flags_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_valid_i</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_valid_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_result_i</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_result_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>apu_master_flags_i</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_flags_i</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
 	</ipxact:busInterfaces>
 	<ipxact:model>
 		<ipxact:views>
@@ -889,7 +974,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>RI5CY core. Instance riscv_core_i is in aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Pipeline stages stay in this file set. Instruction port has no we, be, or wdata. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o are omitted. SHARED_INT_MULT default is 0. Active-low rst_ni. clock_en_i is ad-hoc.</ipxact:description>
+	<ipxact:description>RI5CY core. Instance riscv_core_i is in aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Pipeline stages stay in this file set. Instruction port has no we, be, or wdata. apu is aignacio:if_apu:apu_master_rtl:all. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o are omitted. irq_i and fregfile_disable_i stay ad-hoc. SHARED_INT_MULT default is 0. Active-low rst_ni. clock_en_i is ad-hoc.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="N_EXT_PERF_COUNTERS" resolve="user" type="longint">
 			<ipxact:name>N_EXT_PERF_COUNTERS</ipxact:name>

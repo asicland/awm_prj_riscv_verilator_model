@@ -88,7 +88,7 @@ interconnect의 slave 인터페이스가 마스터 장치에 붙는다.
 | `apb_event_unit.event_i` | `irq_i`와 같은 32비트 식 |
 | hier `gpio_out[11:0]` | `gpio.gpio_out`의 하위 12비트. IP 포트는 32비트 |
 | hier `gpio_in` | `gpio.gpio_in` = `{gpio_in, {28{1'b0}}}` |
-| 상수 0 | `riscv_cpu`의 `clk_en_i`는 1, `ext_perf_counters_i`는 0, `irq_sec_i`는 0, APU 입력은 0. `i_dmi_jtag.testmode_i`와 `i_dm_top.testmode_i`와 `i_rstgen_main.test_mode_i`는 0. `gpio.dft_cg_enable_i`는 0 |
+| 상수 0 | `riscv_cpu`의 `clk_en_i`는 1, `ext_perf_counters_i`는 0, `irq_sec_i`는 0. `riscv_cpu.apu`(`aignacio:if_apu:apu_master_rtl:all`) 입력 logical은 0. `i_dmi_jtag.testmode_i`와 `i_dm_top.testmode_i`와 `i_rstgen_main.test_mode_i`는 0. `gpio.dft_cg_enable_i`는 0 |
 
 CPU `core_id_i`와 `cluster_id_i`는 `` `CORE_ID ``, `` `CLUSTER_ID ``다. 헤더에 정의가 있으면 그 숫자를 적고, 없으면 configurable 값을 비운 채 헤더 경로를 description에 적는다.
 
@@ -110,6 +110,6 @@ RTL에서 열려 있는 포트는 design에서 연결하지 않는다.
 - `i_dmi_jtag.dmi_rst_no`, `tdo_oe_o`
 - `i_dm_top.dmactive_o`
 - `i_rstgen_main.init_no`
-- `riscv_cpu`의 `sec_lvl_o`, `irq_ack_o`, `irq_id_o`, APU 출력
+- `riscv_cpu`의 `sec_lvl_o`, `irq_ack_o`, `irq_id_o`, `apu` 출력 logical
 - `apb_event_unit.fetch_enable_o`, `clk_gate_core_o`
 - `gpio.gpio_in_sync`, `gpio_dir`, `gpio_padcfg`

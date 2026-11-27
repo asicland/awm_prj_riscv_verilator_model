@@ -30,25 +30,25 @@ flat component. VLNV `aignacio:ip:ahb_ri5cy_rom:1.0`. `chip` `riscv_soc` 인스�
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. AHB 인터페이스 이름은 `ahb`이고 role은 slave다. `onSlave` 방향이 물리 방향과 같다. logical presence는 required다. `HADDR`와 `HWDATA`/`HRDATA`의 logical 폭은 32다. 물리 폭은 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`다.
+클록과 리셋은 slave다. AHB 인터페이스 이름은 `ahb`이고 role은 slave다. abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다. `onSlave` 방향이 물리 방향과 같다. 그 logical presence는 required다. `HADDR`와 `HWDATA`/`HRDATA`의 logical 폭은 32다. 물리 폭은 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `clk` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
 | `rstn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `hsel_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HSEL` |
-| `haddr_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HADDR` |
-| `hwdata_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HWDATA` |
-| `hrdata_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HRDATA` |
-| `hwrite_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HWRITE` |
-| `hsize_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HSIZE` |
-| `hburst_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HBURST` |
-| `hprot_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HPROT` |
-| `htrans_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HTRANS` |
-| `hmastlock_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HMASTLOCK` |
-| `hready_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HREADY` |
-| `hreadyout_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HREADYOUT` |
-| `hresp_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` | `HRESP` |
+| `hsel_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSEL` |
+| `haddr_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HADDR` |
+| `hwdata_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWDATA` |
+| `hrdata_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRDATA` |
+| `hwrite_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWRITE` |
+| `hsize_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSIZE` |
+| `hburst_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HBURST` |
+| `hprot_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HPROT` |
+| `htrans_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HTRANS` |
+| `hmastlock_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HMASTLOCK` |
+| `hready_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
+| `hreadyout_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADYOUT` |
+| `hresp_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
 
 `rstn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 이 모듈에 핀이 없으므로 portMap에 넣지 않는다.
 

@@ -10,7 +10,9 @@ VLNV는 `vendor:library:name:version`이다. 이 프로젝트에서 새로 만�
 
 ```
 rvm_awm/library/asicland/if_ahb/ahb3lite/1.0/ahb3lite.1.0.xml
-rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/1.0/ahb3lite_rtl.absDef.1.0.xml
+rvm_awm/library/asicland/if_ahb/ahb3lite_absdef/1.0/ahb3lite_absdef.absDef.1.0.xml
+rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/all/ahb3lite_rtl.absDef.all.xml
+rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/haddr/ahb3lite_rtl.absDef.haddr.xml
 rvm_awm/library/aignacio/ip/ahb_dummy/1.0/ahb_dummy.1.0.xml
 rvm_awm/designs/aignacio/platform/riscv_soc/1.0/riscv_soc.1.0.xml
 rvm_awm/designs/aignacio/platform/riscv_soc/1.0/riscv_soc.design.1.0.xml
@@ -19,7 +21,7 @@ rvm_awm/designs/aignacio/platform/riscv_soc/1.0/riscv_soc.designcfg.1.0.xml
 
 | 객체 | library | 파일 이름 | `ipxact:name` |
 |---|---|---|---|
-| busDef | 이미 있는 `asicland:if_clock`, `asicland:if_reset`, `asicland:if_wire`는 [08-asicland-if-bus.md](08-asicland-if-bus.md). AHB3-Lite는 `asicland:if_ahb:ahb3lite:1.0`이다. 그 밖 새 버스의 vendor는 `aignacio`이고 library는 `if_apb`, 그리고 `if_wire`의 DMI·RI5CY 이름 | `{name}.{version}.xml` | `{name}` |
+| busDef | 이미 있는 `asicland:if_clock`, `asicland:if_reset`, `asicland:if_wire`는 [08-asicland-if-bus.md](08-asicland-if-bus.md). AHB3-Lite는 `asicland:if_ahb:ahb3lite:1.0`이다. 그 밖 새 버스의 vendor는 `aignacio`이고 library는 `if_apb`, `if_apu`, 그리고 `if_wire`의 DMI·RI5CY 이름 | `{name}.{version}.xml` | `{name}` |
 | absDef | busDef와 같은 library. 폴더는 absDef 자신의 name | `{name}.absDef.{version}.xml` | `{name}` (`.absDef`를 붙이지 않음) |
 | leaf component | `ip` | `{name}.{version}.xml` | RTL 모듈 이름 |
 | 계층 component | `platform` | `{name}.{version}.xml` | `riscv_soc` |
@@ -43,7 +45,8 @@ component `name`은 RTL `module` 이름과 같게 한다. 인스턴스 이름은
 - logical port마다 `onMaster`와 `onSlave`의 `presence`, `width`, `direction`을 적는다.
 - 클록 `clk`와 리셋 `reset_hw`는 master가 출력, slave가 입력이다. `clk_en`은 그 반대다. VLNV는 [08-asicland-if-bus.md](08-asicland-if-bus.md)다.
 - AHB/APB에서 initiator가 master, target이 slave다. interconnect의 "master port"는 전기적으로 slave 인터페이스다. 방향은 [06-design-connections.md](06-design-connections.md)를 따른다.
-- 슬레이브가 쓰지 않는 APB 신호(`PPROT`, `PSTRB`)는 `presence`를 `optional`로 둔다. 나머지 주소 버스 신호는 `required`다.
+- AHB3-Lite의 부모 absDef `asicland:if_ahb:ahb3lite_absdef:1.0`은 logical presence가 전부 `illegal`이다. 그것을 extend하는 `asicland:if_ahb:ahb3lite_rtl:all`은 모든 logical이 `required`다. `asicland:if_ahb:ahb3lite_rtl:haddr`처럼 version이 logical 소문자인 absDef는 그 logical만 `required`다. 나머지 logical은 상속된 `illegal`이다. 표는 [ahb3lite.md](../library/ipxact-bus/ahb3lite.md)다.
+- 슬레이브가 쓰지 않는 APB 신호(`PPROT`, `PSTRB`)는 `presence`를 `optional`로 둔다. 나머지 APB 주소 버스 신호는 `required`다.
 
 ## component
 

@@ -76,4 +76,6 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 `fetch_enable_i`, `gpio_out[11:0]`, `gpio_in[3:0]`는 ad-hoc이다. GPIO를 핀 버스로 올리지 않는다.
 
+`riscv_cpu.apu`는 `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` master다. 이 버스는 `chip` 경계로 나가지 않는다. interconnection을 만들지 않는다. 입력 logical은 상수 0이고 출력 logical은 열린다. `artix_wrapper`에도 이 포트가 없다.
+
 인스턴스 사이 연결과 glue는 [06-design-connections.md](../../06-design-connections.md)다. `irq_id` 루프, `dm_gnt`/`dm_rvalid`, 리셋 AND, `gpio_in` 패딩은 component로 만들지 않는다.

@@ -50,6 +50,6 @@ RTL은 `rvm_design/tb/wrappers/fpga_wrapper/fpga_wrapper.sv`다. 모듈 이름�
 
 `wire_1ch`의 `clk_en`은 required지만 `clk_sys`에 해당하는 enable 핀이 없으므로 portMap에서 뺀다. `reset_n`은 active-low다. `wire:hw`에는 `reset_sw`가 없다. `jtag_in`은 `bit0`–`bit2`만 연결한다. `bit3`에 해당하는 `jtag_trstn` 핀은 없고, 모듈 안에서 `riscv.jtag_trstn`을 `reset_n`에 묶는다. `bit4`부터 `bit31`도 뺀다. `serial_rx`와 `serial_tx`는 한 인터페이스에 넣지 않는다. mirror 둘도 서로 나누고, `rx_mirror_i`는 `riscv_soc`에 연결되지 않는다.
 
-`gpio_out`, `gpio_in`, `clk_locked`는 버스로 올리지 않는다.
+`gpio_out`, `gpio_in`, `clk_locked`는 버스로 올리지 않는다. `aignacio:if_apu:apu_master:1.0`은 `riscv_soc` 경계에 없으므로 이 래퍼에도 없다.
 
 `ifdef VERILATOR` 밖의 VHDL `apb_uart` 인스턴스 `apb_uart_vhd`는 이 모듈의 인스턴스가 아니다. `flat` component로 만들지 않는다.

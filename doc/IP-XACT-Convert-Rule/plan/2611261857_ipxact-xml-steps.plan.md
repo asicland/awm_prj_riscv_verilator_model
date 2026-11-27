@@ -23,7 +23,7 @@ isProject: false
 # RVM IP-XACT XML 생성
 
 - **Created**: 2026-11-26 18:57
-- **Last Modified**: 2026-11-26 19:13
+- **Last Modified**: 2026-11-27 09:52
 
 ## Summary
 
@@ -59,7 +59,7 @@ busDef:
 - `aignacio:if_wire:dmi:1.0`
 - `aignacio:if_wire:ri5cy_mem:1.0`
 
-absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-generation.md)의 2절이다. IRQ는 `absdef_ip0`, `absdef_ip1`, `absdef_ip2`, `absdef_ip3` 다음에 `gpio`, `uart`, `timer_4irq`다. `absdef_ip*`의 logical presence는 `illegal`이다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend하고 자기 그룹만 `required`다. event도 `absdef_ip0`부터 `absdef_ip3` 순이다.
+absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-generation.md)의 2절이다. AHB는 `asicland:if_ahb:ahb3lite_absdef:1.0`이 먼저다. logical presence는 `illegal`이다. `asicland:if_ahb:ahb3lite_rtl:all`과 version이 logical 소문자인 `ahb3lite_rtl`은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. 소문자 version은 그 logical만 `required`다. IRQ는 `absdef_ip0`, `absdef_ip1`, `absdef_ip2`, `absdef_ip3` 다음에 `gpio`, `uart`, `timer_4irq`다. `absdef_ip*`의 logical presence는 `illegal`이다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend하고 자기 그룹만 `required`다. event도 `absdef_ip0`부터 `absdef_ip3` 순이다.
 
 폴더는 `rvm_awm/library/{vendor}/{library}/{name}/{version}/`다. busDef 파일 이름은 `{name}.{version}.xml`, absDef는 `{name}.absDef.{version}.xml`이다. `ipxact:name`에 `.absDef`를 붙이지 않는다.
 
@@ -99,8 +99,9 @@ view 이름은 `hierarchy`다. leaf fileSet은 없다. `ri5cy_ahb_wrapper.sv`는
 |---|---|---|
 | `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` |
 | `rst` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` |
-| `ahb_instr` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` |
-| `ahb_data` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:1.0` |
+| `ahb_instr` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` |
+| `ahb_data` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` |
+| `apu` | master | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` |
 
 `clk_en`은 portMap에서 뺀다. `HMASTLOCK`은 핀이 있으므로 넣는다. ad-hoc 목록은 그 md 마지막 문장이다. `chip`이 `riscv_cpu`에 이 인터페이스를 잇는 일은 Step 4다.
 
@@ -122,7 +123,7 @@ view 이름은 `hierarchy`다. leaf fileSet은 없다. 인스턴스 view는 `rtl
 
 hier 버스는 `riscv_soc.md`의 경계 표다. `core_clk`와 `periph_clk`는 인터페이스가 둘이다. `serial_rx`와 `serial_tx`를 한 인터페이스에 넣지 않는다. `jtag_in`과 `jtag_tdo`도 나눈다.
 
-인스턴스 사이 interconnection과 ad-hoc는 [overview/06-design-connections.md](../overview/06-design-connections.md)다. `riscv_cpu.ahb_instr`은 interconnect `mst0`, `ahb_data`는 `mst1`이다. `irq_id` 루프, `dm_gnt`/`dm_rvalid`, 리셋 AND, `gpio_in` 패딩은 component로 만들지 않고 ad-hoc로 남긴다.
+인스턴스 사이 interconnection과 ad-hoc는 [overview/06-design-connections.md](../overview/06-design-connections.md)다. `riscv_cpu.ahb_instr`은 interconnect `mst0`, `ahb_data`는 `mst1`이다. `riscv_cpu.apu`는 `chip` 경계로 나가지 않는다. 입력 logical은 상수 0이고 출력 logical은 열린다. `irq_id` 루프, `dm_gnt`/`dm_rvalid`, 리셋 AND, `gpio_in` 패딩은 component로 만들지 않고 ad-hoc로 남긴다.
 
 ## Step 5. system
 

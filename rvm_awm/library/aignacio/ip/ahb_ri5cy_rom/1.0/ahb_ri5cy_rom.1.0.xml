@@ -54,7 +54,7 @@
 			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="all"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
