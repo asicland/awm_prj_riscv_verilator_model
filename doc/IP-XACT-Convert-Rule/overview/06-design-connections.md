@@ -48,16 +48,12 @@ interconnect의 slave 인터페이스가 마스터 장치에 붙는다.
 
 | interconnection | 쪽 A | 쪽 B |
 |---|---|---|
-| `apb_decode_mst` | `ahb_to_apb.decode` | `apb_bus.mst` |
-| `apb_decode_s0` | `apb_bus.slv0` | `gpio`의 `PSEL`/`PRDATA`/`PREADY`/`PSLVERR` |
-| `apb_decode_s1` | `apb_bus.slv1` | `apb_uart`의 같은 네 신호 |
-| `apb_decode_s2` | `apb_bus.slv2` | `apb_timer`의 같은 네 신호 |
-| `apb_decode_s3` | `apb_bus.slv3` | `apb_event_unit`의 같은 네 신호 |
-| `apb_decode_s4` | `apb_bus.slv4` | `rst_ctrl`의 같은 네 신호 |
+| `apb_decode_mst` | `ahb_to_apb.decode` | `apb_bus.mst`. absDef `asicland:if_apb:apb4_rtl:dec_r_0`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
+| `apb_bus.slv` | `asicland:if_apb:apb4_rtl:dec_r` master 하나 | logical `0` `gpio.decode`, `1` `apb_uart.decode`, `2` `apb_timer.decode`, `3` `apb_event_unit.decode`, `4` `rst_ctrl.decode`. 각 번호는 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n` |
 
-`PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB master에서 다섯 슬레이브로 ad-hoc 연결한다. `PADDR`는 슬레이브에서 하위 16비트만 받는다. `PPROT`와 `PSTRB`는 슬레이브에 연결하지 않는다.
+`gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB master에서 ad-hoc 연결한다. `PADDR`는 그 슬레이브에서 하위 16비트만 받는다. `rst_ctrl`의 그 네 신호는 포트별 버스다. interconnection은 `apb_paddr_rst_ctrl`, `apb_penable_rst_ctrl`, `apb_pwrite_rst_ctrl`, `apb_pwdata_rst_ctrl`이고 absDef는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`다. `rst_ctrl`의 `PADDR`에는 partSelect가 없다. RTL은 하위 16비트다. `PPROT`와 `PSTRB`는 슬레이브에 연결하지 않는다.
 
-`apb_bus.slv_addr`와 `slv_mask`는 APB 표의 베이스와 `0xFFFF0000`이다.
+`apb_bus.MST_PADDR`는 `ahb_to_apb.PADDR`에 ad-hoc `apb_decode_mst_paddr`다. `dec_r_0`와 `dec_r`에 `PADDR`는 없다. `apb_bus.slv_addr`와 `slv_mask`는 APB 표의 베이스와 `0xFFFF0000`이다.
 
 ## 핀, IRQ, debug
 
@@ -88,7 +84,7 @@ interconnect의 slave 인터페이스가 마스터 장치에 붙는다.
 | `apb_event_unit.event_i` | `irq_i`와 같은 32비트 식 |
 | hier `gpio_out[11:0]` | `gpio.gpio_out`의 하위 12비트. IP 포트는 32비트 |
 | hier `gpio_in` | `gpio.gpio_in` = `{gpio_in, {28{1'b0}}}` |
-| 상수 0 | `riscv_cpu`의 `clk_en_i`는 1, `ext_perf_counters_i`는 0, `irq_sec_i`는 0. `riscv_cpu.apu`(`aignacio:if_apu:apu_master_rtl:all`) 입력 logical은 0. `i_dmi_jtag.testmode_i`와 `i_dm_top.testmode_i`와 `i_rstgen_main.test_mode_i`는 0. `gpio.dft_cg_enable_i`는 0 |
+| 상수 0 | `riscv_cpu`의 `clk_en_i`는 1, `ext_perf_counters_i`는 0, `irq_sec_i`는 0. `ext_perf_counters_i`는 폭이 0이어도 `riscv_cpu` 포트로 남긴다. `riscv_cpu.apu`(`aignacio:if_apu:apu_master_rtl:all`) 입력 logical은 0. `apu_master_type_o`는 폭 `WAPUTYPE`(0)이어도 포트로 남기고 연결은 연다. `i_dmi_jtag.testmode_i`와 `i_dm_top.testmode_i`와 `i_rstgen_main.test_mode_i`는 0. `gpio.dft_cg_enable_i`는 0 |
 
 CPU `core_id_i`와 `cluster_id_i`는 `` `CORE_ID ``, `` `CLUSTER_ID ``다. 헤더에 정의가 있으면 그 숫자를 적고, 없으면 configurable 값을 비운 채 헤더 경로를 description에 적는다.
 

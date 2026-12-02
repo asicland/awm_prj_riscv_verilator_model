@@ -51,14 +51,14 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>mst</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>MST_PSEL</ipxact:name>
@@ -66,15 +66,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PADDR</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>MST_PADDR</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>MST_PRDATA</ipxact:name>
@@ -82,7 +74,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>MST_PREADY</ipxact:name>
@@ -90,7 +82,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>MST_PSLVERR</ipxact:name>
@@ -103,15 +95,16 @@
 			</ipxact:slave>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>slv0</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
+			<ipxact:name>slv</ipxact:name>
+			<ipxact:description>One asicland:if_apb:apb4_rtl:dec_r master. Index 0 is gpio, 1 is apb_uart, 2 is apb_timer, 3 is apb_event_unit, 4 is rst_ctrl. PADDR is not on this absDef. Indices 5 through 9 have no pins.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
@@ -124,7 +117,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
@@ -137,7 +130,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
@@ -150,7 +143,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
@@ -161,21 +154,9 @@
 								</ipxact:partSelect>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
-					</ipxact:portMaps>
-				</ipxact:abstractionType>
-			</ipxact:abstractionTypes>
-			<ipxact:master/>
-		</ipxact:busInterface>
-		<ipxact:busInterface>
-			<ipxact:name>slv1</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
-			<ipxact:abstractionTypes>
-				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
-					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_1</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
@@ -188,7 +169,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_1</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
@@ -201,7 +182,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_1</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
@@ -214,7 +195,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_1</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
@@ -225,21 +206,9 @@
 								</ipxact:partSelect>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
-					</ipxact:portMaps>
-				</ipxact:abstractionType>
-			</ipxact:abstractionTypes>
-			<ipxact:master/>
-		</ipxact:busInterface>
-		<ipxact:busInterface>
-			<ipxact:name>slv2</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
-			<ipxact:abstractionTypes>
-				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
-					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_2</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
@@ -252,7 +221,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_2</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
@@ -265,7 +234,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_2</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
@@ -278,7 +247,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_2</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
@@ -289,21 +258,9 @@
 								</ipxact:partSelect>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
-					</ipxact:portMaps>
-				</ipxact:abstractionType>
-			</ipxact:abstractionTypes>
-			<ipxact:master/>
-		</ipxact:busInterface>
-		<ipxact:busInterface>
-			<ipxact:name>slv3</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
-			<ipxact:abstractionTypes>
-				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
-					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_3</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
@@ -316,7 +273,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_3</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
@@ -329,7 +286,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_3</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
@@ -342,7 +299,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_3</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
@@ -353,21 +310,9 @@
 								</ipxact:partSelect>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
-					</ipxact:portMaps>
-				</ipxact:abstractionType>
-			</ipxact:abstractionTypes>
-			<ipxact:master/>
-		</ipxact:busInterface>
-		<ipxact:busInterface>
-			<ipxact:name>slv4</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
-			<ipxact:abstractionTypes>
-				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
-					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_4</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
@@ -380,7 +325,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_4</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
@@ -393,7 +338,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_4</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
@@ -406,7 +351,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_4</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>

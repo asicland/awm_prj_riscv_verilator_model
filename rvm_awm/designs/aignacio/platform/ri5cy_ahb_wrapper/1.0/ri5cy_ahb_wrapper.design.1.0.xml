@@ -136,6 +136,11 @@
 			<ipxact:activeInterface componentRef="riscv_core_i" busRef="rst"/>
 			<ipxact:hierInterface busRef="rst"/>
 		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>riscv_core_i_clk_to_clk</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="clk"/>
+			<ipxact:hierInterface busRef="clk"/>
+		</ipxact:interconnection>
 	</ipxact:interconnections>
 	<ipxact:adHocConnections>
 		<ipxact:adHocConnection>
@@ -147,7 +152,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>instr_be</ipxact:name>
-			<ipxact:tiedValue>0xF</ipxact:tiedValue>
+			<ipxact:tiedValue>4'hf</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="instr_ahb" portRef="be_i"/>
 			</ipxact:portReferences>
@@ -265,7 +270,7 @@
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 	</ipxact:adHocConnections>
-	<ipxact:description>RI5CY AHB platform design. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr_bus connects instr_ahb.ahb, ahb_instr_filter.haddr, and ahb_instr_filter.hsel_o to hier ahb_instr. ahb_data_bus does the same for data. HADDR is on the converter, the filter haddr, and hier. Hier HSEL is driven by filter hsel_o. instr_hsel and data_hsel connect converter hsel to filter hsel_i. apu connects riscv_core_i.apu to hier apu. Instruction we, be, and wdata are tied. error_o and ext_perf_counters_i are open. apu_master_type_o is omitted because WAPUTYPE is 0. Active-low core_rstn.</ipxact:description>
+	<ipxact:description>RI5CY AHB platform design. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr_bus connects instr_ahb.ahb, ahb_instr_filter.haddr, and ahb_instr_filter.hsel_o to hier ahb_instr. ahb_data_bus does the same for data. HADDR is on the converter, the filter haddr, and hier. Hier HSEL is driven by filter hsel_o. instr_hsel and data_hsel connect converter hsel to filter hsel_i. apu connects riscv_core_i.apu to hier apu. Instruction we, be, and wdata are tied. error_o is open. ext_perf_counters_i stays a hier port of width N_EXT_PERF_COUNTERS and the riscv_core_i pin is open. apu_master_type_o stays on apu and connects to riscv_core_i. Active-low core_rstn.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:columnLayout>
@@ -380,9 +385,13 @@
 				<kactus2:position x="900" y="100"/>
 				<kactus2:position x="90" y="400"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="riscv_core_i_rst_to_rst" kactus2:offPage="false">
+			<kactus2:route kactus2:connRef="riscv_core_i_rst_to_rst" kactus2:offPage="true">
 				<kactus2:position x="260" y="100"/>
 				<kactus2:position x="90" y="400"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="riscv_core_i_clk_to_clk" kactus2:offPage="true">
+				<kactus2:position x="540" y="360"/>
+				<kactus2:position x="90" y="460"/>
 			</kactus2:route>
 		</kactus2:routes>
 		<kactus2:adHocVisibilities>

@@ -9,6 +9,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_apb_bridge:1.0`. `chip` `riscv_soc` �
 | `PADDR_SIZE` | 10 | `` `APB_PADDR_SIZE ``, 32 |
 | `PDATA_SIZE` | 8 | `` `APB_PDATA_SIZE ``, 32 |
 | `SYNC_DEPTH` | 3 | 3 |
+| `IP_ID` | 0 | 0. `parameterId` `IP_ID`, `resolve` `user`, `type` `longint` |
 
 ## physical port
 
@@ -44,7 +45,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_apb_bridge:1.0`. `chip` `riscv_soc` �
 
 ## IP-XACT 버스
 
-`clk`와 `rst`는 `HCLK`, `HRESETn`의 slave다. `clk_apb`와 `rst_apb`는 `PCLK`, `PRESETn`의 slave다. 둘 다 `ahb_bus` absDef를 쓴다. `ahb`는 AHB slave이고 abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다. `HMASTLOCK`을 포함한다. 그 logical presence는 required다. `apb`는 `apb4_rtl` master다. `decode`는 `apb4_decode_rtl` master이고 `PSEL`, `PADDR`, `PRDATA`, `PREADY`, `PSLVERR`만 담는다. `PENABLE`, `PWRITE`, `PWDATA`, `PPROT`, `PSTRB`는 `apb`에만 둔다.
+`clk`와 `rst`는 `HCLK`, `HRESETn`의 slave다. `clk_apb`와 `rst_apb`는 `PCLK`, `PRESETn`의 slave다. 둘 다 `ahb_bus` absDef를 쓴다. `ahb`는 AHB slave이고 abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다. `HMASTLOCK`을 포함한다. 그 logical presence는 required다. `apb`는 `apb4_rtl` master다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 나머지 `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_0` master이고 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`만 담는다. `IP_ID`를 쓰지 않는다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`, `PPROT`, `PSTRB`는 `apb`에만 둔다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
@@ -65,21 +66,20 @@ flat component. VLNV `aignacio:ip:ahb3lite_apb_bridge:1.0`. `chip` `riscv_soc` �
 | `HREADYOUT` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADYOUT` |
 | `HREADY` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
 | `HRESP` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
-| `PSEL` | `asicland:if_apb:apb4_rtl:1.0` | `PSEL` |
-| `PENABLE` | `asicland:if_apb:apb4_rtl:1.0` | `PENABLE` |
-| `PPROT` | `asicland:if_apb:apb4_rtl:1.0` | `PPROT` |
-| `PWRITE` | `asicland:if_apb:apb4_rtl:1.0` | `PWRITE` |
-| `PSTRB` | `asicland:if_apb:apb4_rtl:1.0` | `PSTRB` |
-| `PADDR` | `asicland:if_apb:apb4_rtl:1.0` | `PADDR` |
-| `PWDATA` | `asicland:if_apb:apb4_rtl:1.0` | `PWDATA` |
-| `PRDATA` | `asicland:if_apb:apb4_rtl:1.0` | `PRDATA` |
-| `PREADY` | `asicland:if_apb:apb4_rtl:1.0` | `PREADY` |
-| `PSLVERR` | `asicland:if_apb:apb4_rtl:1.0` | `PSLVERR` |
-| `PSEL` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PSEL` |
-| `PADDR` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PADDR` |
-| `PRDATA` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PRDATA` |
-| `PREADY` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PREADY` |
-| `PSLVERR` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PSLVERR` |
+| `PSEL` | `asicland:if_apb:apb4_rtl:all` | `PSEL_0`–`PSEL_9` |
+| `PENABLE` | `asicland:if_apb:apb4_rtl:all` | `PENABLE_0`–`PENABLE_9` |
+| `PPROT` | `asicland:if_apb:apb4_rtl:all` | `PPROT_0`–`PPROT_9` |
+| `PWRITE` | `asicland:if_apb:apb4_rtl:all` | `PWRITE_0`–`PWRITE_9` |
+| `PSTRB` | `asicland:if_apb:apb4_rtl:all` | `PSTRB_0`–`PSTRB_9` |
+| `PADDR` | `asicland:if_apb:apb4_rtl:all` | `PADDR_0`–`PADDR_9`. `isPresent` 없음 |
+| `PWDATA` | `asicland:if_apb:apb4_rtl:all` | `PWDATA_0`–`PWDATA_9` |
+| `PRDATA` | `asicland:if_apb:apb4_rtl:all` | `PRDATA_0`–`PRDATA_9` |
+| `PREADY` | `asicland:if_apb:apb4_rtl:all` | `PREADY_0`–`PREADY_9` |
+| `PSLVERR` | `asicland:if_apb:apb4_rtl:all` | `PSLVERR_0`–`PSLVERR_9` |
+| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PSEL_0` |
+| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PRDATA_0` |
+| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PREADY_0` |
+| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PSLVERR_0` |
 
 `HRESETn`과 `PRESETn`은 active-low다. polarity는 각 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 두 리셋 portMap 모두에서 뺀다. design의 `PADDR_SIZE`와 `PDATA_SIZE`는 32라 logical 폭과 같다.
 

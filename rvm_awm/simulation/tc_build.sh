@@ -1,7 +1,7 @@
 #!/bin/bash
 
 export MAIN_APP=AWorldMagic
-export PATH=~/opt/toolchains/xpack-riscv-none-elf-gcc-15.2.0-1/bin/:$PATH
+export PATH=${HOME}/bin/local/toolchain/xpack-riscv-none-elf-gcc-15.2.0-1/bin:$PATH
 
 . "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 # link_ip_lib

@@ -405,6 +405,7 @@ def main ():
         '-Wno-CMPCONST '
         '-Wno-MODDUP '
         '-Wno-TIMESCALEMOD '
+        '-Wno-UNOPTTHREADS '
         '--timescale 10ns/100ps '
         '--exe '
         f'--threads {threads} '

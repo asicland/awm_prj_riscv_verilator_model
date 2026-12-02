@@ -180,7 +180,7 @@ VLNV `aignacio:ip:ahb3lite_apb_bridge:1.0`. 인스턴스 `ahb_to_apb`.
 |---|---|---|
 | `ahb` | slave | `HCLK`, `HRESETn` |
 | `apb` | master, `apb4_rtl` | `PCLK`, `PRESETn` |
-| `decode` | master, `apb4_decode_rtl` | `PSEL`, `PADDR`, `PRDATA`, `PREADY`, `PSLVERR` |
+| `decode` | master, `asicland:if_apb:apb4_rtl:dec_r_0` | `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`. `PADDR`는 이 absDef에 없다 |
 
 AHB memoryMap range는 1MB다. 파라미터 `HADDR_SIZE=32`, `HDATA_SIZE=32`, `PADDR_SIZE=32`, `PDATA_SIZE=32`, `SYNC_DEPTH=3`.
 
@@ -194,10 +194,10 @@ VLNV `aignacio:ip:apb_mux:1.0`. 인스턴스 `apb_bus`.
 |---|---|
 | `clk` | slave, `PCLK` |
 | `rst` | slave, `PRESETn` |
-| `mst` | slave, `apb4_decode_rtl`. 물리 `MST_PSEL`, `MST_PADDR`, `MST_PRDATA`, `MST_PREADY`, `MST_PSLVERR` |
-| `slv0` … `slv4` | master, `apb4_decode_rtl`. 물리 `SLV_PSEL[n]`, `SLV_PRDATA[n]`, `SLV_PREADY[n]`, `SLV_PSLVERR[n]` |
+| `mst` | slave, `asicland:if_apb:apb4_rtl:dec_r_0`. 물리 `MST_PSEL`, `MST_PRDATA`, `MST_PREADY`, `MST_PSLVERR`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
+| `slv` | master 하나, `asicland:if_apb:apb4_rtl:dec_r`. 물리 `SLV_PSEL[n]`, `SLV_PRDATA[n]`, `SLV_PREADY[n]`, `SLV_PSLVERR[n]`. logical은 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`. 이 SoC의 `n`은 0부터 4 |
 
-`slv_addr`와 `slv_mask`는 ad-hoc이다. 값은 APB 표와 같다. `SLAVES=5`.
+`MST_PADDR`, `slv_addr`, `slv_mask`는 ad-hoc이다. `PADDR`는 이 두 absDef에 없다. 값은 APB 표와 같다. `SLAVES=5`.
 
 fileSet: `ips/apb4_mux/rtl/verilog/apb_mux.sv`.
 
@@ -209,7 +209,8 @@ VLNV `aignacio:ip:apb_gpio:1.0`. 인스턴스 `gpio`.
 |---|---|---|
 | `clk` | slave | `HCLK` |
 | `rst` | slave | `HRESETn` |
-| `apb` | slave | `PADDR`, `PWDATA`, `PWRITE`, `PSEL`, `PENABLE`, `PRDATA`, `PREADY`, `PSLVERR` |
+| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
+| `apb` | slave, `asicland:if_apb:apb4_rtl:core` | `PADDR`, `PWDATA`, `PWRITE`, `PENABLE` |
 | `irq` | master, `asicland:if_intr:gpio:1.0`의 `gpio0` | `interrupt` |
 
 `PADDR` 폭은 파라미터 `APB_ADDR_WIDTH`이고 design 값은 16이다. GPIO 데이터 포트 `gpio_in`, `gpio_out`, `gpio_in_sync`, `gpio_dir`, `gpio_padcfg`와 `dft_cg_enable_i`는 ad-hoc이다. `gpio_in`/`gpio_out`은 32비트다.
@@ -226,7 +227,8 @@ VLNV `aignacio:ip:apb_uart_sv:1.0`. 인스턴스 이름은 RTL과 같이 `apb_ua
 |---|---|---|
 | `clk` | slave | `CLK` |
 | `rst` | slave | `RSTN` |
-| `apb` | slave | `PADDR`, `PWDATA`, `PWRITE`, `PSEL`, `PENABLE`, `PRDATA`, `PREADY`, `PSLVERR` |
+| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1` |
+| `apb` | slave, `asicland:if_apb:apb4_rtl:core` | `PADDR`, `PWDATA`, `PWRITE`, `PENABLE` |
 | `rx` | slave, `wire_mosi_bit1`의 `bit0` | `rx_i` |
 | `tx` | master, `wire_mosi_bit1`의 `bit0` | `tx_o` |
 | `irq` | master, `asicland:if_intr:uart:1.0`의 `uart0` | `event_o` |
@@ -244,7 +246,7 @@ fileSet:
 
 VLNV `aignacio:ip:apb_timer:1.0`. 인스턴스 `apb_timer`.
 
-클록 `HCLK`, 리셋 `HRESETn`, APB slave, IRQ master `asicland:if_intr:timer_4irq:1.0`의 `timer0_0`–`timer0_3` 물리 `irq_o[3:0]`. `TIMER_CNT` 기본 2. `APB_ADDR_WIDTH` design 값 16.
+클록 `HCLK`, 리셋 `HRESETn`. `decode`는 `asicland:if_apb:apb4_rtl:dec_r` slave이고 logical은 `PSEL_2`, `PRDATA_2`, `PREADY_2`, `PSLVERR_2`다. `apb`는 `asicland:if_apb:apb4_rtl:core` slave이고 `PADDR`, `PWDATA`, `PWRITE`, `PENABLE`다. IRQ master는 `asicland:if_intr:timer_4irq:1.0`의 `timer0_0`–`timer0_3` 물리 `irq_o[3:0]`다. `TIMER_CNT` 기본 2. `APB_ADDR_WIDTH` design 값 16.
 
 fileSet: `ips/utils/apb_timer/`에서 이 모듈이 인스턴스하는 RTL만. 테스트 파일은 제외한다.
 
@@ -256,7 +258,8 @@ VLNV `aignacio:ip:apb_event_unit:1.0`. 인스턴스 `apb_event_unit`.
 |---|---|---|
 | `clk` | slave | `HCLK` |
 | `rst` | slave | `HRESETn` |
-| `apb` | slave | APB 신호 |
+| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_3`, `PRDATA_3`, `PREADY_3`, `PSLVERR_3` |
+| `apb` | slave, `asicland:if_apb:apb4_rtl:core` | `PADDR`, `PWDATA`, `PWRITE`, `PENABLE` |
 | `irq_in` | slave, `asicland:if_event:absdef_ip0:1.0`의 `event0_irq_ik` | `irq_i` |
 | `irq_out` | master, `asicland:if_event:absdef_ip0:1.0`의 `event0_irq_ok` | `irq_o` |
 

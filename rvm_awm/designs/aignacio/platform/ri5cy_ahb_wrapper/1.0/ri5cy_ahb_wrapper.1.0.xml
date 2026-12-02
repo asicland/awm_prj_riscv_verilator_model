@@ -287,7 +287,7 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>apu</ipxact:name>
-			<ipxact:description>apu_master_type_o is omitted because WAPUTYPE is 0. Chip ties inputs to 0 and leaves outputs open.</ipxact:description>
+			<ipxact:description>WAPUTYPE is 0, so apu_master_type_o width is 0. The port stays in the port map. Chip ties inputs to 0 and leaves outputs open.</ipxact:description>
 			<ipxact:busType vendor="aignacio" library="if_apu" name="apu_master" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
@@ -335,6 +335,14 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
+								<ipxact:name>apu_master_type_o</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>apu_master_type_o</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
 								<ipxact:name>apu_master_flags_o</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
@@ -375,7 +383,7 @@
 		<ipxact:views>
 			<ipxact:view>
 				<ipxact:name>hierarchy</ipxact:name>
-				<ipxact:componentInstantiationRef>instantiation</ipxact:componentInstantiationRef>
+				<ipxact:componentInstantiationRef>instantiation_gen</ipxact:componentInstantiationRef>
 				<ipxact:designInstantiationRef>design</ipxact:designInstantiationRef>
 				<ipxact:designConfigurationInstantiationRef>ri5cy_ahb_wrapper.designcfg</ipxact:designConfigurationInstantiationRef>
 			</ipxact:view>
@@ -386,6 +394,12 @@
 				<ipxact:moduleName>ri5cy_ahb_wrapper</ipxact:moduleName>
 				<ipxact:fileSetRef>
 					<ipxact:localName>rtlSource</ipxact:localName>
+				</ipxact:fileSetRef>
+			</ipxact:componentInstantiation>
+			<ipxact:componentInstantiation>
+				<ipxact:name>instantiation_gen</ipxact:name>
+				<ipxact:fileSetRef>
+					<ipxact:localName>rtlSource-Gen</ipxact:localName>
 				</ipxact:fileSetRef>
 			</ipxact:componentInstantiation>
 			<ipxact:designInstantiation>
@@ -795,6 +809,18 @@
 				</ipxact:wire>
 			</ipxact:port>
 			<ipxact:port>
+				<ipxact:name>ext_perf_counters_i</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>N_EXT_PERF_COUNTERS-1</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
 				<ipxact:name>core_busy_o</ipxact:name>
 				<ipxact:wire>
 					<ipxact:direction>out</ipxact:direction>
@@ -951,6 +977,18 @@
 				</ipxact:wire>
 			</ipxact:port>
 			<ipxact:port>
+				<ipxact:name>apu_master_type_o</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>WAPUTYPE-1</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
 				<ipxact:name>apu_master_flags_o</ipxact:name>
 				<ipxact:wire>
 					<ipxact:direction>out</ipxact:direction>
@@ -1006,10 +1044,23 @@
 			<ipxact:file>
 				<ipxact:name>$(REPO_DESIGN)/tb/wrappers/ri5cy_ahb_wrapper.sv</ipxact:name>
 				<ipxact:fileType>systemVerilogSource</ipxact:fileType>
+				<ipxact:vendorExtensions>
+					<kactus2:hash>d19183b264830c193ac8a170543eded7</kactus2:hash>
+				</ipxact:vendorExtensions>
+			</ipxact:file>
+		</ipxact:fileSet>
+		<ipxact:fileSet>
+			<ipxact:name>rtlSource-Gen</ipxact:name>
+			<ipxact:file>
+				<ipxact:name>$(REPO_AWM)/designs/aignacio/platform/ri5cy_ahb_wrapper/1.0/ri5cy_ahb_wrapper.v</ipxact:name>
+				<ipxact:fileType>verilogSource</ipxact:fileType>
+				<ipxact:vendorExtensions>
+					<kactus2:hash>9d9306ed197af84ba3047678952394c9</kactus2:hash>
+				</ipxact:vendorExtensions>
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>RI5CY AHB platform. View hierarchy references aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr and ahb_data use asicland:if_ahb:ahb3lite_rtl:all. apu uses aignacio:if_apu:apu_master_rtl:all. rtlSource is $(REPO_DESIGN)/tb/wrappers/ri5cy_ahb_wrapper.sv. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o are omitted. Active-low core_rstn.</ipxact:description>
+	<ipxact:description>RI5CY AHB platform. View hierarchy references aignacio:platform:ri5cy_ahb_wrapper.design:1.0. Instances are riscv_core_i, instr_ahb, data_ahb, ahb_instr_filter, and ahb_data_filter. ahb_instr and ahb_data use asicland:if_ahb:ahb3lite_rtl:all. apu uses aignacio:if_apu:apu_master_rtl:all. rtlSource is $(REPO_DESIGN)/tb/wrappers/ri5cy_ahb_wrapper.sv. N_EXT_PERF_COUNTERS and WAPUTYPE are 0, so ext_perf_counters_i and apu_master_type_o have width 0 and stay on the module. Active-low core_rstn.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="AHB_ADDR_WIDTH" resolve="user" type="longint">
 			<ipxact:name>AHB_ADDR_WIDTH</ipxact:name>
@@ -1093,7 +1144,7 @@
 		</ipxact:parameter>
 		<ipxact:parameter parameterId="DM_HaltAddress" resolve="user" type="longint">
 			<ipxact:name>DM_HaltAddress</ipxact:name>
-			<ipxact:value>0x1A110800</ipxact:value>
+			<ipxact:value>32'h1A110800</ipxact:value>
 		</ipxact:parameter>
 	</ipxact:parameters>
 	<ipxact:vendorExtensions>

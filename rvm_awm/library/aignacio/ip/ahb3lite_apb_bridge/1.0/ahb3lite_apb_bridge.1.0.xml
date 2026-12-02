@@ -24,8 +24,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
@@ -43,11 +42,16 @@
 								<ipxact:name>HRESETn</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>ahb_bus_hresetn_sw</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:logicalTieOff>1'h1</ipxact:logicalTieOff>
+						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>clk_apb</ipxact:name>
@@ -68,8 +72,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst_apb</ipxact:name>
@@ -87,11 +90,16 @@
 								<ipxact:name>PRESETn</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>ahb_bus_hresetn_sw</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:logicalTieOff>1'h1</ipxact:logicalTieOff>
+						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-			</ipxact:slave>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>ahb</ipxact:name>
@@ -216,83 +224,903 @@
 			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="all"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PSEL</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PENABLE</ipxact:name>
+								<ipxact:name>PSEL_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSEL_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSEL</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PENABLE</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PPROT</ipxact:name>
+								<ipxact:name>PENABLE_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PENABLE_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PENABLE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PPROT</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
+								<ipxact:name>PPROT_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PPROT_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PPROT</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PWRITE</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PSTRB</ipxact:name>
+								<ipxact:name>PWRITE_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PSTRB</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PADDR</ipxact:name>
+								<ipxact:name>PSTRB_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSTRB_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSTRB</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PADDR</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
+								<ipxact:name>PADDR_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PADDR_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PADDR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PWDATA</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PWDATA_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PRDATA</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PRDATA_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PRDATA_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PRDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PREADY</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
 							<ipxact:logicalPort>
+								<ipxact:name>PREADY_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PREADY_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PREADY</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_0</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
 								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PSLVERR</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PSLVERR_9</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PSLVERR</ipxact:name>
@@ -305,14 +1133,15 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>decode</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4_decode" version="1.0"/>
+			<ipxact:description>asicland:if_apb:apb4_rtl:dec_r_0 master. PADDR stays on apb.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_decode_rtl" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSEL</ipxact:name>
+								<ipxact:name>PSEL_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PSEL</ipxact:name>
@@ -320,15 +1149,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PADDR</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PADDR</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA</ipxact:name>
+								<ipxact:name>PRDATA_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PRDATA</ipxact:name>
@@ -336,7 +1157,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PREADY</ipxact:name>
+								<ipxact:name>PREADY_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PREADY</ipxact:name>
@@ -344,7 +1165,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR</ipxact:name>
+								<ipxact:name>PSLVERR_0</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PSLVERR</ipxact:name>
@@ -384,330 +1205,330 @@
 			</ipxact:componentInstantiation>
 		</ipxact:instantiations>
 		<ipxact:ports>
-		<ipxact:port>
-			<ipxact:name>HCLK</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HRESETn</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PCLK</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PRESETn</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HSEL</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HADDR</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>31</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HWDATA</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>31</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HRDATA</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>31</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HWRITE</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HSIZE</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>2</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HBURST</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>2</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HPROT</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>3</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HTRANS</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>1</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HMASTLOCK</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HREADY</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HREADYOUT</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>HRESP</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PSEL</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PENABLE</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PPROT</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>2</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PWRITE</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PSTRB</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>3</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PADDR</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>31</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PWDATA</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>out</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>31</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PRDATA</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>31</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PREADY</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:name>PSLVERR</ipxact:name>
-			<ipxact:wire>
-				<ipxact:direction>in</ipxact:direction>
-				<ipxact:vectors>
-					<ipxact:vector>
-						<ipxact:left>0</ipxact:left>
-						<ipxact:right>0</ipxact:right>
-					</ipxact:vector>
-				</ipxact:vectors>
-			</ipxact:wire>
-		</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HCLK</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HRESETn</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PCLK</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PRESETn</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HSEL</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HADDR</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HWDATA</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HRDATA</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HWRITE</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HSIZE</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>2</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HBURST</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>2</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HPROT</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>3</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HTRANS</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>1</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HMASTLOCK</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HREADY</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HREADYOUT</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>HRESP</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PSEL</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PENABLE</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PPROT</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>2</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PWRITE</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PSTRB</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>3</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PADDR</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PWDATA</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>out</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PRDATA</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PREADY</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
+			<ipxact:port>
+				<ipxact:name>PSLVERR</ipxact:name>
+				<ipxact:wire>
+					<ipxact:direction>in</ipxact:direction>
+					<ipxact:vectors>
+						<ipxact:vector>
+							<ipxact:left>0</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:vector>
+					</ipxact:vectors>
+				</ipxact:wire>
+			</ipxact:port>
 		</ipxact:ports>
 	</ipxact:model>
 	<ipxact:fileSets>
@@ -748,6 +1569,10 @@
 		<ipxact:parameter parameterId="SYNC_DEPTH" resolve="user" type="longint">
 			<ipxact:name>SYNC_DEPTH</ipxact:name>
 			<ipxact:value>3</ipxact:value>
+		</ipxact:parameter>
+		<ipxact:parameter parameterId="IP_ID" resolve="generated" type="longint">
+			<ipxact:name>IP_ID</ipxact:name>
+			<ipxact:value>0</ipxact:value>
 		</ipxact:parameter>
 	</ipxact:parameters>
 	<ipxact:vendorExtensions>

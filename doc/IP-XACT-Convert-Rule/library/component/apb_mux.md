@@ -10,6 +10,26 @@ flat component. VLNV `aignacio:ip:apb_mux:1.0`. `chip` `riscv_soc` 인스턴스 
 
 배열 포트의 칸 수는 `SLAVES`다.
 
+## 역할
+
+APB 주소 디코더다. `ahb_to_apb`와 APB 슬레이브 다섯 개 사이에 있다. 마스터의 `MST_PSEL`과 `MST_PADDR`를 받아, 칸마다 `slv_addr`와 `slv_mask`로 주소를 비교한다. 맞는 칸의 `SLV_PSEL`만 1이다.
+
+```
+SLV_PSEL[s] = MST_PSEL & ((MST_PADDR & slv_mask[s]) == (slv_addr[s] & slv_mask[s]))
+```
+
+슬레이브 `PRDATA`, `PREADY`, `PSLVERR`는 그 칸의 `SLV_PSEL`이 1일 때만 모은다. 비트 OR로 `MST_PRDATA`, `MST_PREADY`, `MST_PSLVERR`를 만든다. `PENABLE`, `PWRITE`, `PWDATA`, `PPROT`, `PSTRB`는 이 모듈을 거치지 않고 `ahb_to_apb`에서 슬레이브로 간다.
+
+`riscv_soc`의 `SLAVES`는 5다. 베이스는 `32'h40000000`부터 `32'h10000` 간격이고, 마스크는 `32'hFFFF0000`이다.
+
+| 칸 | 베이스 | 슬레이브 |
+|---|---|---|
+| 0 | `32'h40000000` | `gpio` |
+| 1 | `32'h40010000` | `apb_uart` |
+| 2 | `32'h40020000` | `apb_timer` |
+| 3 | `32'h40030000` | `apb_event_unit` |
+| 4 | `32'h40040000` | `rst_ctrl` |
+
 ## physical port
 
 | 포트 | 방향 | 폭 |
@@ -32,23 +52,22 @@ flat component. VLNV `aignacio:ip:apb_mux:1.0`. `chip` `riscv_soc` 인스턴스 
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `mst`는 `apb4_decode_rtl` slave 하나다. `slv0`부터 `slv4`는 `apb4_decode_rtl` master다. `n`은 0부터 4다.
+클록과 리셋은 slave다. `mst`는 `asicland:if_apb:apb4_rtl:dec_r_0` slave다. `slv`는 `asicland:if_apb:apb4_rtl:dec_r` master 하나다. portMap은 `n` 0부터 4의 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. 이 absDef에 `PADDR` logical은 없다. 나머지 인덱스는 핀이 없으므로 portMap에서 뺀다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
 | `PRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `MST_PSEL` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PSEL` |
-| `MST_PADDR` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PADDR` |
-| `MST_PRDATA` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PRDATA` |
-| `MST_PREADY` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PREADY` |
-| `MST_PSLVERR` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PSLVERR` |
-| `SLV_PSEL[n]` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PSEL` |
-| `SLV_PRDATA[n]` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PRDATA` |
-| `SLV_PREADY[n]` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PREADY` |
-| `SLV_PSLVERR[n]` | `asicland:if_apb:apb4_decode:1.0` / `asicland:if_apb:apb4_decode_rtl:1.0` | `PSLVERR` |
+| `MST_PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PSEL_0` |
+| `MST_PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PRDATA_0` |
+| `MST_PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PREADY_0` |
+| `MST_PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PSLVERR_0` |
+| `SLV_PSEL[n]` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSEL_n` |
+| `SLV_PRDATA[n]` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PRDATA_n` |
+| `SLV_PREADY[n]` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PREADY_n` |
+| `SLV_PSLVERR[n]` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSLVERR_n` |
 
-`PRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `slv_addr`와 `slv_mask`는 ad-hoc이다.
+`PRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `MST_PADDR`, `slv_addr`, `slv_mask`는 ad-hoc이다.
 
 ## Verilog
 

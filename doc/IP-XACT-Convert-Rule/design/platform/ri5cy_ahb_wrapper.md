@@ -111,7 +111,7 @@ hier `rst`에 연결하는 인스턴스: `riscv_core_i.rst`, `instr_ahb.rst`, `d
 ### 열지 않는 포트
 
 - `ahb_instr_filter.error_o`, `ahb_data_filter.error_o`
-- `riscv_core_i.ext_perf_counters_i`. 래퍼 RTL은 이 포트를 비워 둔다. `N_EXT_PERF_COUNTERS`는 0이다.
+- `riscv_core_i.ext_perf_counters_i`의 내부 연결은 `.ext_perf_counters_i()`로 비운다. 래퍼 모듈 포트 `ext_perf_counters_i`는 남긴다. 폭은 `N_EXT_PERF_COUNTERS`(0)이다. `chip`은 그 래퍼 포트에 상수 0을 연결한다.
 
 ## 인스턴스별 연결
 
@@ -143,7 +143,7 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 | ad-hoc | `irq_sec_i` | hier `irq_sec_i` |
 | ad-hoc | `fregfile_disable_i` | 상수 0 |
 | ad-hoc | `test_en_i` | 상수 0 |
-| ad-hoc | `ext_perf_counters_i` | 연결 없음. `N_EXT_PERF_COUNTERS`는 0 |
+| ad-hoc | `ext_perf_counters_i` | 래퍼 포트로 남긴다. 내부 핀은 비운다. 폭 `N_EXT_PERF_COUNTERS`(0). `chip`은 상수 0 |
 
 ### `instr_ahb`
 
@@ -196,7 +196,7 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 
 ## 경계 포트
 
-physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다. `N_EXT_PERF_COUNTERS`와 `WAPUTYPE`가 0이면 그 두 포트 폭은 0이다.
+physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다. `N_EXT_PERF_COUNTERS`와 `WAPUTYPE`가 0이면 `ext_perf_counters_i`와 `apu_master_type_o`의 폭은 0이다. 폭이 0이어도 두 포트는 component 포트와 Generate Verilog 모듈 포트에 남긴다. `apu_master_type_o`는 `riscv_core_i.apu_master_type_o`에 연결한다. `riscv_soc.sv`는 래퍼에 `.ext_perf_counters_i('0)`와 `.apu_master_type_o()`를 연결한다. 생성 Verilog가 이 포트를 빼면 Verilator는 `riscv_soc.sv`에서 `PINNOTFOUND`, `riscv_core_i`에서 `PINMISSING`으로 끝난다.
 
 | 포트 | 방향 | 폭 |
 |---|---|---|
@@ -310,6 +310,6 @@ physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다.
 
 `ahb_instr`과 `ahb_data`는 같은 absDef의 master 둘이다. `onMaster` 방향이 위 표의 물리 방향과 같다. logical 폭은 주소·데이터 32이고, 물리 폭은 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`다. `HMASTLOCK`은 핀이 있으므로 portMap에 넣는다. abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이고 그 presence는 required다. `chip`에서는 `ahb_instr`이 interconnect `mst0`, `ahb_data`가 `mst1`에 붙는다.
 
-`apu`의 물리 이름과 logical 이름은 같다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다. `chip`은 이 인터페이스를 interconnection으로 잇지 않는다. 입력은 상수 0이고 출력은 열린다.
+`apu`의 물리 이름과 logical 이름은 같다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다. logical `apu_master_type_o`는 portMap에 남긴다. `chip`은 이 인터페이스를 interconnection으로 잇지 않는다. 입력은 상수 0이고 출력은 열린다. `apu_master_type_o`도 그 열린 출력에 포함한다.
 
 ad-hoc: `clk_en_i`, `boot_addr_i[31:0]`, `core_id_i[3:0]`, `cluster_id_i[5:0]`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`, `debug_req_i`, `sec_lvl_o`, `irq_i`, `irq_id_i[4:0]`, `irq_ack_o`, `irq_id_o[4:0]`, `irq_sec_i`.

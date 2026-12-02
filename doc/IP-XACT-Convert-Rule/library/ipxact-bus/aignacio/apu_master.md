@@ -18,7 +18,7 @@ busDef 파일은 `rvm_awm/library/aignacio/if_apu/apu_master/1.0/apu_master.1.0.
 
 방향이 있는 logical 포트는 absDef `aignacio:if_apu:apu_master_absdef:1.0`에 둔다. `busType`은 위 busDef다. 파일은 `rvm_awm/library/aignacio/if_apu/apu_master_absdef/1.0/apu_master_absdef.absDef.1.0.xml`이다. `ipxact:name`은 `apu_master_absdef`다.
 
-코어가 master다. 아래 방향은 `onMaster`다. `onSlave`는 그 반대다. presence는 `onMaster`와 `onSlave` 모두 `illegal`이다. 폭은 `riscv_core` 파라미터다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다.
+코어가 master다. 아래 방향은 `onMaster`다. `onSlave`는 그 반대다. presence는 `onMaster`와 `onSlave` 모두 `illegal`이다. 폭은 `riscv_core` 파라미터다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다. 그 logical은 absDef와 portMap에서 빼지 않는다.
 
 ## logical 포트
 

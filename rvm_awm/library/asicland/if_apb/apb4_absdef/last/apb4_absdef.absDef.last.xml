@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:abstractionDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>asicland</ipxact:vendor>
+	<ipxact:library>if_apb</ipxact:library>
+	<ipxact:name>apb4_absdef</ipxact:name>
+	<ipxact:version>last</ipxact:version>
+	<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
+	<ipxact:extends vendor="asicland" library="if_apb" name="apb4_absdef" version="9"/>
+	<ipxact:description>APB4 numbered abstraction last. Extends apb4_absdef:9. Adds no logicals. Inherited presence stays illegal.</ipxact:description>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:abstractionDefinition>

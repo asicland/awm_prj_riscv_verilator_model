@@ -27,7 +27,7 @@ flat component. VLNV `aignacio:ip:riscv_core:1.0`. `platform` `ri5cy_ahb_wrapper
 | `APU_NUSFLAGS_CPU` | 5 | 래퍼와 같음. 5 |
 | `DM_HaltAddress` | `32'h1A110800` | 래퍼와 같음 |
 
-`N_EXT_PERF_COUNTERS`가 0이면 `ext_perf_counters_i` 폭은 0이다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다.
+`N_EXT_PERF_COUNTERS`가 0이면 `ext_perf_counters_i` 폭은 0이다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다. 폭이 0이어도 두 포트는 `aignacio:ip:riscv_core:1.0`의 포트로 남기고, `riscv_core_i` 인스턴스 연결에도 남긴다.
 
 ## physical port
 

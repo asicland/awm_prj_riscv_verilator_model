@@ -21,7 +21,7 @@ plan은 이 순서를 한 작업으로 적는다. 앞 단계 XML이 있어야 �
 
 각 absDef의 `busType`은 1번 VLNV다. `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
-AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`이다. `ahb3lite_rtl` version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. APU도 같다. `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다.
+AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`이다. `ahb3lite_rtl` version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. APU도 같다. `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다. APB는 `asicland:if_apb:apb4_absdef:1.0`을 먼저 만든다. 그 logical presence는 `illegal`이다. 다음은 `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`다. `:0`은 `:1.0`을 extend하지 않고 자기 번호 logical만 적는다. `:1`부터는 직전 번호를 extend한다. presence는 `illegal`이다. `asicland:if_apb:apb4_absdef:last`는 `:9`를 extend하고 logical을 추가하지 않는다. `apb4_rtl` version은 `last`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `required`로 바꾸지 않는다.
 
 - `asicland:if_ahb:ahb3lite_absdef:1.0`
 - `asicland:if_ahb:ahb3lite_rtl:all`
@@ -49,7 +49,30 @@ AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`�
 - `asicland:if_event:absdef_ip1:1.0`
 - `asicland:if_event:absdef_ip2:1.0`
 - `asicland:if_event:absdef_ip3:1.0`
-- `asicland:if_apb:apb4_rtl:1.0`
+- `asicland:if_apb:apb4_absdef:1.0`
+- `asicland:if_apb:apb4_absdef:0`
+- `asicland:if_apb:apb4_absdef:1`
+- `asicland:if_apb:apb4_absdef:2`
+- `asicland:if_apb:apb4_absdef:3`
+- `asicland:if_apb:apb4_absdef:4`
+- `asicland:if_apb:apb4_absdef:5`
+- `asicland:if_apb:apb4_absdef:6`
+- `asicland:if_apb:apb4_absdef:7`
+- `asicland:if_apb:apb4_absdef:8`
+- `asicland:if_apb:apb4_absdef:9`
+- `asicland:if_apb:apb4_absdef:last`
+- `asicland:if_apb:apb4_rtl:all`
+- `asicland:if_apb:apb4_rtl:psel`
+- `asicland:if_apb:apb4_rtl:penable`
+- `asicland:if_apb:apb4_rtl:pprot`
+- `asicland:if_apb:apb4_rtl:pwrite`
+- `asicland:if_apb:apb4_rtl:pstrb`
+- `asicland:if_apb:apb4_rtl:paddr`
+- `asicland:if_apb:apb4_rtl:pwdata`
+- `asicland:if_apb:apb4_rtl:prdata`
+- `asicland:if_apb:apb4_rtl:pready`
+- `asicland:if_apb:apb4_rtl:pslverr`
+- `asicland:if_apb:apb4_rtl:core`
 - `asicland:if_apb:apb4_decode_rtl:1.0`
 - `aignacio:if_wire:dmi_link:1.0`
 - `aignacio:if_wire:ri5cy_mem_master:1.0`
@@ -126,6 +149,7 @@ XML을 만든 뒤 다음을 센다. 설명을 고쳐서 숫자를 맞추지 않�
 - IRAM/DRAM 디코드 창 1MB를 `MEM_DEPTH` 8192에 맞춰 줄인다.
 - 비트 필드, 리셋값을 RTL에 없는 레지스터에 채운다.
 - FPGA 구성과 Verilator 구성을 한 design에 `ifdef`처럼 겹쳐 적는다. 첫 design은 Verilator 기본 파라미터만이다.
+- 파라미터 폭이 0이라는 이유로 포트를 component와 Generate Verilog에서 뺀다. `ext_perf_counters_i`(`N_EXT_PERF_COUNTERS` 0)와 `apu_master_type_o`(`WAPUTYPE` 0)는 `aignacio:ip:riscv_core:1.0`과 `aignacio:platform:ri5cy_ahb_wrapper:1.0`에 남긴다. `riscv_soc.sv`가 래퍼의 그 핀을 연결한다.
 
 ## plan에 적을 출처
 

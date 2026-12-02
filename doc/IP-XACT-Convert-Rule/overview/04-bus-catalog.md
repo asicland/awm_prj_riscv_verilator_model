@@ -56,39 +56,53 @@
 | 종류 | VLNV |
 |---|---|
 | busDef | `aignacio:if_apb:apb4:1.0` |
-| absDef | `asicland:if_apb:apb4_rtl:1.0` |
+| absDef | `asicland:if_apb:apb4_absdef:1.0` |
+| absDef | `asicland:if_apb:apb4_absdef:0` |
+| absDef | `asicland:if_apb:apb4_absdef:1` |
+| absDef | `asicland:if_apb:apb4_absdef:2` |
+| absDef | `asicland:if_apb:apb4_absdef:3` |
+| absDef | `asicland:if_apb:apb4_absdef:4` |
+| absDef | `asicland:if_apb:apb4_absdef:5` |
+| absDef | `asicland:if_apb:apb4_absdef:6` |
+| absDef | `asicland:if_apb:apb4_absdef:7` |
+| absDef | `asicland:if_apb:apb4_absdef:8` |
+| absDef | `asicland:if_apb:apb4_absdef:9` |
+| absDef | `asicland:if_apb:apb4_absdef:last` |
+| absDef | `asicland:if_apb:apb4_rtl:all` |
+| absDef | `asicland:if_apb:apb4_rtl:psel` |
+| absDef | `asicland:if_apb:apb4_rtl:penable` |
+| absDef | `asicland:if_apb:apb4_rtl:pprot` |
+| absDef | `asicland:if_apb:apb4_rtl:pwrite` |
+| absDef | `asicland:if_apb:apb4_rtl:pstrb` |
+| absDef | `asicland:if_apb:apb4_rtl:paddr` |
+| absDef | `asicland:if_apb:apb4_rtl:pwdata` |
+| absDef | `asicland:if_apb:apb4_rtl:prdata` |
+| absDef | `asicland:if_apb:apb4_rtl:pready` |
+| absDef | `asicland:if_apb:apb4_rtl:pslverr` |
+| absDef | `asicland:if_apb:apb4_rtl:core` |
 
-| logical | 폭 | master 방향 | presence |
-|---|---|---|---|
-| `PSEL` | 1 | out | required |
-| `PENABLE` | 1 | out | required |
-| `PPROT` | 3 | out | optional |
-| `PWRITE` | 1 | out | required |
-| `PSTRB` | 4 | out | optional |
-| `PADDR` | 32 | out | required |
-| `PWDATA` | 32 | out | required |
-| `PRDATA` | 32 | in | required |
-| `PREADY` | 1 | in | required |
-| `PSLVERR` | 1 | in | required |
+`asicland:if_apb:apb4_absdef:1.0`의 logical presence는 전부 `illegal`이다. 아래 표는 그 접미사 없는 이름이다. `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`는 같은 신호를 `이름_번호`로 둔다. presence는 `illegal`이다. `:1`은 `:0`을 extend하고 `:9`까지 직전 번호를 extend한다. `asicland:if_apb:apb4_absdef:last`는 포트를 추가하지 않고 `:9`를 extend한다. `apb4_rtl:*`는 `last`를 extend한다. `all`은 `PSEL_0`부터 `PSLVERR_9`가 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `illegal`로 둔다.
+
+| logical | 폭 | master 방향 | `:1.0` presence | `required` (`_0`–`_9`) |
+|---|---|---|---|---|
+| `PSEL` | 1 | out | `illegal` | `all`, `psel`, `core` |
+| `PENABLE` | 1 | out | `illegal` | `all`, `penable`, `core` |
+| `PPROT` | 3 | out | `illegal` | `all`, `pprot` |
+| `PWRITE` | 1 | out | `illegal` | `all`, `pwrite`, `core` |
+| `PSTRB` | 4 | out | `illegal` | `all`, `pstrb` |
+| `PADDR` | 32 | out | `illegal` | `all`, `paddr`, `core` |
+| `PWDATA` | 32 | out | `illegal` | `all`, `pwdata`, `core` |
+| `PRDATA` | 32 | in | `illegal` | `all`, `prdata`, `core` |
+| `PREADY` | 1 | in | `illegal` | `all`, `pready`, `core` |
+| `PSLVERR` | 1 | in | `illegal` | `all`, `pslverr`, `core` |
+
+`apb_gpio`, `apb_uart_sv`, `apb_timer`, `apb_event_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r`다. logical은 슬롯 번호의 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. `gpio`는 `n=0`, `apb_uart`는 `n=1`, `apb_timer`는 `n=2`, `apb_event_unit`는 `n=3`이다. `PADDR`, `PENABLE`, `PWDATA`, `PWRITE`는 `asicland:if_apb:apb4_rtl:core`다. portMap logical은 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에 넣지 않는다. `rst_ctrl_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r`다. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`다. `PADDR_n`은 이 absDef에 없다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`의 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `aignacio:ip:ahb3lite_apb_bridge:1.0`의 `apb`는 `asicland:if_apb:apb4_rtl:all`이다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 그 인터페이스의 나머지 `이름_n`은 `IP_ID == n`이다.
 
 슬레이브 물리 `PADDR`는 16비트(`APB_ADDR_WIDTH`)다. portMap의 physical port 폭은 16이고, logical은 32다. 상위 비트를 임의로 자르거나 이어 붙이는 표현을 추가하지 않는다. 폭 차이는 포트 벡터에 드러나게 둔다.
 
-`apb_mux`는 주소 전체가 아니라 `MST_PSEL`, `MST_PADDR`, `MST_PRDATA`, `MST_PREADY`, `MST_PSLVERR`와 슬레이브 쪽 `SLV_*`만 있다. mux에는 APB 인터페이스 대신, 아래 디코드 버스를 쓴다.
+`apb_mux`의 `mst`는 `asicland:if_apb:apb4_rtl:dec_r_0` slave다. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`다. `slv`는 `asicland:if_apb:apb4_rtl:dec_r` master 하나다. logical `n`은 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. 이 SoC의 `n`은 0부터 4다. `n=0`은 `gpio`, `n=1`은 `apb_uart`, `n=2`는 `apb_timer`, `n=3`은 `apb_event_unit`, `n=4`는 `rst_ctrl`이다. 두 absDef에 `PADDR`는 없다. `MST_PADDR`, `slv_addr`, `slv_mask`는 ad-hoc이다.
 
-| 종류 | VLNV |
-|---|---|
-| busDef | `asicland:if_apb:apb4_decode:1.0` |
-| absDef | `asicland:if_apb:apb4_decode_rtl:1.0` |
-
-| logical | 폭 | master 방향 |
-|---|---|---|
-| `PSEL` | 1 | out |
-| `PADDR` | 32 | out |
-| `PRDATA` | 32 | in |
-| `PREADY` | 1 | in |
-| `PSLVERR` | 1 | in |
-
-브리지에서 mux로 가는 쪽은 master 1개다. mux에서 슬레이브로 가는 `PSEL`/`PRDATA`/`PREADY`/`PSLVERR`는 슬레이브 수만큼의 master 인터페이스다. 슬레이브의 `PADDR`/`PENABLE`/`PWRITE`/`PWDATA`는 mux가 아니라 브리지의 `apb4_rtl` master에 연결한다. 한 마스터에 슬레이브가 여러 개 붙는 구조이므로, 그 네 신호는 interconnection 하나로 묶지 말고 [06-design-connections.md](06-design-connections.md)의 ad-hoc 목록을 따른다.
+브리지 `decode`는 `asicland:if_apb:apb4_rtl:dec_r_0` master이고 `apb_bus.mst`와 interconnection `apb_decode_mst`다. `gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PADDR`/`PENABLE`/`PWRITE`/`PWDATA`는 mux가 아니라 브리지의 `apb4_rtl` master에 ad-hoc으로 연결한다. `rst_ctrl`의 `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 포트별 interconnection이다. 목록은 [06-design-connections.md](06-design-connections.md)다.
 
 ## IRQ
 
