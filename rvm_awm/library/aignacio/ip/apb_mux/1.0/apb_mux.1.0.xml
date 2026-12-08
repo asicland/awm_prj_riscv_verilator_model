@@ -29,11 +29,11 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>Active-low reset. asicland:if_reset:ahb_bus:hw. ahb_bus_hresetn_sw stays illegal and is not in the portMap.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="hw"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
@@ -96,19 +96,27 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>slv</ipxact:name>
-			<ipxact:description>One asicland:if_apb:apb4_rtl:dec_r master. Index 0 is gpio, 1 is apb_uart, 2 is apb_timer, 3 is apb_event_unit, 4 is rst_ctrl. PADDR is not on this absDef. Indices 5 through 9 have no pins.</ipxact:description>
+			<ipxact:description>One asicland:if_apb:apb4_rtl:dec_r_0_4 master. Index 0 is gpio, 1 is apb_uart, 2 is apb_timer, 3 is apb_event_unit, 4 is rst_ctrl. PADDR is not on this absDef. Indices 5 through 9 stay illegal.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_0_4"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSEL_0</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>0</ipxact:index>
 									</ipxact:indices>
@@ -118,10 +126,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PRDATA_0</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>31</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>0</ipxact:index>
 									</ipxact:indices>
@@ -131,10 +147,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PREADY_0</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>0</ipxact:index>
 									</ipxact:indices>
@@ -144,10 +168,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSLVERR_0</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>0</ipxact:index>
 									</ipxact:indices>
@@ -157,10 +189,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSEL_1</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>1</ipxact:index>
 									</ipxact:indices>
@@ -170,10 +210,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PRDATA_1</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>31</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>1</ipxact:index>
 									</ipxact:indices>
@@ -183,10 +231,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PREADY_1</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>1</ipxact:index>
 									</ipxact:indices>
@@ -196,10 +252,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSLVERR_1</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>1</ipxact:index>
 									</ipxact:indices>
@@ -209,10 +273,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSEL_2</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>2</ipxact:index>
 									</ipxact:indices>
@@ -222,10 +294,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PRDATA_2</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>31</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>2</ipxact:index>
 									</ipxact:indices>
@@ -235,10 +315,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PREADY_2</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>2</ipxact:index>
 									</ipxact:indices>
@@ -248,10 +336,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSLVERR_2</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>2</ipxact:index>
 									</ipxact:indices>
@@ -261,10 +357,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSEL_3</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>3</ipxact:index>
 									</ipxact:indices>
@@ -274,10 +378,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PRDATA_3</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>31</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>3</ipxact:index>
 									</ipxact:indices>
@@ -287,10 +399,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PREADY_3</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>3</ipxact:index>
 									</ipxact:indices>
@@ -300,10 +420,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSLVERR_3</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>3</ipxact:index>
 									</ipxact:indices>
@@ -313,10 +441,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSEL_4</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSEL</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>4</ipxact:index>
 									</ipxact:indices>
@@ -326,10 +462,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PRDATA_4</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PRDATA</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>31</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>4</ipxact:index>
 									</ipxact:indices>
@@ -339,10 +483,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PREADY_4</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PREADY</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>4</ipxact:index>
 									</ipxact:indices>
@@ -352,10 +504,18 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>PSLVERR_4</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>0</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>SLV_PSLVERR</ipxact:name>
 								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>0</ipxact:left>
+										<ipxact:right>0</ipxact:right>
+									</ipxact:range>
 									<ipxact:indices>
 										<ipxact:index>4</ipxact:index>
 									</ipxact:indices>
