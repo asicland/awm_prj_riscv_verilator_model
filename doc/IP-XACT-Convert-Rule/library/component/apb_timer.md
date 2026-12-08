@@ -28,26 +28,26 @@ flat component. VLNV `aignacio:ip:apb_timer:1.0`. `chip` `riscv_soc` 인스턴�
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_2`, `PRDATA_2`, `PREADY_2`, `PSLVERR_2`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 portMap에 넣지 않는다. `apb`는 `asicland:if_apb:apb4_rtl:core` slave이고 `PADDR`, `PWDATA`, `PWRITE`, `PENABLE`다. `irq`는 `asicland:if_intr:timer_4irq:1.0` master이고 `irq_o[3:0]`를 `timer0_0`–`timer0_3`에 둔다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에서 뺀다. `apb`의 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다.
+클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_2` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_2`, `PRDATA_2`, `PREADY_2`, `PSLVERR_2`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 이 absDef에서 illegal이라 portMap에 넣지 않는다. `paddr`, `penable`, `pwrite`, `pwdata`는 포트별 `apb4_rtl` slave다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. `irq`는 `asicland:if_intr:timer_4irq:timer0` master이고 `irq_o[3:0]`를 `timer0_0`–`timer0_3`에 둔다. `timer1`부터 `timer3`는 상속된 `illegal`이라 portMap에 넣지 않는다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다. `memoryMapRef` `mem`은 `paddr`에 둔다. `addressUnitBits`는 8이다. `regs` range는 `'h10000`이다. `TIMER` offset은 0, `TIMER_CTRL`은 4, `CMP`는 8이다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `PADDR` | `asicland:if_apb:apb4_rtl:core` | `PADDR_0`–`PADDR_9` |
-| `PWDATA` | `asicland:if_apb:apb4_rtl:core` | `PWDATA_0`–`PWDATA_9` |
-| `PWRITE` | `asicland:if_apb:apb4_rtl:core` | `PWRITE_0`–`PWRITE_9` |
-| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSEL_2` |
-| `PENABLE` | `asicland:if_apb:apb4_rtl:core` | `PENABLE_0`–`PENABLE_9` |
-| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PRDATA_2` |
-| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PREADY_2` |
-| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSLVERR_2` |
-| `irq_o[0]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:1.0` | `timer0_0` |
-| `irq_o[1]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:1.0` | `timer0_1` |
-| `irq_o[2]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:1.0` | `timer0_2` |
-| `irq_o[3]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:1.0` | `timer0_3` |
+| `PADDR` | `asicland:if_apb:apb4_rtl:paddr` | `PADDR_0`–`PADDR_9` |
+| `PWDATA` | `asicland:if_apb:apb4_rtl:pwdata` | `PWDATA_0`–`PWDATA_9` |
+| `PWRITE` | `asicland:if_apb:apb4_rtl:pwrite` | `PWRITE_0`–`PWRITE_9` |
+| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PSEL_2` |
+| `PENABLE` | `asicland:if_apb:apb4_rtl:penable` | `PENABLE_0`–`PENABLE_9` |
+| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PRDATA_2` |
+| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PREADY_2` |
+| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PSLVERR_2` |
+| `irq_o[0]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_0` |
+| `irq_o[1]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_1` |
+| `irq_o[2]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_2` |
+| `irq_o[3]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_3` |
 
-`HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `irq` portMap은 `timer0_0`부터 `timer0_3`만이다. `n`이 1 이상인 `timer{n}_0`–`timer{n}_3`는 `required`이지만 핀이 없으므로 portMap에 넣지 않는다.
+`HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `irq` portMap은 `timer0_0`부터 `timer0_3`만이다.
 
 ## Verilog
 
