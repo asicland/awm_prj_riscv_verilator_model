@@ -7,75 +7,75 @@
 	<ipxact:designRef vendor="aignacio" library="chip" name="riscv_soc.design" version="1.0"/>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>riscv_cpu</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="hierarchy"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>i_dmi_jtag</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>i_dm_top</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>i_rstgen_main</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>debug_unit_ahb_master</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_slave_debug_unit</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_interconnect</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_riscv_rom</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>printf_verilator</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>instr_ram</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>data_ram</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_to_apb</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>apb_bus</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>gpio</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>apb_uart</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>apb_timer</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>apb_event_unit</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>rst_ctrl</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>

@@ -7,23 +7,23 @@
 	<ipxact:designRef vendor="aignacio" library="platform" name="ri5cy_ahb_wrapper.design" version="1.0"/>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>riscv_core_i</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>instr_ahb</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>data_ahb</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_instr_filter</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>ahb_data_filter</ipxact:instanceName>
-		<ipxact:view viewRef=""/>
+		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
