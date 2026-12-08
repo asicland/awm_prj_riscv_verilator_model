@@ -386,7 +386,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 |---|---|---|
 | 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
-| 버스 | `decode` | `apb_bus.slv`의 logical `4`. absDef `asicland:if_apb:apb4_rtl:dec_r`. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4` |
+| 버스 | `decode` | `apb_bus.slv`의 logical `4`. absDef `asicland:if_apb:apb4_rtl:dec_r_4`. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4` |
 | 버스 | `paddr` | `ahb_to_apb.paddr`. interconnection `apb_paddr_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:paddr`. RTL은 하위 16비트 |
 | 버스 | `penable` | `ahb_to_apb.penable`. interconnection `apb_penable_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:penable` |
 | 버스 | `pwrite` | `ahb_to_apb.pwrite`. interconnection `apb_pwrite_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:pwrite` |

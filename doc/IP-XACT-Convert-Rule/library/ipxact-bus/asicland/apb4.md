@@ -115,6 +115,8 @@ logical 하나짜리 absDef는 그 신호의 `_0`부터 `_9`만 `required`다. `
 
 `asicland:if_apb:apb4_rtl:dec_r_0`의 `required`는 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`뿐이다. `PADDR_0`을 포함한 나머지 logical은 상속된 `illegal`이다.
 
+`asicland:if_apb:apb4_rtl:dec_r_4`의 `required`는 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`뿐이다. `PADDR_4`를 포함한 나머지 logical은 상속된 `illegal`이다.
+
 `asicland:if_apb:apb4_rtl:dec_r`의 `required`는 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. `n`은 0부터 9다. `PADDR_n`을 포함한 나머지 logical은 상속된 `illegal`이다.
 
 | absDef | extend | `required` |
@@ -132,6 +134,7 @@ logical 하나짜리 absDef는 그 신호의 `_0`부터 `_9`만 `required`다. `
 | `asicland:if_apb:apb4_rtl:pslverr` | `asicland:if_apb:apb4_absdef:last` | `PSLVERR_0`–`PSLVERR_9` |
 | `asicland:if_apb:apb4_rtl:core` | `asicland:if_apb:apb4_absdef:last` | `PSEL`, `PENABLE`, `PWRITE`, `PADDR`, `PWDATA`, `PRDATA`, `PREADY`, `PSLVERR`의 `_0`–`_9` |
 | `asicland:if_apb:apb4_rtl:dec_r_0` | `asicland:if_apb:apb4_absdef:last` | `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
+| `asicland:if_apb:apb4_rtl:dec_r_4` | `asicland:if_apb:apb4_absdef:last` | `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4` |
 | `asicland:if_apb:apb4_rtl:dec_r` | `asicland:if_apb:apb4_absdef:last` | `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`. `n`은 0부터 9. `PADDR_n`은 없다 |
 
 파일은 각 absDef의 VLNV 폴더다. `{name}.absDef.{version}.xml`이다.
@@ -151,6 +154,7 @@ logical 하나짜리 absDef는 그 신호의 `_0`부터 `_9`만 `required`다. `
 | `asicland:if_apb:apb4_rtl:pslverr` | `rvm_awm/library/asicland/if_apb/apb4_rtl/pslverr/apb4_rtl.absDef.pslverr.xml` |
 | `asicland:if_apb:apb4_rtl:core` | `rvm_awm/library/asicland/if_apb/apb4_rtl/core/apb4_rtl.core.xml` |
 | `asicland:if_apb:apb4_rtl:dec_r_0` | `rvm_awm/library/asicland/if_apb/apb4_rtl/dec_r_0/apb4_rtl.absDef.dec_r_0.xml` |
+| `asicland:if_apb:apb4_rtl:dec_r_4` | `rvm_awm/library/asicland/if_apb/apb4_rtl/dec_r_4/apb4_rtl.absDef.dec_r_4.xml` |
 | `asicland:if_apb:apb4_rtl:dec_r` | `rvm_awm/library/asicland/if_apb/apb4_rtl/dec_r/apb4_rtl.absDef.dec_r.xml` |
 
 ## `apb_gpio` portMap
@@ -159,7 +163,7 @@ component `aignacio:ip:apb_gpio:1.0`의 APB 인터페이스는 slave다. `busTyp
 
 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 portMap `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. 파라미터 `IP_ID`는 component에 둔다. `parameterId`는 `IP_ID`, `resolve`는 `user`, `type`은 `longint`, 값은 `0`이다.
 
-`PPROT_n`과 `PSTRB_n`은 `apb4_rtl:core`에서 `illegal`이라 portMap에 넣지 않는다. `apb_uart_sv`, `apb_timer`, `apb_event_unit`도 같다. `aignacio:ip:ahb3lite_apb_bridge:1.0`의 `apb`는 `asicland:if_apb:apb4_rtl:all`이다. `PPROT_n`과 `PSTRB_n`을 포함한다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 그 인터페이스의 나머지 `이름_n`은 `IP_ID == n`이다. `rst_ctrl_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r`다. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`다. `PADDR_n`은 이 absDef에 없다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`의 `이름_0`부터 `이름_9`다. `asicland:if_apb:apb4_decode:1.0`은 이 번호 logical과 `IP_ID`를 쓰지 않는다.
+`PPROT_n`과 `PSTRB_n`은 `apb4_rtl:core`에서 `illegal`이라 portMap에 넣지 않는다. `apb_uart_sv`, `apb_timer`, `apb_event_unit`도 같다. `aignacio:ip:ahb3lite_apb_bridge:1.0`의 `apb`는 `asicland:if_apb:apb4_rtl:all`이다. `PPROT_n`과 `PSTRB_n`을 포함한다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 그 인터페이스의 나머지 `이름_n`은 `IP_ID == n`이다. `rst_ctrl_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r_4`다. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`다. `PADDR_n`은 이 absDef에 없다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`의 `이름_0`부터 `이름_9`다. `asicland:if_apb:apb4_decode:1.0`은 이 번호 logical과 `IP_ID`를 쓰지 않는다.
 
 `PADDR` 물리 폭은 design에서 16(`APB_ADDR_WIDTH`)이고 logical 폭은 32다. portMap의 physical port 폭은 16이고, logical은 32다. 상위 비트를 임의로 자르거나 이어 붙이는 표현을 추가하지 않는다. `rst_ctrl_unit`과 `ahb3lite_apb_bridge`의 design `PADDR_SIZE`는 32라 logical과 같다.
 

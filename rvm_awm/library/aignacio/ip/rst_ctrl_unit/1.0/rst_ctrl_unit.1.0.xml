@@ -55,11 +55,11 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>decode</ipxact:name>
-			<ipxact:description>asicland:if_apb:apb4_rtl:dec_r slave. Logical index 4 only. No IP_ID. PADDR is not on this absDef.</ipxact:description>
+			<ipxact:description>asicland:if_apb:apb4_rtl:dec_r_4 slave. Logical index 4 only. No IP_ID. PADDR is not on this absDef.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_4"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
@@ -519,9 +519,10 @@
 			<ipxact:addressBlock>
 				<ipxact:name>window</ipxact:name>
 				<ipxact:baseAddress>0</ipxact:baseAddress>
-				<ipxact:range>0x10000</ipxact:range>
+				<ipxact:range>'h10000</ipxact:range>
 				<ipxact:width>32</ipxact:width>
 			</ipxact:addressBlock>
+			<ipxact:addressUnitBits>8</ipxact:addressUnitBits>
 		</ipxact:memoryMap>
 	</ipxact:memoryMaps>
 	<ipxact:model>
