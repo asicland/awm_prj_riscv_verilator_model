@@ -29,11 +29,11 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>Active-low reset. Abstraction is asicland:if_reset:ahb_bus:hw. ahb_bus_hresetn_hw maps to HRESETn. ahb_bus_hresetn_sw stays illegal and is not in the portMap.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="hw"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
@@ -76,6 +76,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HADDR</ipxact:name>
@@ -93,6 +97,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HWDATA</ipxact:name>
@@ -110,6 +118,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HRDATA</ipxact:name>
@@ -144,6 +156,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HSIZE</ipxact:name>
@@ -161,6 +177,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HBURST</ipxact:name>
@@ -178,6 +198,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HPROT</ipxact:name>
@@ -195,6 +219,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HTRANS</ipxact:name>
@@ -310,6 +338,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HADDR</ipxact:name>
@@ -327,6 +359,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HWDATA</ipxact:name>
@@ -344,6 +380,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HRDATA</ipxact:name>
@@ -378,6 +418,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HSIZE</ipxact:name>
@@ -395,6 +439,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HBURST</ipxact:name>
@@ -412,6 +460,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HPROT</ipxact:name>
@@ -429,6 +481,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HTRANS</ipxact:name>
@@ -544,6 +600,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HADDR</ipxact:name>
@@ -561,6 +621,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HWDATA</ipxact:name>
@@ -578,6 +642,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HRDATA</ipxact:name>
@@ -612,6 +680,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HSIZE</ipxact:name>
@@ -629,6 +701,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HBURST</ipxact:name>
@@ -646,6 +722,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HPROT</ipxact:name>
@@ -663,6 +743,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>mst_HTRANS</ipxact:name>
@@ -778,6 +862,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HADDR</ipxact:name>
@@ -795,6 +883,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HWDATA</ipxact:name>
@@ -812,6 +904,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HRDATA</ipxact:name>
@@ -846,6 +942,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HSIZE</ipxact:name>
@@ -863,6 +963,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HBURST</ipxact:name>
@@ -880,6 +984,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HPROT</ipxact:name>
@@ -897,6 +1005,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HTRANS</ipxact:name>
@@ -1011,6 +1123,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HADDR</ipxact:name>
@@ -1028,6 +1144,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HWDATA</ipxact:name>
@@ -1045,6 +1165,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HRDATA</ipxact:name>
@@ -1079,6 +1203,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HSIZE</ipxact:name>
@@ -1096,6 +1224,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HBURST</ipxact:name>
@@ -1113,6 +1245,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HPROT</ipxact:name>
@@ -1130,6 +1266,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HTRANS</ipxact:name>
@@ -1244,6 +1384,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HADDR</ipxact:name>
@@ -1261,6 +1405,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HWDATA</ipxact:name>
@@ -1278,6 +1426,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HRDATA</ipxact:name>
@@ -1312,6 +1464,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HSIZE</ipxact:name>
@@ -1329,6 +1485,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HBURST</ipxact:name>
@@ -1346,6 +1506,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HPROT</ipxact:name>
@@ -1363,6 +1527,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HTRANS</ipxact:name>
@@ -1477,6 +1645,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HADDR</ipxact:name>
@@ -1494,6 +1666,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HWDATA</ipxact:name>
@@ -1511,6 +1687,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HRDATA</ipxact:name>
@@ -1545,6 +1725,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HSIZE</ipxact:name>
@@ -1562,6 +1746,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HBURST</ipxact:name>
@@ -1579,6 +1767,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HPROT</ipxact:name>
@@ -1596,6 +1788,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HTRANS</ipxact:name>
@@ -1710,6 +1906,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HADDR</ipxact:name>
@@ -1727,6 +1927,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HWDATA</ipxact:name>
@@ -1744,6 +1948,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HRDATA</ipxact:name>
@@ -1778,6 +1986,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HSIZE</ipxact:name>
@@ -1795,6 +2007,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HBURST</ipxact:name>
@@ -1812,6 +2028,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HPROT</ipxact:name>
@@ -1829,6 +2049,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HTRANS</ipxact:name>
@@ -1943,6 +2167,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HADDR</ipxact:name>
@@ -1960,6 +2188,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HWDATA</ipxact:name>
@@ -1977,6 +2209,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>31</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HRDATA</ipxact:name>
@@ -2011,6 +2247,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HSIZE</ipxact:name>
@@ -2028,6 +2268,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>2</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HBURST</ipxact:name>
@@ -2045,6 +2289,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>3</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HPROT</ipxact:name>
@@ -2062,6 +2310,10 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:range>
+									<ipxact:left>1</ipxact:left>
+									<ipxact:right>0</ipxact:right>
+								</ipxact:range>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>slv_HTRANS</ipxact:name>

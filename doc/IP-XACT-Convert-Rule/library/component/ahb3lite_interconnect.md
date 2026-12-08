@@ -57,7 +57,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_interconnect:1.0`. `chip` `riscv_soc`
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
-| `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
+| `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 | `mst_HSEL[n]` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSEL` |
 | `mst_HADDR[n]` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HADDR` |
 | `mst_HWDATA[n]` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWDATA` |
@@ -85,7 +85,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_interconnect:1.0`. `chip` `riscv_soc`
 | `slv_HREADY[n]` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
 | `slv_HRESP[n]` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
 
-`mst_*`의 `n`은 0, 1, 2다. `slv_*`의 `n`은 0부터 5다. `HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `mst_priority`, `slv_addr_base`, `slv_addr_mask`는 ad-hoc이다.
+`mst_*`의 `n`은 0, 1, 2다. `slv_*`의 `n`은 0부터 5다. `HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 `asicland:if_reset:ahb_bus:hw`에서 illegal이고 portMap에 넣지 않는다. `HADDR`, `HWDATA`, `HRDATA`, `HSIZE`, `HBURST`, `HPROT`, `HTRANS`의 logical range와 physical range는 같다. 1비트 신호는 physical `0:0`만 둔다. `mst_priority`, `slv_addr_base`, `slv_addr_mask`는 ad-hoc이다.
 
 ## Verilog
 
