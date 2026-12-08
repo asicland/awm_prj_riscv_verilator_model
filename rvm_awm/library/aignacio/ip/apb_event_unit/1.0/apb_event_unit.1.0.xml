@@ -28,7 +28,7 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is tied to 1'h1.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
@@ -42,6 +42,12 @@
 								<ipxact:name>HRESETn</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>ahb_bus_hresetn_sw</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:logicalTieOff>1'h1</ipxact:logicalTieOff>
+						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
@@ -49,11 +55,11 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>decode</ipxact:name>
-			<ipxact:description>asicland:if_apb:apb4_rtl:dec_r slave. Logical index 3 only. No IP_ID. PADDR is not on this absDef.</ipxact:description>
+			<ipxact:description>asicland:if_apb:apb4_rtl:dec_r_3 slave. Logical index 3 only. No IP_ID. PADDR is not on this absDef.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_3"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
@@ -93,12 +99,12 @@
 			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>apb</ipxact:name>
-			<ipxact:description>PSEL, PRDATA, PREADY, and PSLVERR are on decode. PPROT_n and PSTRB_n are illegal and omitted. PADDR physical width is 16.</ipxact:description>
+			<ipxact:name>paddr</ipxact:name>
+			<ipxact:description>PADDR_0 through PADDR_9. isPresent is IP_ID == n.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="core"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="paddr"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
@@ -190,186 +196,21 @@
 								<ipxact:name>PADDR</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_0</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_1</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_2</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_3</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_4</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_5</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_6</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_7</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_8</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWDATA_9</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_0</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_1</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_2</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_3</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_4</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_5</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_6</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_7</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_8</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>PWRITE_9</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>PWRITE</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave>
+				<ipxact:memoryMapRef memoryMapRef="mem"/>
+			</ipxact:slave>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>penable</ipxact:name>
+			<ipxact:description>PENABLE_0 through PENABLE_9. isPresent is IP_ID == n.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="penable"/>
+					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
 							<ipxact:logicalPort>
@@ -463,9 +304,213 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave>
-				<ipxact:memoryMapRef memoryMapRef="mem"/>
-			</ipxact:slave>
+			<ipxact:slave/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>pwrite</ipxact:name>
+			<ipxact:description>PWRITE_0 through PWRITE_9. isPresent is IP_ID == n.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="pwrite"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_0</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWRITE_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWRITE</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>pwdata</ipxact:name>
+			<ipxact:description>PWDATA_0 through PWDATA_9. isPresent is IP_ID == n.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="pwdata"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_0</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_1</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_2</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 3</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_3</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 4</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_4</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 5</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_5</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 6</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_6</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 7</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_7</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 8</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_8</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:isPresent>IP_ID == 9</ipxact:isPresent>
+							<ipxact:logicalPort>
+								<ipxact:name>PWDATA_9</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>PWDATA</ipxact:name>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>irq_in</ipxact:name>
@@ -1394,9 +1439,10 @@
 			<ipxact:addressBlock>
 				<ipxact:name>window</ipxact:name>
 				<ipxact:baseAddress>0</ipxact:baseAddress>
-				<ipxact:range>0x10000</ipxact:range>
+				<ipxact:range>'h10000</ipxact:range>
 				<ipxact:width>32</ipxact:width>
 			</ipxact:addressBlock>
+			<ipxact:addressUnitBits>8</ipxact:addressUnitBits>
 		</ipxact:memoryMap>
 	</ipxact:memoryMaps>
 	<ipxact:model>
