@@ -6,7 +6,25 @@
 	<ipxact:version>last</ipxact:version>
 	<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
 	<ipxact:extends vendor="asicland" library="if_apb" name="apb4_absdef" version="9"/>
-	<ipxact:description>APB4 numbered abstraction last. Extends apb4_absdef:9. Adds no logicals. Inherited presence stays illegal.</ipxact:description>
+	<ipxact:ports>
+		<ipxact:port>
+			<ipxact:logicalName>PSLVERR_9</ipxact:logicalName>
+			<ipxact:description>PSLVERR_9. Width 1. Presence illegal.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>illegal</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>illegal</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onSlave>
+			</ipxact:wire>
+		</ipxact:port>
+	</ipxact:ports>
+	<ipxact:description>APB4 numbered abstraction last. Extends apb4_absdef:9. Restates PSLVERR_9 as illegal so this definition has a port. Other inherited presence stays illegal.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 	</ipxact:vendorExtensions>

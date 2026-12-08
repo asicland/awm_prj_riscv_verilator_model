@@ -21,9 +21,9 @@ flat component. VLNV `aignacio:ip:rstgen:1.0`. `chip` `riscv_soc` 인스턴스 `
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `clk_i` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
-| `rst_ni` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
+| `rst_ni` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 
-`rst_ni`는 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `test_mode_i`, `rst_no`, `init_no`는 ad-hoc이다.
+`rst_ni`는 active-low다. polarity는 리셋 인터페이스 description에 적는다. `rst`는 `asicland:if_reset:ahb_bus:hw`다. `ahb_bus_hresetn_sw`는 illegal이고 portMap에 없다. `test_mode_i`, `rst_no`, `init_no`는 ad-hoc이다.
 
 ## Verilog
 

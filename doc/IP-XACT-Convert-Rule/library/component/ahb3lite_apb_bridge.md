@@ -45,7 +45,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_apb_bridge:1.0`. `chip` `riscv_soc` �
 
 ## IP-XACT 버스
 
-`clk`와 `rst`는 `HCLK`, `HRESETn`의 slave다. `clk_apb`와 `rst_apb`는 `PCLK`, `PRESETn`의 slave다. 둘 다 `ahb_bus` absDef를 쓴다. `ahb`는 AHB slave이고 abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다. `HMASTLOCK`을 포함한다. 그 logical presence는 required다. `apb`는 `apb4_rtl` master다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 나머지 `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_0` master이고 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`만 담는다. `IP_ID`를 쓰지 않는다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`, `PPROT`, `PSTRB`는 `apb`에만 둔다.
+`clk`와 `rst`는 `HCLK`, `HRESETn`의 slave다. `clk_apb`와 `rst_apb`는 `PCLK`, `PRESETn`의 slave다. 둘 다 `ahb_bus` absDef를 쓴다. `ahb`는 AHB slave이고 abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다. `HMASTLOCK`을 포함한다. 그 logical presence는 required다. `apb`는 `apb4_rtl` master다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 나머지 `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_0` master이고 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`만 담는다. `IP_ID`를 쓰지 않는다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`, `PPROT`, `PSTRB`는 `apb`에만 둔다. memory map `mem`의 address block `window` range는 `'h100000`이다. `addressUnitBits`는 8이다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|

@@ -29,11 +29,11 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>Active-low reset. asicland:if_reset:ahb_bus:hw. ahb_bus_hresetn_sw stays illegal and is not in the portMap.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="hw"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>

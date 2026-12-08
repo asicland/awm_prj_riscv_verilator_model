@@ -80,6 +80,7 @@ logical 하나짜리 absDef는 그 logical만 `required`다. 나머지 logical�
 | absDef | 파일 |
 |---|---|
 | `asicland:if_ahb:ahb3lite_rtl:all` | `rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/all/ahb3lite_rtl.absDef.all.xml` |
+| `asicland:if_ahb:ahb3lite_rtl:no_hmastlock` | `rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/no_hmastlock/ahb3lite_rtl.absDef.no_hmastlock.xml` |
 | `asicland:if_ahb:ahb3lite_rtl:hsel` | `rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/hsel/ahb3lite_rtl.absDef.hsel.xml` |
 | `asicland:if_ahb:ahb3lite_rtl:haddr` | `rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/haddr/ahb3lite_rtl.absDef.haddr.xml` |
 | `asicland:if_ahb:ahb3lite_rtl:hwdata` | `rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/hwdata/ahb3lite_rtl.absDef.hwdata.xml` |
@@ -97,6 +98,6 @@ logical 하나짜리 absDef는 그 logical만 `required`다. 나머지 logical�
 
 ## `ahb_dummy` portMap
 
-component `aignacio:ip:ahb_dummy:1.0`의 AHB 인터페이스는 slave다. `busType`은 `asicland:if_ahb:ahb3lite:1.0`, abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다.
+component `aignacio:ip:ahb_dummy:1.0`의 AHB 인터페이스는 slave다. `busType`은 `asicland:if_ahb:ahb3lite:1.0`, abstraction은 `asicland:if_ahb:ahb3lite_rtl:no_hmastlock`이다.
 
-물리 이름과 logical 이름은 같다. `HMASTLOCK`은 portMap에서 뺀다. `ahb3lite_rtl:all`의 presence는 required로 둔다. 없는 물리 포트를 만들어 연결하지 않는다. `ahb3lite_sram1rw`도 같다.
+물리 이름과 logical 이름은 같다. `HMASTLOCK`은 illegal이다. 없는 물리 포트를 만들어 연결하지 않는다. `ahb3lite_sram1rw`도 같다.

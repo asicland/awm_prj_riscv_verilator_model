@@ -25,6 +25,7 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 |---|---|
 | `asicland:if_clock:clock:1.0` | `rvm_awm/library/asicland/if_clock/clock/1.0/clock.1.0.xml` |
 | `asicland:if_clock:wire_1ch:1.0` | `rvm_awm/library/asicland/if_clock/wire_1ch/1.0/wire_1ch.1.0.xml` |
+| `asicland:if_clock:wire_1ch:clk` | `rvm_awm/library/asicland/if_clock/wire_1ch/clk/wire_1ch.absDef.clk.xml` |
 | `asicland:if_reset:reset:1.0` | `rvm_awm/library/asicland/if_reset/reset/1.0/reset.1.0.xml` |
 | `asicland:if_reset:wire:hw` | `rvm_awm/library/asicland/if_reset/wire/hw/wire.absDef.hw.xml` |
 | `asicland:if_wire:wire_mosi:1.0` | `rvm_awm/library/asicland/if_wire/wire_mosi/1.0/wire_mosi.1.0.xml` |
@@ -32,7 +33,7 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 | `asicland:if_wire:wire_mosi_bit32:1.0` | `rvm_awm/library/asicland/if_wire/wire_mosi_bit32/1.0/wire_mosi_bit32.absDef.1.0.xml` |
 | `asicland:if_wire:wire_mosi_bit512:1.0` | `rvm_awm/library/asicland/if_wire/wire_mosi_bit512/1.0/wire_mosi_bit512.absDef.1.0.xml` |
 
-`wire_1ch` 파일 이름에는 `.absDef`가 없다. 내용은 abstractionDefinition이고, `busType`은 `asicland:if_clock:clock:1.0`이다. `clk`와 `clk_en`의 presence는 required다. `clk_en`은 master가 입력, slave가 출력이다.
+`wire_1ch` 파일 이름에는 `.absDef`가 없다. 내용은 abstractionDefinition이고, `busType`은 `asicland:if_clock:clock:1.0`이다. `clk`와 `clk_en`의 presence는 required다. `clk_en`은 master가 입력, slave가 출력이다. `asicland:if_clock:wire_1ch:clk`는 이것을 extend한다. `clk`만 required이고 `clk_en`은 illegal이다. `aignacio:ip:riscv_core:1.0`의 `clk`가 그 absDef다.
 
 이 SoC RTL의 클록 핀은 `clk`에 해당하는 포트만 있다. portMap은 그 포트를 `clk`에 둔다. enable 핀이 없으면 `clk_en`용 포트를 만들지 않고, 연결하지 않은 사실을 component description에 적는다.
 

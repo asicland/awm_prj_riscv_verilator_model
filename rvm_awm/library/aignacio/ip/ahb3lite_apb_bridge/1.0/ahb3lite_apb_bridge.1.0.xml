@@ -1183,9 +1183,10 @@
 			<ipxact:addressBlock>
 				<ipxact:name>window</ipxact:name>
 				<ipxact:baseAddress>0</ipxact:baseAddress>
-				<ipxact:range>0x100000</ipxact:range>
+				<ipxact:range>'h100000</ipxact:range>
 				<ipxact:width>32</ipxact:width>
 			</ipxact:addressBlock>
+			<ipxact:addressUnitBits>8</ipxact:addressUnitBits>
 		</ipxact:memoryMap>
 	</ipxact:memoryMaps>
 	<ipxact:model>

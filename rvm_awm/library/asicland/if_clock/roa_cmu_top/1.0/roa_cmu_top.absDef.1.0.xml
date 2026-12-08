@@ -2049,17 +2049,17 @@
 		</ipxact:port>
 		<ipxact:port>
 			<ipxact:logicalName>wdt2_wdogclk_en</ipxact:logicalName>
-			<ipxact:description>wdt2_wdogclk_en. Default 0. Required on this abstraction.</ipxact:description>
+			<ipxact:description>wdt2_wdogclk_en. Default 0. Required on this abstraction. Master out, slave in.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
 					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>in</ipxact:direction>
+					<ipxact:direction>out</ipxact:direction>
 				</ipxact:onMaster>
 				<ipxact:onSlave>
 					<ipxact:presence>required</ipxact:presence>
 					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>out</ipxact:direction>
+					<ipxact:direction>in</ipxact:direction>
 				</ipxact:onSlave>
 				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
 			</ipxact:wire>

@@ -15,6 +15,7 @@
 | busDef | `asicland:if_ahb:ahb3lite:1.0` |
 | absDef | `asicland:if_ahb:ahb3lite_absdef:1.0` |
 | absDef | `asicland:if_ahb:ahb3lite_rtl:all` |
+| absDef | `asicland:if_ahb:ahb3lite_rtl:no_hmastlock` |
 | absDef | `asicland:if_ahb:ahb3lite_rtl:hsel` |
 | absDef | `asicland:if_ahb:ahb3lite_rtl:haddr` |
 | absDef | `asicland:if_ahb:ahb3lite_rtl:hwdata` |
@@ -29,7 +30,7 @@
 | absDef | `asicland:if_ahb:ahb3lite_rtl:hreadyout` |
 | absDef | `asicland:if_ahb:ahb3lite_rtl:hresp` |
 
-`ahb3lite_absdef`의 logical presence는 전부 `illegal`이다. `ahb3lite_rtl:all`과 logical 하나짜리 `ahb3lite_rtl:*`는 `ahb3lite_absdef`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. 이 SoC의 AHB 인터페이스는 `ahb3lite_rtl:all`을 쓴다.
+`ahb3lite_absdef`의 logical presence는 전부 `illegal`이다. `ahb3lite_rtl:all`과 logical 하나짜리 `ahb3lite_rtl:*`는 `ahb3lite_absdef`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. `ahb_dummy`와 `ahb3lite_sram1rw`의 `ahb`는 `ahb3lite_rtl:no_hmastlock`이다. 나머지 AHB 인터페이스는 `ahb3lite_rtl:all`을 쓴다.
 
 | logical | 폭 | master 방향 | `ahb3lite_absdef` presence | `required` |
 |---|---|---|---|---|
@@ -47,7 +48,7 @@
 | `HREADYOUT` | 1 | in | `illegal` | `all`, `hreadyout` |
 | `HRESP` | 1 | in | `illegal` | `all`, `hresp` |
 
-`ahb_dummy`와 `ahb3lite_sram1rw`에는 `HMASTLOCK` 포트가 없다. 그 component의 portMap에서는 이 logical만 생략한다. 인터페이스 absDef는 `asicland:if_ahb:ahb3lite_rtl:all`이고, 그 presence는 required로 둔다. 없는 물리 포트는 연결하지 않는다.
+`ahb_dummy`와 `ahb3lite_sram1rw`에는 `HMASTLOCK` 포트가 없다. 그 `ahb`는 `asicland:if_ahb:ahb3lite_rtl:no_hmastlock`이다. `HMASTLOCK`은 illegal이다.
 
 ## APB4
 
@@ -81,7 +82,7 @@
 | absDef | `asicland:if_apb:apb4_rtl:pslverr` |
 | absDef | `asicland:if_apb:apb4_rtl:core` |
 
-`asicland:if_apb:apb4_absdef:1.0`의 logical presence는 전부 `illegal`이다. 아래 표는 그 접미사 없는 이름이다. `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`는 같은 신호를 `이름_번호`로 둔다. presence는 `illegal`이다. `:1`은 `:0`을 extend하고 `:9`까지 직전 번호를 extend한다. `asicland:if_apb:apb4_absdef:last`는 포트를 추가하지 않고 `:9`를 extend한다. `apb4_rtl:*`는 `last`를 extend한다. `all`은 `PSEL_0`부터 `PSLVERR_9`가 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `illegal`로 둔다.
+`asicland:if_apb:apb4_absdef:1.0`의 logical presence는 전부 `illegal`이다. 아래 표는 그 접미사 없는 이름이다. `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`는 같은 신호를 `이름_번호`로 둔다. presence는 `illegal`이다. `:1`은 `:0`을 extend하고 `:9`까지 직전 번호를 extend한다. `asicland:if_apb:apb4_absdef:last`는 `:9`를 extend하고 `PSLVERR_9`를 illegal로 한 번 적는다. `apb4_rtl:*`는 `last`를 extend한다. `all`은 `PSEL_0`부터 `PSLVERR_9`가 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `illegal`로 둔다.
 
 | logical | 폭 | master 방향 | `:1.0` presence | `required` (`_0`–`_9`) |
 |---|---|---|---|---|
@@ -176,9 +177,10 @@ debug 모듈과 AHB 변환기 사이다. AHB가 아니다.
 |---|---|
 | busDef | `aignacio:if_wire:ri5cy_mem:1.0` |
 | absDef | `aignacio:if_wire:ri5cy_mem_master:1.0` |
+| absDef | `aignacio:if_wire:ri5cy_mem_master:read` |
 | absDef | `aignacio:if_wire:ri5cy_mem_slave:1.0` |
 
-`ri5cy_mem_master`는 requester가 master다. `i_dm_top`의 master 포트와 `debug_unit_ahb_master`, 그리고 `riscv_core_i`의 `instr`·`data`와 `instr_ahb`·`data_ahb`가 이 absDef다.
+`ri5cy_mem_master`는 requester가 master다. `riscv_core_i`의 `instr`은 `aignacio:if_wire:ri5cy_mem_master:read`다. `i_dm_top`의 master 포트와 `debug_unit_ahb_master`, `riscv_core_i`의 `data`, `instr_ahb`, `data_ahb`는 `aignacio:if_wire:ri5cy_mem_master:1.0`이다.
 
 | logical | 폭 | master 방향 |
 |---|---|---|

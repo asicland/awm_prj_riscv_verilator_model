@@ -7,11 +7,11 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk</ipxact:name>
-			<ipxact:description>clk_en is required on wire_1ch and is not mapped. clock_en_i is ad-hoc.</ipxact:description>
+			<ipxact:description>asicland:if_clock:wire_1ch:clk. clk_en stays illegal. clock_en_i is ad-hoc.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="clk"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
@@ -49,11 +49,11 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>instr</ipxact:name>
-			<ipxact:description>Instruction requester. we, be, and wdata have no pin and are not mapped.</ipxact:description>
+			<ipxact:description>Instruction requester. aignacio:if_wire:ri5cy_mem_master:read. we, be, and wdata stay illegal.</ipxact:description>
 			<ipxact:busType vendor="aignacio" library="if_wire" name="ri5cy_mem" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="aignacio" library="if_wire" name="ri5cy_mem_master" version="1.0"/>
+					<ipxact:abstractionRef vendor="aignacio" library="if_wire" name="ri5cy_mem_master" version="read"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>

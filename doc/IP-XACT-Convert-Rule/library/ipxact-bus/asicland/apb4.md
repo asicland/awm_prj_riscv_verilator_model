@@ -81,9 +81,9 @@ initiator가 master다. 아래 방향은 `onMaster`다. `onSlave`는 그 반대�
 | `asicland:if_apb:apb4_absdef:7` | `asicland:if_apb:apb4_absdef:6` | `_7` |
 | `asicland:if_apb:apb4_absdef:8` | `asicland:if_apb:apb4_absdef:7` | `_8` |
 | `asicland:if_apb:apb4_absdef:9` | `asicland:if_apb:apb4_absdef:8` | `_9` |
-| `asicland:if_apb:apb4_absdef:last` | `asicland:if_apb:apb4_absdef:9` | 없음 |
+| `asicland:if_apb:apb4_absdef:last` | `asicland:if_apb:apb4_absdef:9` | `PSLVERR_9` illegal |
 
-`asicland:if_apb:apb4_absdef:last`는 logical을 추가하지 않는다. `asicland:if_apb:apb4_absdef:9`만 extend한다. 상속된 presence는 `illegal`이다.
+`asicland:if_apb:apb4_absdef:last`는 `asicland:if_apb:apb4_absdef:9`를 extend하고 `PSLVERR_9`를 illegal로 한 번 적는다. 다른 logical은 추가하지 않는다. 상속된 presence는 `illegal`이다.
 
 파일은 `{name}.absDef.{version}.xml`이다.
 

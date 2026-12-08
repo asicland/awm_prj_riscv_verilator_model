@@ -21,10 +21,11 @@ plan은 이 순서를 한 작업으로 적는다. 앞 단계 XML이 있어야 �
 
 각 absDef의 `busType`은 1번 VLNV다. `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
-AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`이다. `ahb3lite_rtl` version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. APU도 같다. `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다. APB는 `asicland:if_apb:apb4_absdef:1.0`을 먼저 만든다. 그 logical presence는 `illegal`이다. 다음은 `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`다. `:0`은 `:1.0`을 extend하지 않고 자기 번호 logical만 적는다. `:1`부터는 직전 번호를 extend한다. presence는 `illegal`이다. `asicland:if_apb:apb4_absdef:last`는 `:9`를 extend하고 logical을 추가하지 않는다. `apb4_rtl` version은 `last`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `required`로 바꾸지 않는다.
+AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`이다. `ahb3lite_rtl` version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. APU도 같다. `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다. APB는 `asicland:if_apb:apb4_absdef:1.0`을 먼저 만든다. 그 logical presence는 `illegal`이다. 다음은 `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`다. `:0`은 `:1.0`을 extend하지 않고 자기 번호 logical만 적는다. `:1`부터는 직전 번호를 extend한다. presence는 `illegal`이다. `asicland:if_apb:apb4_absdef:last`는 `:9`를 extend하고 `PSLVERR_9`를 illegal로 한 번 적는다. `apb4_rtl` version은 `last`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `required`로 바꾸지 않는다.
 
 - `asicland:if_ahb:ahb3lite_absdef:1.0`
 - `asicland:if_ahb:ahb3lite_rtl:all`
+- `asicland:if_ahb:ahb3lite_rtl:no_hmastlock`
 - `asicland:if_ahb:ahb3lite_rtl:hsel`
 - `asicland:if_ahb:ahb3lite_rtl:haddr`
 - `asicland:if_ahb:ahb3lite_rtl:hwdata`
@@ -76,6 +77,7 @@ AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`�
 - `asicland:if_apb:apb4_decode_rtl:1.0`
 - `aignacio:if_wire:dmi_link:1.0`
 - `aignacio:if_wire:ri5cy_mem_master:1.0`
+- `aignacio:if_wire:ri5cy_mem_master:read`
 - `aignacio:if_wire:ri5cy_mem_slave:1.0`
 - `aignacio:if_apu:apu_master_absdef:1.0`
 - `aignacio:if_apu:apu_master_rtl:all`
