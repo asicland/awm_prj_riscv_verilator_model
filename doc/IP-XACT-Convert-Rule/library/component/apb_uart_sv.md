@@ -26,25 +26,27 @@ VHDL `apb_uart` 인스턴스 `apb_uart_vhd`는 이 component가 아니다.
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 portMap에 넣지 않는다. `apb`는 `asicland:if_apb:apb4_rtl:core` slave이고 `PADDR`, `PWDATA`, `PWRITE`, `PENABLE`다. `rx`는 `wire_mosi_bit1`의 `bit0` slave다. `tx`는 같은 absDef의 `bit0` master다. `irq`는 `asicland:if_intr:uart:1.0`의 `uart0` master다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에서 뺀다. `apb`의 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다.
+클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_1` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 이 absDef에서 illegal이라 portMap에 넣지 않는다. `paddr`, `penable`, `pwrite`, `pwdata`는 포트별 `apb4_rtl` slave다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. `rx`는 `wire_mosi_bit1`의 `bit0` slave다. `tx`는 같은 absDef의 `bit0` master다. `irq`는 `asicland:if_intr:uart:uart0`의 `uart0` master다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `CLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
-| `RSTN` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `PADDR` | `asicland:if_apb:apb4_rtl:core` | `PADDR_0`–`PADDR_9` |
-| `PWDATA` | `asicland:if_apb:apb4_rtl:core` | `PWDATA_0`–`PWDATA_9` |
-| `PWRITE` | `asicland:if_apb:apb4_rtl:core` | `PWRITE_0`–`PWRITE_9` |
-| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSEL_1` |
-| `PENABLE` | `asicland:if_apb:apb4_rtl:core` | `PENABLE_0`–`PENABLE_9` |
-| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PRDATA_1` |
-| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PREADY_1` |
-| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSLVERR_1` |
+| `RSTN` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
+| `PADDR` | `asicland:if_apb:apb4_rtl:paddr` | `PADDR_0`–`PADDR_9` |
+| `PWDATA` | `asicland:if_apb:apb4_rtl:pwdata` | `PWDATA_0`–`PWDATA_9` |
+| `PWRITE` | `asicland:if_apb:apb4_rtl:pwrite` | `PWRITE_0`–`PWRITE_9` |
+| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_1` | `PSEL_1` |
+| `PENABLE` | `asicland:if_apb:apb4_rtl:penable` | `PENABLE_0`–`PENABLE_9` |
+| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_1` | `PRDATA_1` |
+| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_1` | `PREADY_1` |
+| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_1` | `PSLVERR_1` |
 | `rx_i` | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` |
 | `tx_o` | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` |
-| `event_o` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:uart:1.0` | `uart0` |
+| `event_o` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:uart:uart0` | `uart0` |
 
-`RSTN`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `irq` portMap은 `uart0`만이다. `rx_i`와 `tx_o`는 이 버스가 아니다. `uart1`, `uart2`, `uart3`는 `required`이지만 핀이 없으므로 portMap에 넣지 않는다.
+`RSTN`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 `asicland:if_reset:ahb_bus:hw`에서 illegal이라 portMap에 넣지 않는다. `irq` portMap은 `uart0`만이다. `rx_i`와 `tx_o`는 이 버스가 아니다. `uart1`, `uart2`, `uart3`는 `asicland:if_intr:uart:uart0`에서 illegal이라 portMap에 넣지 않는다.
+
+memory map `mem`의 address block `regs` range는 `'h10000`이고 `addressUnitBits`는 8이다. 레지스터 오프셋은 `PADDR[2:0]` 인덱스 `0`부터 `7`이고 `size`는 8이다. 필드는 `DATA`, `bitOffset` 0, `bitWidth` 8이다.
 
 ## Verilog
 

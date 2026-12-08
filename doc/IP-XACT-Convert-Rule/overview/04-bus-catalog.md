@@ -96,7 +96,7 @@
 | `PREADY` | 1 | in | `illegal` | `all`, `pready`, `core` |
 | `PSLVERR` | 1 | in | `illegal` | `all`, `pslverr`, `core` |
 
-`apb_gpio`, `apb_uart_sv`, `apb_timer`, `apb_event_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r`다. logical은 슬롯 번호의 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. `gpio`는 `n=0`, `apb_uart`는 `n=1`, `apb_timer`는 `n=2`, `apb_event_unit`는 `n=3`이다. `PADDR`, `PENABLE`, `PWDATA`, `PWRITE`는 `asicland:if_apb:apb4_rtl:core`다. portMap logical은 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에 넣지 않는다. `rst_ctrl_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r_4`다. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`다. `PADDR_n`은 이 absDef에 없다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`의 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `aignacio:ip:ahb3lite_apb_bridge:1.0`의 `apb`는 `asicland:if_apb:apb4_rtl:all`이다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 그 인터페이스의 나머지 `이름_n`은 `IP_ID == n`이다.
+`apb_gpio`, `apb_timer`, `apb_event_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r`다. logical은 슬롯 번호의 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. `gpio`는 `n=0`, `apb_timer`는 `n=2`, `apb_event_unit`는 `n=3`이다. `PADDR`, `PENABLE`, `PWDATA`, `PWRITE`는 `asicland:if_apb:apb4_rtl:core`다. portMap logical은 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에 넣지 않는다. `apb_uart_sv`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r_1`다. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1`다. `PADDR_n`은 이 absDef에 없다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`의 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `rst_ctrl_unit`의 `decode`는 `asicland:if_apb:apb4_rtl:dec_r_4`다. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`다. `PADDR_n`은 이 absDef에 없다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`의 `이름_0`부터 `이름_9`이고 `isPresent`는 `IP_ID == n`이다. `aignacio:ip:ahb3lite_apb_bridge:1.0`의 `apb`는 `asicland:if_apb:apb4_rtl:all`이다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 그 인터페이스의 나머지 `이름_n`은 `IP_ID == n`이다.
 
 슬레이브 물리 `PADDR`는 16비트(`APB_ADDR_WIDTH`)다. portMap의 physical port 폭은 16이고, logical은 32다. 상위 비트를 임의로 자르거나 이어 붙이는 표현을 추가하지 않는다. 폭 차이는 포트 벡터에 드러나게 둔다.
 
@@ -117,6 +117,7 @@
 | absDef | `asicland:if_intr:absdef_ip3:1.0` |
 | absDef | `asicland:if_intr:gpio:1.0` |
 | absDef | `asicland:if_intr:uart:1.0` |
+| absDef | `asicland:if_intr:uart:uart0` |
 | absDef | `asicland:if_intr:timer_4irq:1.0` |
 
 `n`은 0부터 3이다. `absdef_ip1`은 `absdef_ip0`을 extend하고, 그 다음도 직전 absDef를 extend한다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend한다.
@@ -127,7 +128,7 @@
 | `uart{n}` | 1 | out | `illegal` | `uart`에서 `required` |
 | `timer{n}_0`–`timer{n}_3` | 1 | out | `illegal` | `timer_4irq`에서 `required` |
 
-이 SoC 물리 포트는 `gpio0` ← `interrupt`, `uart0` ← `event_o`, `timer0_0`–`timer0_3` ← `irq_o[3:0]`이다. 핀이 없는 `required` logical은 portMap에 넣지 않는다.
+이 SoC 물리 포트는 `gpio0` ← `interrupt`, `uart0` ← `event_o`, `timer0_0`–`timer0_3` ← `irq_o[3:0]`이다. `apb_uart_sv`의 `irq`는 `asicland:if_intr:uart:uart0`이고 required는 `uart0`뿐이다. 핀이 없는 `required` logical은 portMap에 넣지 않는다.
 
 ## event
 

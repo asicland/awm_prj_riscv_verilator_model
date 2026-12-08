@@ -226,12 +226,15 @@ VLNV `aignacio:ip:apb_uart_sv:1.0`. 인스턴스 이름은 RTL과 같이 `apb_ua
 | 버스 | 방향 | 물리 |
 |---|---|---|
 | `clk` | slave | `CLK` |
-| `rst` | slave | `RSTN` |
-| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1` |
-| `apb` | slave, `asicland:if_apb:apb4_rtl:core` | `PADDR`, `PWDATA`, `PWRITE`, `PENABLE` |
+| `rst` | slave, `asicland:if_reset:ahb_bus:hw` | `RSTN` |
+| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r_1` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1` |
+| `paddr` | slave, `asicland:if_apb:apb4_rtl:paddr` | `PADDR`. logical은 `PADDR_0`–`PADDR_9`. `isPresent`는 `IP_ID == n` |
+| `penable` | slave, `asicland:if_apb:apb4_rtl:penable` | `PENABLE`. logical은 `PENABLE_0`–`PENABLE_9`. `isPresent`는 `IP_ID == n` |
+| `pwrite` | slave, `asicland:if_apb:apb4_rtl:pwrite` | `PWRITE`. logical은 `PWRITE_0`–`PWRITE_9`. `isPresent`는 `IP_ID == n` |
+| `pwdata` | slave, `asicland:if_apb:apb4_rtl:pwdata` | `PWDATA`. logical은 `PWDATA_0`–`PWDATA_9`. `isPresent`는 `IP_ID == n` |
 | `rx` | slave, `wire_mosi_bit1`의 `bit0` | `rx_i` |
 | `tx` | master, `wire_mosi_bit1`의 `bit0` | `tx_o` |
-| `irq` | master, `asicland:if_intr:uart:1.0`의 `uart0` | `event_o` |
+| `irq` | master, `asicland:if_intr:uart:uart0`의 `uart0` | `event_o` |
 
 fileSet:
 
