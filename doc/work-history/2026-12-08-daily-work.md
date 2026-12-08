@@ -1,5 +1,19 @@
 # 2026-12-08 작업 기록
 
+## 14:38 — artix_wrapper clk_en / viewRef 검증 오류 수정
+
+- 커밋: `3e181b23fb6f` — 2026-12-08 14:38 — Clear artix_wrapper clk_en and empty viewRef errors
+- `aignacio:system:artix_wrapper:1.0`의 `clk_sys`를 `asicland:if_clock:wire_1ch:clk`로 바꿔 `clk_en`을 illegal로 두었다. `clk`만 `clk_sys`에 매핑한다.
+- `aignacio:system:artix_wrapper.designcfg:1.0`의 `riscv` view를 `viewRef="hierarchy"`로 바꾸고, `USE_SAME_CLOCK_CORE_PERIPH=0`을 그 view 안에 두었다.
+- 이번 커밋에 넣지 않은 다른 수정은 적지 않았다.
+
+## 14:33 — ProjectLib IP-XACT 검증 오류 수정
+
+- 커밋: `f255fd1a1303` — 2026-12-08 14:33 — Clear ProjectLib IP-XACT validation errors
+- 하드웨어 리셋만 있는 슬레이브의 `rst`를 `asicland:if_reset:ahb_bus:hw`로 바꿨다. SRAM과 dummy의 `ahb`는 `asicland:if_ahb:ahb3lite_rtl:no_hmastlock`이다. `aignacio:ip:riscv_core:1.0`의 `clk`는 `asicland:if_clock:wire_1ch:clk`, `instr`은 `aignacio:if_wire:ri5cy_mem_master:read`다.
+- 메모리맵 range를 `'h`로 바꾸고 `addressUnitBits` 8을 넣었다. `asicland:if_apb:apb4_absdef:last`에 `PSLVERR_9`를 적고, `wdt2_wdogclk_en` 방향을 부모와 맞췄다. 매핑된 `ext_rstn`과 `sys_reset` presence는 required다.
+- 이번 커밋에 넣지 않은 다른 수정은 적지 않았다.
+
 ## 14:21 — ahb3lite_interconnect portMap range·리셋 수정
 
 - 커밋: `29196de7cf09` — 2026-12-08 14:21 — Match interconnect reset absDef and AHB port ranges
