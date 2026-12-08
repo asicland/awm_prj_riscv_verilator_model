@@ -41,6 +41,7 @@ absDef version은 `1.0`이다. `busType`은 위 busDef다. `ipxact:name`에는 `
 | absDef | extend | `required` |
 |---|---|---|
 | `asicland:if_intr:gpio:1.0` | `absdef_ip3` | `gpio0`, `gpio1`, `gpio2`, `gpio3` |
+| `asicland:if_intr:gpio:gpio0` | `absdef_ip3` | `gpio0`. `gpio1`, `gpio2`, `gpio3`는 상속된 `illegal` |
 | `asicland:if_intr:uart:1.0` | `absdef_ip3` | `uart0`, `uart1`, `uart2`, `uart3` |
 | `asicland:if_intr:uart:uart0` | `absdef_ip3` | `uart0`. `uart1`, `uart2`, `uart3`는 상속된 `illegal` |
 | `asicland:if_intr:timer_4irq:1.0` | `absdef_ip3` | `timer{n}_0`, `timer{n}_1`, `timer{n}_2`, `timer{n}_3`. `n`은 0부터 3 |
@@ -51,6 +52,7 @@ absDef version은 `1.0`이다. `busType`은 위 busDef다. `ipxact:name`에는 `
 | absDef | 파일 |
 |---|---|
 | `asicland:if_intr:gpio:1.0` | `rvm_awm/library/asicland/if_intr/gpio/1.0/gpio.absDef.1.0.xml` |
+| `asicland:if_intr:gpio:gpio0` | `rvm_awm/library/asicland/if_intr/gpio/gpio0/gpio.absDef.gpio0.xml` |
 | `asicland:if_intr:uart:1.0` | `rvm_awm/library/asicland/if_intr/uart/1.0/uart.absDef.1.0.xml` |
 | `asicland:if_intr:uart:uart0` | `rvm_awm/library/asicland/if_intr/uart/uart0/uart.absDef.uart0.xml` |
 | `asicland:if_intr:timer_4irq:1.0` | `rvm_awm/library/asicland/if_intr/timer_4irq/1.0/timer_4irq.absDef.1.0.xml` |
@@ -64,6 +66,6 @@ absDef version은 `1.0`이다. `busType`은 위 busDef다. `ipxact:name`에는 `
 
 | component | abstraction | 인터페이스 | role | logical |
 |---|---|---|---|---|
-| `aignacio:ip:apb_gpio:1.0` | `asicland:if_intr:gpio:1.0` | `irq` | master | `gpio0` |
+| `aignacio:ip:apb_gpio:1.0` | `asicland:if_intr:gpio:gpio0` | `irq` | master | `gpio0` |
 | `aignacio:ip:apb_uart_sv:1.0` | `asicland:if_intr:uart:uart0` | `irq` | master | `uart0` |
 | `aignacio:ip:apb_timer:1.0` | `asicland:if_intr:timer_4irq:timer0` | `irq` | master | `timer0_0`–`timer0_3` |

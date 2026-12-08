@@ -46,7 +46,7 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 |---|---|
 | `core_clk`, `periph_clk`, 블록 클록 | `wire_1ch`의 `clk`. 블록 쪽은 slave |
 | `reset_n`, `rst_ni`, `HRESETn`, `RSTN`, `RESETn` | `wire:hw`의 `reset_hw`. 블록 쪽은 slave |
-| GPIO `interrupt` | `asicland:if_intr:gpio:1.0`의 `gpio0`. 소스가 master |
+| GPIO `interrupt` | `asicland:if_intr:gpio:gpio0`의 `gpio0`. 소스가 master |
 | UART `event_o` | `asicland:if_intr:uart:uart0`의 `uart0`. 소스가 master |
 | 타이머 `irq_o[3:0]` | `asicland:if_intr:timer_4irq:1.0`의 `timer0_0`–`timer0_3`. 타이머가 master |
 | event unit `irq_i`, `irq_o` | `asicland:if_event:absdef_ip0:1.0`의 `event0_irq_ik`, `event0_irq_ok` |

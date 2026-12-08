@@ -208,14 +208,17 @@ VLNV `aignacio:ip:apb_gpio:1.0`. 인스턴스 `gpio`.
 | 버스 | 방향 | 물리 |
 |---|---|---|
 | `clk` | slave | `HCLK` |
-| `rst` | slave | `HRESETn` |
-| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
-| `apb` | slave, `asicland:if_apb:apb4_rtl:core` | `PADDR`, `PWDATA`, `PWRITE`, `PENABLE` |
-| `irq` | master, `asicland:if_intr:gpio:1.0`의 `gpio0` | `interrupt` |
+| `rst` | slave, `asicland:if_reset:ahb_bus:hw` | `HRESETn` |
+| `decode` | slave, `asicland:if_apb:apb4_rtl:dec_r_0` | `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
+| `paddr` | slave, `asicland:if_apb:apb4_rtl:paddr` | `PADDR`. logical은 `PADDR_0`–`PADDR_9`. `isPresent`는 `IP_ID == n` |
+| `penable` | slave, `asicland:if_apb:apb4_rtl:penable` | `PENABLE`. logical은 `PENABLE_0`–`PENABLE_9`. `isPresent`는 `IP_ID == n` |
+| `pwrite` | slave, `asicland:if_apb:apb4_rtl:pwrite` | `PWRITE`. logical은 `PWRITE_0`–`PWRITE_9`. `isPresent`는 `IP_ID == n` |
+| `pwdata` | slave, `asicland:if_apb:apb4_rtl:pwdata` | `PWDATA`. logical은 `PWDATA_0`–`PWDATA_9`. `isPresent`는 `IP_ID == n` |
+| `irq` | master, `asicland:if_intr:gpio:gpio0`의 `gpio0` | `interrupt` |
 
 `PADDR` 폭은 파라미터 `APB_ADDR_WIDTH`이고 design 값은 16이다. GPIO 데이터 포트 `gpio_in`, `gpio_out`, `gpio_in_sync`, `gpio_dir`, `gpio_padcfg`와 `dft_cg_enable_i`는 ad-hoc이다. `gpio_in`/`gpio_out`은 32비트다.
 
-memoryMap range 64KB. 레지스터는 [03-soc-inventory.md](03-soc-inventory.md)의 GPIO 표만.
+memory map `mem`의 address block `regs` range는 `'h10000`이고 `addressUnitBits`는 8이다. 레지스터 `size`는 32이고 오프셋은 `'h00`부터 `'h44`다. 레지스터 이름은 [03-soc-inventory.md](03-soc-inventory.md)의 GPIO 표와 같다.
 
 fileSet: `ips/apb_gpio/rtl/apb_gpio.sv`.
 
