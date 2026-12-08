@@ -410,7 +410,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>slv_addr_mask_0</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="ahb_interconnect" portRef="slv_addr_mask">
 					<ipxact:partSelect>
@@ -444,7 +444,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>slv_addr_mask_1</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="ahb_interconnect" portRef="slv_addr_mask">
 					<ipxact:partSelect>
@@ -478,7 +478,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>slv_addr_mask_2</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="ahb_interconnect" portRef="slv_addr_mask">
 					<ipxact:partSelect>
@@ -512,7 +512,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>slv_addr_mask_3</ipxact:name>
-			<ipxact:tiedValue>32'hFFF00000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h100000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="ahb_interconnect" portRef="slv_addr_mask">
 					<ipxact:partSelect>
@@ -546,7 +546,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>slv_addr_mask_4</ipxact:name>
-			<ipxact:tiedValue>32'hFFF00000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h100000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="ahb_interconnect" portRef="slv_addr_mask">
 					<ipxact:partSelect>
@@ -580,7 +580,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>slv_addr_mask_5</ipxact:name>
-			<ipxact:tiedValue>32'hFFF00000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h100000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="ahb_interconnect" portRef="slv_addr_mask">
 					<ipxact:partSelect>
@@ -665,7 +665,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_mask_0</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="apb_bus" portRef="slv_mask">
 					<ipxact:partSelect>
@@ -741,7 +741,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_mask_1</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="apb_bus" portRef="slv_mask">
 					<ipxact:partSelect>
@@ -810,7 +810,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_mask_2</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="apb_bus" portRef="slv_mask">
 					<ipxact:partSelect>
@@ -879,7 +879,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_mask_3</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="apb_bus" portRef="slv_mask">
 					<ipxact:partSelect>
@@ -948,7 +948,7 @@
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_mask_4</ipxact:name>
-			<ipxact:tiedValue>32'hFFFF0000</ipxact:tiedValue>
+			<ipxact:tiedValue>32'h0-32'h10000</ipxact:tiedValue>
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="apb_bus" portRef="slv_mask">
 					<ipxact:partSelect>
