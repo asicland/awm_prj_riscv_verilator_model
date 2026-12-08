@@ -7,10 +7,11 @@
 	<ipxact:designRef vendor="aignacio" library="system" name="artix_wrapper.design" version="1.0"/>
 	<ipxact:viewConfiguration>
 		<ipxact:instanceName>riscv</ipxact:instanceName>
-		<ipxact:viewName>hierarchy</ipxact:viewName>
-		<ipxact:configurableElementValues>
-			<ipxact:configurableElementValue referenceId="USE_SAME_CLOCK_CORE_PERIPH">0</ipxact:configurableElementValue>
-		</ipxact:configurableElementValues>
+		<ipxact:view viewRef="hierarchy">
+			<ipxact:configurableElementValues>
+				<ipxact:configurableElementValue referenceId="USE_SAME_CLOCK_CORE_PERIPH">0</ipxact:configurableElementValue>
+			</ipxact:configurableElementValues>
+		</ipxact:view>
 	</ipxact:viewConfiguration>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>

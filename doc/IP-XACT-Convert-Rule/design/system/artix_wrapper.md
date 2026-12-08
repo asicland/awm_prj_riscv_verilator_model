@@ -23,7 +23,7 @@ RTL은 `rvm_design/tb/wrappers/fpga_wrapper/fpga_wrapper.sv`다. 모듈 이름�
 
 | 포트 | 방향 | 폭 | 버스 | logical |
 |---|---|---|---|---|
-| `clk_sys` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `clk` |
+| `clk_sys` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:clk` | `clk` |
 | `reset_n` | in | 1 | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_hw` |
 | `jtag_tck` | in | 1 | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit32:1.0` | `bit0` |
 | `jtag_tms` | in | 1 | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit32:1.0` | `bit1` |
@@ -48,7 +48,7 @@ RTL은 `rvm_design/tb/wrappers/fpga_wrapper/fpga_wrapper.sv`다. 모듈 이름�
 | `serial_rx_mirror` | slave | `rx_mirror_i` |
 | `serial_tx_mirror` | master | `tx_mirror_o` |
 
-`wire_1ch`의 `clk_en`은 required지만 `clk_sys`에 해당하는 enable 핀이 없으므로 portMap에서 뺀다. `reset_n`은 active-low다. `wire:hw`에는 `reset_sw`가 없다. `jtag_in`은 `bit0`–`bit2`만 연결한다. `bit3`에 해당하는 `jtag_trstn` 핀은 없고, 모듈 안에서 `riscv.jtag_trstn`을 `reset_n`에 묶는다. `bit4`부터 `bit31`도 뺀다. `serial_rx`와 `serial_tx`는 한 인터페이스에 넣지 않는다. mirror 둘도 서로 나누고, `rx_mirror_i`는 `riscv_soc`에 연결되지 않는다.
+`clk_sys`에는 enable 핀이 없으므로 `asicland:if_clock:wire_1ch:clk`를 쓴다. 그 absDef에서 `clk_en`은 illegal이다. `reset_n`은 active-low다. `wire:hw`에는 `reset_sw`가 없다. `jtag_in`은 `bit0`–`bit2`만 연결한다. `bit3`에 해당하는 `jtag_trstn` 핀은 없고, 모듈 안에서 `riscv.jtag_trstn`을 `reset_n`에 묶는다. `bit4`부터 `bit31`도 뺀다. `serial_rx`와 `serial_tx`는 한 인터페이스에 넣지 않는다. mirror 둘도 서로 나누고, `rx_mirror_i`는 `riscv_soc`에 연결되지 않는다.
 
 `gpio_out`, `gpio_in`, `clk_locked`는 버스로 올리지 않는다. `aignacio:if_apu:apu_master:1.0`은 `riscv_soc` 경계에 없으므로 이 래퍼에도 없다.
 

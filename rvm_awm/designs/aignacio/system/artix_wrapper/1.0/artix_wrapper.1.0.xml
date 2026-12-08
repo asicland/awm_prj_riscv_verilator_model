@@ -7,11 +7,11 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk_sys</ipxact:name>
-			<ipxact:description>clk_en is not mapped. This pin enters mmcm, which is not a component.</ipxact:description>
+			<ipxact:description>asicland:if_clock:wire_1ch:clk. clk_en stays illegal. This pin enters mmcm, which is not a component.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="clk"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
