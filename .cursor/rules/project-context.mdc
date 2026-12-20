@@ -42,7 +42,14 @@ RVM은 AWorldMagic용 RISC-V 작업용이다. upstream Verilator SoC 모델 위�
 - AWorldMagic 앱 소스: `C:\AsicLand\gitlab\al_sw_tools\AWorldMagic`
 - AWorldMagic 데이터 모음: `C:\AsicLand\gitlab\al_sw_tools\AWorldMagicData`
 
-앱 동작·시드·기존 AWM 관례 확인이 필요할 때만 위 경로를 **읽기**한다. 그 트리로 파일을 옮기거나, 그 변경을 이 프로젝트 작업으로 합치지 않는다. 저장소 밖 변경은 `outside-project-files.mdc`를 따른다.
+문서·매뉴얼:
+
+- AWorldMagic User Manual 루트: `C:\Asicland\github\AWorldMagicDev\doc\www\user-manual\`
+  - 로컬 매뉴얼 URL `http://127.0.0.1:19829/user-manual/...` 는 위 로컬 소스를 가리킨다. 해당 URL이 주어지면 대응하는 로컬 HTML 파일을 바로 읽는다.
+  - 예: `http://127.0.0.1:19829/user-manual/aworldmagic/asicland-bus-model/if_irq/overview.html` → `C:\Asicland\github\AWorldMagicDev\doc\www\user-manual\aworldmagic\asicland-bus-model\if_irq\overview.html`
+- Asicland Bus Model 개요: `C:\Asicland\github\AWorldMagicDev\doc\www\user-manual\aworldmagic\asicland-bus-model\overview.html` (하위 `if-ahb/`, `if-apb/`, `if-clock/`, `if_reset_hw/`, `if_irq/`, `if-pad/` 포함)
+
+앱 동작·시드·매뉴얼·기존 AWM 관례 확인이 필요할 때만 위 경로를 **읽기**한다. 그 트리로 파일을 옮기거나, 그 변경을 이 프로젝트 작업으로 합치지 않는다. 저장소 밖 변경은 `outside-project-files.mdc`를 따른다.
 
 ## Environment
 

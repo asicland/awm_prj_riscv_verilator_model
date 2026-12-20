@@ -16,7 +16,7 @@ alwaysApply: true
 
 ## 예
 
-- 읽기 가능: `roa-project`, `edgeai-project`, `AWorldMagic`, `AWorldMagicData`
+- 읽기 가능: `roa-project`, `edgeai-project`, `AWorldMagic`, `AWorldMagicData`, `AWorldMagicDev` (User Manual Asicland Bus Model: `C:\Asicland\github\AWorldMagicDev\doc\www\user-manual\aworldmagic\asicland-bus-model\overview.html`)
 - 허락 필요: 위 트리, 다른 git 저장소, 사용자 홈, Cursor 전역 설정·스킬처럼 이 워크스페이스 밖 파일
 
 허락이 없으면 변경하지 않고, 어떤 밖 경로를 왜 바꿔야 하는지 사용자에게 묻는다. 허락은 그 요청에 적힌 경로에만 적용된다.

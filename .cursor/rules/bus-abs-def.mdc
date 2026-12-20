@@ -31,4 +31,12 @@ refBusDef  asicland:if_wire:wire_mosi:1.0
 ```
 
 참고: `edgeai-project`는 absDef를 busDef와 **같은 버전 폴더**에 두는 변형이 있다. 이 워크스페이스는 명시적으로 다르지 않으면 **roa-project 방식**(absDef 자체 VLNV 폴더)을 따른다.
+
+Asicland Bus Model(부모 absDef의 presence `illegal`, 자식 absDef에서 필요한 포트만 `required`)은 AWorldMagic User Manual을 따른다. 개요: `C:\Asicland\github\AWorldMagicDev\doc\www\user-manual\aworldmagic\asicland-bus-model\overview.html`. 읽기만 하고, 그 트리의 파일은 고치지 않는다 (`outside-project-files.mdc`).
+
+### Asicland Bus Model absDef VLNV 축 (`asicland:if_*`)
+
+- 상속 사슬: `absdef_ip:{n}`(인스턴스별 논리 포트 모음, `illegal`) → `absdef_last:1.0`(구현 absDef의 고정 부모)
+- 블록 absDef: `name`은 대상 IP·규격(`uart`, `timer`, `ahb3lite` 등), `version`은 슬라이스(`all`, `a0`~`a2`, 개별 신호 등)
+- 구체적인 논리 포트 이름·폭·방향·presence는 암기하지 않고 위 HTML 매뉴얼을 확인한다.
 ---
