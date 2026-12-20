@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:abstractionDefinition xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>aignacio</ipxact:vendor>
+	<ipxact:library>riscv_soc</ipxact:library>
+	<ipxact:name>apb_event_unit</ipxact:name>
+	<ipxact:version>if_irq</ipxact:version>
+	<ipxact:busType vendor="asicland" library="if_irq" name="irq" version="1.0"/>
+	<ipxact:extends vendor="asicland" library="if_irq" name="absdef_last" version="1.0"/>
+	<ipxact:ports>
+		<ipxact:port>
+			<ipxact:logicalName>uart_00</ipxact:logicalName>
+			<ipxact:description>UART interrupt instance 0 (apb_uart.event_o -&gt; irq_i[23]). Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+		<ipxact:port>
+			<ipxact:logicalName>gpio_00</ipxact:logicalName>
+			<ipxact:description>GPIO interrupt instance 0 (gpio.interrupt -&gt; irq_i[24]). Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+		<ipxact:port>
+			<ipxact:logicalName>timer_00_overflow</ipxact:logicalName>
+			<ipxact:description>Timer instance 0 overflow interrupt (apb_timer.irq_o[0] -&gt; irq_i[25]). Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+		<ipxact:port>
+			<ipxact:logicalName>timer_00_output_compare</ipxact:logicalName>
+			<ipxact:description>Timer instance 0 output compare interrupt (apb_timer.irq_o[1] -&gt; irq_i[26]). Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+		<ipxact:port>
+			<ipxact:logicalName>timer_01_overflow</ipxact:logicalName>
+			<ipxact:description>Timer instance 1 overflow interrupt (apb_timer.irq_o[2] -&gt; irq_i[27]). Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+		<ipxact:port>
+			<ipxact:logicalName>timer_01_output_compare</ipxact:logicalName>
+			<ipxact:description>Timer instance 1 output compare interrupt (apb_timer.irq_o[3] -&gt; irq_i[28]). Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
+	</ipxact:ports>
+	<ipxact:description>Project-specific if_irq abstraction for component aignacio:ip:apb_event_unit:1.0 in aignacio:chip:riscv_soc.design:1.0. Extends absDef asicland:if_irq:absdef_last:1.0. Required logical ports: uart_00, gpio_00, timer_00_overflow, timer_00_output_compare, timer_01_overflow, timer_01_output_compare. Other inherited ports stay illegal.</ipxact:description>
+	<ipxact:vendorExtensions>
+		<kactus2:version>3,12,11,0</kactus2:version>
+	</ipxact:vendorExtensions>
+</ipxact:abstractionDefinition>
