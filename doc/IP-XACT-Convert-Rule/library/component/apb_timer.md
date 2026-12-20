@@ -28,7 +28,7 @@ flat component. VLNV `aignacio:ip:apb_timer:1.0`. `chip` `riscv_soc` 인스턴�
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_2` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_2`, `PRDATA_2`, `PREADY_2`, `PSLVERR_2`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 이 absDef에서 illegal이라 portMap에 넣지 않는다. `paddr`, `penable`, `pwrite`, `pwdata`는 포트별 `apb4_rtl` slave다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. `irq`는 `asicland:if_intr:timer_4irq:timer0` master이고 `irq_o[3:0]`를 `timer0_0`–`timer0_3`에 둔다. `timer1`부터 `timer3`는 상속된 `illegal`이라 portMap에 넣지 않는다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다. `memoryMapRef` `mem`은 `paddr`에 둔다. `addressUnitBits`는 8이다. `regs` range는 `'h10000`이다. `TIMER` offset은 0, `TIMER_CTRL`은 4, `CMP`는 8이다.
+클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_2` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_2`, `PRDATA_2`, `PREADY_2`, `PSLVERR_2`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 이 absDef에서 illegal이라 portMap에 넣지 않는다. `paddr`, `penable`, `pwrite`, `pwdata`는 포트별 `apb4_rtl` slave다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. 인터럽트는 `busDef asicland:if_irq:irq:1.0` 기반 `master` 인터페이스 두 개(`irq0`, `irq1`)로 둔다. `irq0`은 `absDef asicland:if_irq:timer:a0`으로 `irq_o[1:0]`을 `timer_00_overflow`, `timer_00_output_compare`에 매핑하고, `irq1`은 `absDef asicland:if_irq:timer:a1`로 `irq_o[3:2]`를 `timer_01_overflow`, `timer_01_output_compare`에 매핑한다. 나머지 상속 포트는 `illegal`이라 portMap에 넣지 않는다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다. `memoryMapRef` `mem`은 `paddr`에 둔다. `addressUnitBits`는 8이다. `regs` range는 `'h10000`이다. `TIMER` offset은 0, `TIMER_CTRL`은 4, `CMP`는 8이다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
@@ -42,12 +42,12 @@ flat component. VLNV `aignacio:ip:apb_timer:1.0`. `chip` `riscv_soc` 인스턴�
 | `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PRDATA_2` |
 | `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PREADY_2` |
 | `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_2` | `PSLVERR_2` |
-| `irq_o[0]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_0` |
-| `irq_o[1]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_1` |
-| `irq_o[2]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_2` |
-| `irq_o[3]` | `asicland:if_intr:intr:1.0` / `asicland:if_intr:timer_4irq:timer0` | `timer0_3` |
+| `irq_o[0]` | `asicland:if_irq:irq:1.0` / `asicland:if_irq:timer:a0` (`irq0`) | `timer_00_overflow` |
+| `irq_o[1]` | `asicland:if_irq:irq:1.0` / `asicland:if_irq:timer:a0` (`irq0`) | `timer_00_output_compare` |
+| `irq_o[2]` | `asicland:if_irq:irq:1.0` / `asicland:if_irq:timer:a1` (`irq1`) | `timer_01_overflow` |
+| `irq_o[3]` | `asicland:if_irq:irq:1.0` / `asicland:if_irq:timer:a1` (`irq1`) | `timer_01_output_compare` |
 
-`HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `irq` portMap은 `timer0_0`부터 `timer0_3`만이다.
+`HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `irq0` portMap은 `timer_00_overflow`와 `timer_00_output_compare`, `irq1` portMap은 `timer_01_overflow`와 `timer_01_output_compare`다.
 
 ## Verilog
 

@@ -319,7 +319,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | ad-hoc | `gpio_in[31:28]` | hier `gpio_in`. ad-hoc `gpio_in_high` |
 | ad-hoc | `gpio_in[27:0]` | 상수 0. ad-hoc `gpio_in_low` |
 | ad-hoc | `dft_cg_enable_i` | 상수 0. ad-hoc `gpio_dft` |
-| 버스 | `irq` | glue. `interrupt`는 `apb_event_unit.irq_i[24]`와 `event_i[24]` |
+| 버스 | `irq` | `apb_event_unit.if_irq` (`gpio_00` -> `irq_i[24]`). interconnection `gpio_irq_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:gpio:a0` |
 | ad-hoc | `gpio_in_sync` | 연결 없음 |
 | ad-hoc | `gpio_dir` | 연결 없음 |
 | ad-hoc | `gpio_padcfg` | 연결 없음 |
@@ -339,7 +339,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_apb_uart` |
 | ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_apb_uart` |
 | ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_apb_uart` |
-| 버스 | `irq` | glue. `event_o`는 `apb_event_unit.irq_i[23]`와 `event_i[23]` |
+| 버스 | `irq` | `apb_event_unit.if_irq` (`uart_00` -> `irq_i[23]`). interconnection `apb_uart_irq_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:uart:a0` |
 
 ### `apb_timer`
 
@@ -354,7 +354,8 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_apb_timer` |
 | ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_apb_timer` |
 | ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_apb_timer` |
-| 버스 | `irq` | glue. `irq_o[3:0]`는 `apb_event_unit.irq_i[28:25]`와 `event_i[28:25]` |
+| 버스 | `irq0` | `apb_event_unit.if_irq` (`timer_00_overflow`, `timer_00_output_compare` -> `irq_i[26:25]`). interconnection `apb_timer_irq0_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:timer:a0` |
+| 버스 | `irq1` | `apb_event_unit.if_irq` (`timer_01_overflow`, `timer_01_output_compare` -> `irq_i[28:27]`). interconnection `apb_timer_irq1_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:timer:a1` |
 
 ### `apb_event_unit`
 
@@ -370,8 +371,11 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_apb_event_unit` |
 | ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_apb_event_unit` |
 | ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_apb_event_unit` |
-| 버스 | `irq_in` | glue. `{3'b0, timer_irq[3:0], gpio interrupt, uart event_o, 23'b0}` |
-| ad-hoc | `event_i` | `irq_in`과 같은 32비트 |
+| 버스 | `if_irq` | `apb_uart.irq`, `gpio.irq`, `apb_timer.irq0`, `apb_timer.irq1` 연결 (`irq_i[28:23]`). `absDef aignacio:riscv_soc:apb_event_unit:if_irq` |
+| ad-hoc | `irq_i[22:0]` | 상수 0. ad-hoc `apb_event_unit_irq_i_low` |
+| ad-hoc | `irq_i[31:29]` | 상수 0. ad-hoc `apb_event_unit_irq_i_high` |
+| 버스 | `irq_in` | legacy 미연결 (`absDef asicland:if_event:absdef_ip0:1.0`) |
+| ad-hoc | `event_i` | glue. `irq_i`와 같은 32비트 식 |
 | 버스 | `irq_out` | glue. `irq_o`는 `irq_signals`. CPU `irq_i`는 그 OR이고 `irq_id_i`는 최상위 1의 번호 |
 | ad-hoc | `fetch_enable_i` | hier `fetch_enable_i`. ad-hoc `fetch_enable` |
 | ad-hoc | `core_busy_i` | `riscv_cpu.core_busy_o`. ad-hoc `core_busy` |

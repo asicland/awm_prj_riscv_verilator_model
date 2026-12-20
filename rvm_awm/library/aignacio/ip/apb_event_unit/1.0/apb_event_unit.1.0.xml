@@ -1432,6 +1432,103 @@
 			</ipxact:abstractionTypes>
 			<ipxact:master/>
 		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>if_irq</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:apb_event_unit:if_irq slave. Maps irq_i[28:23] to uart_00, gpio_00, timer_00_overflow, timer_00_output_compare, timer_01_overflow, and timer_01_output_compare.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_irq" name="irq" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="apb_event_unit" version="if_irq"/>
+					<ipxact:portMaps>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>uart_00</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>irq_i</ipxact:name>
+								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>23</ipxact:left>
+										<ipxact:right>23</ipxact:right>
+									</ipxact:range>
+								</ipxact:partSelect>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>gpio_00</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>irq_i</ipxact:name>
+								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>24</ipxact:left>
+										<ipxact:right>24</ipxact:right>
+									</ipxact:range>
+								</ipxact:partSelect>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>timer_00_overflow</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>irq_i</ipxact:name>
+								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>25</ipxact:left>
+										<ipxact:right>25</ipxact:right>
+									</ipxact:range>
+								</ipxact:partSelect>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>timer_00_output_compare</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>irq_i</ipxact:name>
+								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>26</ipxact:left>
+										<ipxact:right>26</ipxact:right>
+									</ipxact:range>
+								</ipxact:partSelect>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>timer_01_overflow</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>irq_i</ipxact:name>
+								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>27</ipxact:left>
+										<ipxact:right>27</ipxact:right>
+									</ipxact:range>
+								</ipxact:partSelect>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+						<ipxact:portMap>
+							<ipxact:logicalPort>
+								<ipxact:name>timer_01_output_compare</ipxact:name>
+							</ipxact:logicalPort>
+							<ipxact:physicalPort>
+								<ipxact:name>irq_i</ipxact:name>
+								<ipxact:partSelect>
+									<ipxact:range>
+										<ipxact:left>28</ipxact:left>
+										<ipxact:right>28</ipxact:right>
+									</ipxact:range>
+								</ipxact:partSelect>
+							</ipxact:physicalPort>
+						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave/>
+		</ipxact:busInterface>
 	</ipxact:busInterfaces>
 	<ipxact:memoryMaps>
 		<ipxact:memoryMap>
@@ -1703,7 +1800,7 @@
 			<ipxact:dependency>$(REPO_DESIGN)/ips/apb_event_unit/include</ipxact:dependency>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>APB event unit. irq_i[k] maps to event0_irq_ik and irq_o[k] maps to event0_irq_ok. defines_event_unit.sv has index defines, not byte offsets, so this memory map has the window only. clk_i, event_i, fetch_enable_i, fetch_enable_o, clk_gate_core_o, and core_busy_i are ad-hoc. Active-low HRESETn. RTL APB_ADDR_WIDTH default is 12. This SoC uses 16.</ipxact:description>
+	<ipxact:description>APB event unit. if_irq slave (absDef aignacio:riscv_soc:apb_event_unit:if_irq on busDef asicland:if_irq:irq:1.0) maps irq_i[23..28] to uart_00, gpio_00, timer_00_overflow, timer_00_output_compare, timer_01_overflow, and timer_01_output_compare. Legacy irq_in/irq_out map irq_i[k] to event0_irq_ik and irq_o[k] to event0_irq_ok. defines_event_unit.sv has index defines, not byte offsets, so this memory map has the window only. clk_i, event_i, fetch_enable_i, fetch_enable_o, clk_gate_core_o, and core_busy_i are ad-hoc. Active-low HRESETn. RTL APB_ADDR_WIDTH default is 12. This SoC uses 16.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="APB_ADDR_WIDTH" resolve="user" type="longint">
 			<ipxact:name>APB_ADDR_WIDTH</ipxact:name>

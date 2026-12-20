@@ -29,7 +29,7 @@ flat component. VLNV `aignacio:ip:apb_event_unit:1.0`. `chip` `riscv_soc` 인스
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave이고 물리 포트는 `HCLK`, `HRESETn`이다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_3`, `PRDATA_3`, `PREADY_3`, `PSLVERR_3`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 portMap에 넣지 않는다. `apb`는 `asicland:if_apb:apb4_rtl:core` slave이고 `PADDR`, `PWDATA`, `PWRITE`, `PENABLE`다. `irq_in`은 `asicland:if_event:absdef_ip0:1.0` slave, `irq_out`은 같은 absDef의 master다. `irq_i[k]`는 `event0_irq_ik`, `irq_o[k]`는 `event0_irq_ok`다. `k`는 0부터 31이다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에서 뺀다. `apb`의 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다.
+클록과 리셋은 slave이고 물리 포트는 `HCLK`, `HRESETn`이다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_3`, `PRDATA_3`, `PREADY_3`, `PSLVERR_3`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 portMap에 넣지 않는다. `apb`는 `asicland:if_apb:apb4_rtl:core` slave이고 `PADDR`, `PWDATA`, `PWRITE`, `PENABLE`다. `if_irq`는 `busDef asicland:if_irq:irq:1.0` / `absDef aignacio:riscv_soc:apb_event_unit:if_irq` slave이며, `irq_i[23]`–`irq_i[28]`을 각각 `uart_00`, `gpio_00`, `timer_00_overflow`, `timer_00_output_compare`, `timer_01_overflow`, `timer_01_output_compare`에 portMap한다. 기존 `irq_in`은 `asicland:if_event:absdef_ip0:1.0` slave, `irq_out`은 같은 absDef의 master다. `irq_i[k]`는 `event0_irq_ik`, `irq_o[k]`는 `event0_irq_ok`다. `k`는 0부터 31이다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에서 뺀다. `apb`의 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
@@ -43,8 +43,14 @@ flat component. VLNV `aignacio:ip:apb_event_unit:1.0`. `chip` `riscv_soc` 인스
 | `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PRDATA_3` |
 | `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PREADY_3` |
 | `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSLVERR_3` |
-| `irq_i[k]` | `asicland:if_event:event:1.0` / `asicland:if_event:absdef_ip0:1.0` | `event0_irq_ik` |
-| `irq_o[k]` | `asicland:if_event:event:1.0` / `asicland:if_event:absdef_ip0:1.0` | `event0_irq_ok` |
+| `irq_i[23]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `uart_00` |
+| `irq_i[24]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `gpio_00` |
+| `irq_i[25]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `timer_00_overflow` |
+| `irq_i[26]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `timer_00_output_compare` |
+| `irq_i[27]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `timer_01_overflow` |
+| `irq_i[28]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `timer_01_output_compare` |
+| `irq_i[k]` (legacy `irq_in`) | `asicland:if_event:event:1.0` / `asicland:if_event:absdef_ip0:1.0` | `event0_irq_ik` |
+| `irq_o[k]` (legacy `irq_out`) | `asicland:if_event:event:1.0` / `asicland:if_event:absdef_ip0:1.0` | `event0_irq_ok` |
 
 `HRESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `clk_i`, `event_i`, `fetch_enable_i`, `fetch_enable_o`, `clk_gate_core_o`, `core_busy_i`는 ad-hoc이다.
 

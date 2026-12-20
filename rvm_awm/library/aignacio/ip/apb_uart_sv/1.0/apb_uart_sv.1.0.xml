@@ -548,15 +548,15 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>irq</ipxact:name>
-			<ipxact:description>asicland:if_intr:uart:uart0. uart1, uart2, and uart3 stay illegal and are not in the portMap.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_intr" name="intr" version="1.0"/>
+			<ipxact:description>absDef asicland:if_irq:uart:a0 master on busDef asicland:if_irq:irq:1.0. Maps uart_00 to event_o. Other inherited ports stay illegal.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_irq" name="irq" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_intr" name="uart" version="uart0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_irq" name="uart" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>uart0</ipxact:name>
+								<ipxact:name>uart_00</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>event_o</ipxact:name>

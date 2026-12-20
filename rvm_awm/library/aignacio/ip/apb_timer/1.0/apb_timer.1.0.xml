@@ -513,16 +513,16 @@
 			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>irq</ipxact:name>
-			<ipxact:description>asicland:if_intr:timer_4irq:timer0 master. timer0_0 through timer0_3 map irq_o[3:0]. timer1 through timer3 stay illegal.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_intr" name="intr" version="1.0"/>
+			<ipxact:name>irq0</ipxact:name>
+			<ipxact:description>absDef asicland:if_irq:timer:a0 master on busDef asicland:if_irq:irq:1.0. Maps timer_00_overflow and timer_00_output_compare to irq_o[1:0]. Other inherited ports stay illegal.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_irq" name="irq" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_intr" name="timer_4irq" version="timer0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_irq" name="timer" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>timer0_0</ipxact:name>
+								<ipxact:name>timer_00_overflow</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>irq_o</ipxact:name>
@@ -536,7 +536,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>timer0_1</ipxact:name>
+								<ipxact:name>timer_00_output_compare</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>irq_o</ipxact:name>
@@ -548,9 +548,22 @@
 								</ipxact:partSelect>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>irq1</ipxact:name>
+			<ipxact:description>absDef asicland:if_irq:timer:a1 master on busDef asicland:if_irq:irq:1.0. Maps timer_01_overflow and timer_01_output_compare to irq_o[3:2]. Other inherited ports stay illegal.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_irq" name="irq" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="asicland" library="if_irq" name="timer" version="a1"/>
+					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>timer0_2</ipxact:name>
+								<ipxact:name>timer_01_overflow</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>irq_o</ipxact:name>
@@ -564,7 +577,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>timer0_3</ipxact:name>
+								<ipxact:name>timer_01_output_compare</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>irq_o</ipxact:name>

@@ -508,15 +508,15 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>irq</ipxact:name>
-			<ipxact:description>asicland:if_intr:gpio:gpio0. gpio1, gpio2, and gpio3 stay illegal and are not in the portMap.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_intr" name="intr" version="1.0"/>
+			<ipxact:description>absDef asicland:if_irq:gpio:a0 master on busDef asicland:if_irq:irq:1.0. Maps gpio_00 to interrupt. Other inherited ports stay illegal.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_irq" name="irq" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_intr" name="gpio" version="gpio0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_irq" name="gpio" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>gpio0</ipxact:name>
+								<ipxact:name>gpio_00</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>interrupt</ipxact:name>
