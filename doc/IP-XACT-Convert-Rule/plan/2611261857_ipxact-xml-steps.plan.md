@@ -51,15 +51,13 @@ busDef를 먼저 만든다. absDef는 그다음이다. `extends`가 있으면 �
 
 busDef:
 
-- `asicland:if_ahb:ahb3lite:1.0` — [ahb3lite.md](../library/ipxact-bus/ahb3lite.md)
-- `asicland:if_intr:intr:1.0` — [intr.md](../library/ipxact-bus/intr.md)
-- `asicland:if_event:event:1.0` — [event.md](../library/ipxact-bus/event.md)
-- `aignacio:if_apb:apb4:1.0` — [apb4.md](../library/ipxact-bus/apb4.md)
-- `asicland:if_apb:apb4_decode:1.0` — [apb4.md](../library/ipxact-bus/apb4.md), [overview/04-bus-catalog.md](../overview/04-bus-catalog.md)
+- `asicland:if_intr:intr:1.0` — [intr.md](../library/ipxact-bus/asicland/intr.md)
+- `asicland:if_event:event:1.0` — [event.md](../library/ipxact-bus/asicland/event.md)
+- `asicland:if_ahb:ahb:1.0`과 `asicland:if_apb:apb:1.0`은 이미 있다. [ahb3lite.md](../library/ipxact-bus/asicland/ahb3lite.md), [apb3.md](../library/ipxact-bus/asicland/apb3.md)
 - `aignacio:if_wire:dmi:1.0`
 - `aignacio:if_wire:ri5cy_mem:1.0`
 
-absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-generation.md)의 2절이다. AHB는 `asicland:if_ahb:ahb3lite_absdef:1.0`이 먼저다. logical presence는 `illegal`이다. `asicland:if_ahb:ahb3lite_rtl:all`과 version이 logical 소문자인 `ahb3lite_rtl`은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. 소문자 version은 그 logical만 `required`다. IRQ는 `absdef_ip0`, `absdef_ip1`, `absdef_ip2`, `absdef_ip3` 다음에 `gpio`, `uart`, `timer_4irq`다. `absdef_ip*`의 logical presence는 `illegal`이다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend하고 자기 그룹만 `required`다. event도 `absdef_ip0`부터 `absdef_ip3` 순이다.
+absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-generation.md)의 2절이다. AHB와 APB의 `asicland:if_*` absDef는 이미 있다. 프로젝트 absDef는 `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다. IRQ는 `absdef_ip0`, `absdef_ip1`, `absdef_ip2`, `absdef_ip3` 다음에 `gpio`, `uart`, `timer_4irq`다. `absdef_ip*`의 logical presence는 `illegal`이다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend하고 자기 그룹만 `required`다. event도 `absdef_ip0`부터 `absdef_ip3` 순이다.
 
 폴더는 `rvm_awm/library/{vendor}/{library}/{name}/{version}/`다. busDef 파일 이름은 `{name}.{version}.xml`, absDef는 `{name}.absDef.{version}.xml`이다. `ipxact:name`에 `.absDef`를 붙이지 않는다.
 
@@ -99,8 +97,8 @@ view 이름은 `hierarchy`다. leaf fileSet은 없다. `ri5cy_ahb_wrapper.sv`는
 |---|---|---|
 | `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` |
 | `rst` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` |
-| `ahb_instr` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` |
-| `ahb_data` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` |
+| `ahb_instr` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` |
+| `ahb_data` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` |
 | `apu` | master | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` |
 
 `clk_en`은 portMap에서 뺀다. `HMASTLOCK`은 핀이 있으므로 넣는다. ad-hoc 목록은 그 md 마지막 문장이다. `chip`이 `riscv_cpu`에 이 인터페이스를 잇는 일은 Step 4다.

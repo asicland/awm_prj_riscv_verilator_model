@@ -8,37 +8,24 @@ plan은 이 순서를 한 작업으로 적는다. 앞 단계 XML이 있어야 �
 
 객체:
 
-- `asicland:if_ahb:ahb3lite:1.0`
 - `asicland:if_intr:intr:1.0`
 - `asicland:if_event:event:1.0`
-- `aignacio:if_apb:apb4:1.0`
-- `asicland:if_apb:apb4_decode:1.0`
 - `aignacio:if_wire:dmi:1.0`
 - `aignacio:if_wire:ri5cy_mem:1.0`
 - `aignacio:if_apu:apu_master:1.0`
+
+`asicland:if_ahb:ahb:1.0`과 `asicland:if_apb:apb:1.0`은 이미 있으므로 이 단계에서 만들지 않는다.
 
 ## 2. absDef
 
 각 absDef의 `busType`은 1번 VLNV다. `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
-AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`이다. `ahb3lite_rtl` version은 그 absDef를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 logical만 `required`이고 나머지는 상속된 `illegal`이다. APU도 같다. `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다. APB는 `asicland:if_apb:apb4_absdef:1.0`을 먼저 만든다. 그 logical presence는 `illegal`이다. 다음은 `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`다. `:0`은 `:1.0`을 extend하지 않고 자기 번호 logical만 적는다. `:1`부터는 직전 번호를 extend한다. presence는 `illegal`이다. `asicland:if_apb:apb4_absdef:last`는 `:9`를 extend하고 `PSLVERR_9`를 illegal로 한 번 적는다. `apb4_rtl` version은 `last`를 extend한다. `all`은 모든 logical이 `required`다. version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`이고 나머지는 상속된 `illegal`이다. `core`는 `PPROT_n`과 `PSTRB_n`을 `required`로 바꾸지 않는다.
+AHB와 APB의 `asicland:if_*` absDef는 이미 있으므로 다시 만들지 않는다. 프로젝트 absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`, `aignacio:riscv_soc:ahb_to_apb:if_apb_w`, `aignacio:riscv_soc:ahb_to_apb:if_apb_r`, `aignacio:riscv_soc:apb_bus:if_apb_r`를 만든다. `intr_ahb`의 `busType`은 `asicland:if_ahb:ahb:1.0`이고 `asicland:if_ahb:absdef_last:1.0`을 extend한다. `ahb3lite_00_HSEL`은 illegal이고 나머지 12신호는 `required`다. APB 프로젝트 absDef의 `busType`은 `asicland:if_apb:apb:1.0`이고 `asicland:if_apb:absdef_last:1.0`을 extend한다. APU는 `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다.
 
-- `asicland:if_ahb:ahb3lite_absdef:1.0`
-- `asicland:if_ahb:ahb3lite_rtl:all`
-- `asicland:if_ahb:ahb3lite_rtl:no_hmastlock`
-- `asicland:if_ahb:ahb3lite_rtl:hsel`
-- `asicland:if_ahb:ahb3lite_rtl:haddr`
-- `asicland:if_ahb:ahb3lite_rtl:hwdata`
-- `asicland:if_ahb:ahb3lite_rtl:hrdata`
-- `asicland:if_ahb:ahb3lite_rtl:hwrite`
-- `asicland:if_ahb:ahb3lite_rtl:hsize`
-- `asicland:if_ahb:ahb3lite_rtl:hburst`
-- `asicland:if_ahb:ahb3lite_rtl:hprot`
-- `asicland:if_ahb:ahb3lite_rtl:htrans`
-- `asicland:if_ahb:ahb3lite_rtl:hmastlock`
-- `asicland:if_ahb:ahb3lite_rtl:hready`
-- `asicland:if_ahb:ahb3lite_rtl:hreadyout`
-- `asicland:if_ahb:ahb3lite_rtl:hresp`
+- `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`
+- `aignacio:riscv_soc:ahb_to_apb:if_apb_w`
+- `aignacio:riscv_soc:ahb_to_apb:if_apb_r`
+- `aignacio:riscv_soc:apb_bus:if_apb_r`
 - `asicland:if_intr:absdef_ip0:1.0`
 - `asicland:if_intr:absdef_ip1:1.0`
 - `asicland:if_intr:absdef_ip2:1.0`
@@ -50,31 +37,6 @@ AHB는 `ahb3lite_absdef`를 먼저 만든다. 그 logical presence는 `illegal`�
 - `asicland:if_event:absdef_ip1:1.0`
 - `asicland:if_event:absdef_ip2:1.0`
 - `asicland:if_event:absdef_ip3:1.0`
-- `asicland:if_apb:apb4_absdef:1.0`
-- `asicland:if_apb:apb4_absdef:0`
-- `asicland:if_apb:apb4_absdef:1`
-- `asicland:if_apb:apb4_absdef:2`
-- `asicland:if_apb:apb4_absdef:3`
-- `asicland:if_apb:apb4_absdef:4`
-- `asicland:if_apb:apb4_absdef:5`
-- `asicland:if_apb:apb4_absdef:6`
-- `asicland:if_apb:apb4_absdef:7`
-- `asicland:if_apb:apb4_absdef:8`
-- `asicland:if_apb:apb4_absdef:9`
-- `asicland:if_apb:apb4_absdef:last`
-- `asicland:if_apb:apb4_rtl:all`
-- `asicland:if_apb:apb4_rtl:psel`
-- `asicland:if_apb:apb4_rtl:penable`
-- `asicland:if_apb:apb4_rtl:pprot`
-- `asicland:if_apb:apb4_rtl:pwrite`
-- `asicland:if_apb:apb4_rtl:pstrb`
-- `asicland:if_apb:apb4_rtl:paddr`
-- `asicland:if_apb:apb4_rtl:pwdata`
-- `asicland:if_apb:apb4_rtl:prdata`
-- `asicland:if_apb:apb4_rtl:pready`
-- `asicland:if_apb:apb4_rtl:pslverr`
-- `asicland:if_apb:apb4_rtl:core`
-- `asicland:if_apb:apb4_decode_rtl:1.0`
 - `aignacio:if_wire:dmi_link:1.0`
 - `aignacio:if_wire:ri5cy_mem_master:1.0`
 - `aignacio:if_wire:ri5cy_mem_master:read`
@@ -123,13 +85,13 @@ XML을 만든 뒤 다음을 센다. 설명을 고쳐서 숫자를 맞추지 않�
 
 | 항목 | 기대 |
 |---|---|
-| 새로 만든 busDef 파일 | 8. 공통 `asicland:if_*`는 다시 세지 않는다 |
-| 새로 만든 absDef 파일 | 43 |
+| 새로 만든 busDef 파일 | 5. 공통 `asicland:if_*`는 다시 세지 않는다 |
+| 새로 만든 absDef 파일 | 프로젝트 `intr_ahb`, `if_apb_w`/`if_apb_r`, IRQ/event/DMI/RI5CY/APU. 공통 `if_ahb`/`if_apb`는 다시 세지 않는다 |
 | `library/.../ip/` component | 19. SRAM 모듈은 component 1개. `riscv_core`와 `filter_oor`를 포함한다 |
 | design 인스턴스 | 18. CPU, JTAG, DM, rstgen, AHB 변환 2, interconnect, ROM, dump, SRAM 2, bridge, mux, GPIO, UART, timer, event, rst_ctrl |
 | AHB master interconnection | 3 |
 | AHB slave interconnection | 6 |
-| APB decode interconnection | 브리지–mux 1, mux–슬레이브 5 |
+| APB interconnection | `apb_if_apb_w` 1, `apb_mst_if_apb_r` 1, mux–슬레이브 `if_apb_r` 5 |
 | `periph_clk`에 연결된 인스턴스 | 0 |
 | VHDL 파일, `fpga_wrapper` | 0 |
 | `chip` design 안의 `filter_oor` 인스턴스 | 0 |

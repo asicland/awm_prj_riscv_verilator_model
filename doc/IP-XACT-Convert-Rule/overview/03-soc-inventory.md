@@ -117,9 +117,9 @@ ROM 창은 64KB, dump와 debug도 64KB, IRAM/DRAM/APB 창은 1MB다. IRAM/DRAM�
 | 3 | `apb_event_unit` | `0x40030000` | `apb_event_unit` | IRQ 집선 |
 | 4 | `rst_ctrl` | `0x40040000` | `rst_ctrl_unit` | `rst_addr_o`가 CPU `boot_addr_i` |
 
-`apb_mux`는 `PSEL` 디코드와 `PRDATA`/`PREADY`/`PSLVERR` 다중화만 한다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB 마스터에서 각 슬레이브로 직접 간다. `PPROT`와 `PSTRB`는 브리지 인터페이스에만 있고 슬레이브에는 없다.
+`apb_mux`는 `PSEL` 디코드와 `PRDATA`/`PREADY`/`PSLVERR` 다중화만 한다. RTL에서 `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB 마스터에서 각 슬레이브로 직접 간다. `PPROT`와 `PSTRB`는 브리지 인터페이스에만 있고 슬레이브에는 없다.
 
-IP-XACT에서는 APB 슬레이브 인터페이스를 슬레이브에 두고, design 연결도 이 RTL과 같게 나눈다. mux가 주소를 재구동한다고 적지 않는다.
+IP-XACT에서는 broadcast를 `if_apb_w`, decode/응답을 `if_apb_r`로 묶는다. mux `paddr`는 `MST_PADDR`만 이어진다. mux가 주소를 재구동한다고 적지 않는다.
 
 ## IRQ
 

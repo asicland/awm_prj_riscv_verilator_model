@@ -29,20 +29,20 @@ flat component. VLNV `aignacio:ip:apb_event_unit:1.0`. `chip` `riscv_soc` 인스
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave이고 물리 포트는 `HCLK`, `HRESETn`이다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_3`, `PRDATA_3`, `PREADY_3`, `PSLVERR_3`다. `IP_ID`를 쓰지 않는다. 나머지 인덱스는 portMap에 넣지 않는다. `apb`는 `asicland:if_apb:apb4_rtl:core` slave이고 `PADDR`, `PWDATA`, `PWRITE`, `PENABLE`다. `if_irq`는 `busDef asicland:if_irq:irq:1.0` / `absDef aignacio:riscv_soc:apb_event_unit:if_irq` slave이며, `irq_i[23]`–`irq_i[28]`을 각각 `uart_00`, `gpio_00`, `timer_00_overflow`, `timer_00_output_compare`, `timer_01_overflow`, `timer_01_output_compare`에 portMap한다. 기존 `irq_in`은 `asicland:if_event:absdef_ip0:1.0` slave, `irq_out`은 같은 absDef의 master다. `irq_i[k]`는 `event0_irq_ik`, `irq_o[k]`는 `event0_irq_ok`다. `k`는 0부터 31이다. `PPROT_n`과 `PSTRB_n`은 `illegal`이라 portMap에서 뺀다. `apb`의 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다.
+클록과 리셋은 slave다. APB는 busDef `asicland:if_apb:apb:1.0`이다. `if_apb_w`는 `absDef aignacio:riscv_soc:ahb_to_apb:if_apb_w` slave이고 `PWRITE`/`PWDATA`/`PENABLE`/`PADDR`를 `apb3_00_PWRITE`/`apb3_00_PWDATA`/`apb3_00_PENABLE`/`apb3_00_PADDR`에 매핑한다. `if_apb_r`는 `absDef aignacio:riscv_soc:apb_bus:if_apb_r` slave이고 `PSEL`/`PRDATA`/`PREADY`/`PSLVERR`를 `apb3_00_PSEL`/`apb3_00_PRDATA`/`apb3_00_PREADY`/`apb3_00_PSLVERR`에 매핑한다. `IP_ID == n` 다중 매핑은 쓰지 않는다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. `PADDR` 물리 폭은 design에서 16이고 logical 폭은 32다. `memoryMapRef` `mem`은 `if_apb_w`에 둔다. `if_irq`는 `busDef asicland:if_irq:irq:1.0` / `absDef aignacio:riscv_soc:apb_event_unit:if_irq` slave이며, `irq_i[23]`–`irq_i[28]`을 각각 `uart_00`, `gpio_00`, `timer_00_overflow`, `timer_00_output_compare`, `timer_01_overflow`, `timer_01_output_compare`에 portMap한다. 기존 `irq_in`은 `asicland:if_event:absdef_ip0:1.0` slave, `irq_out`은 같은 absDef의 master다. `irq_i[k]`는 `event0_irq_ik`, `irq_o[k]`는 `event0_irq_ok`다. `k`는 0부터 31이다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
 | `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `PADDR` | `asicland:if_apb:apb4_rtl:core` | `PADDR_0`–`PADDR_9` |
-| `PWDATA` | `asicland:if_apb:apb4_rtl:core` | `PWDATA_0`–`PWDATA_9` |
-| `PWRITE` | `asicland:if_apb:apb4_rtl:core` | `PWRITE_0`–`PWRITE_9` |
-| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSEL_3` |
-| `PENABLE` | `asicland:if_apb:apb4_rtl:core` | `PENABLE_0`–`PENABLE_9` |
-| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PRDATA_3` |
-| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PREADY_3` |
-| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r` | `PSLVERR_3` |
+| `PADDR` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PADDR` |
+| `PWDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PWDATA` |
+| `PWRITE` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PWRITE` |
+| `PSEL` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PSEL` |
+| `PENABLE` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PENABLE` |
+| `PRDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PRDATA` |
+| `PREADY` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PREADY` |
+| `PSLVERR` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PSLVERR` |
 | `irq_i[23]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `uart_00` |
 | `irq_i[24]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `gpio_00` |
 | `irq_i[25]` | `asicland:if_irq:irq:1.0` / `aignacio:riscv_soc:apb_event_unit:if_irq` | `timer_00_overflow` |

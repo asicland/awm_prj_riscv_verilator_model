@@ -4,7 +4,7 @@
 
 design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 와이어를 `riscv_clk`, `riscv_rstn`, `uart_serial`, `jtag`, `irq_level` 같은 새 버스로 바꾸지 않는다.
 
-이 SoC에 아직 없는 AHB, APB, DMI, RI5CY 메모리 포트는 [04-bus-catalog.md](04-bus-catalog.md)다.
+이 SoC의 AHB와 APB는 `asicland:if_ahb`와 `asicland:if_apb`다. 목록은 [04-bus-catalog.md](04-bus-catalog.md)다. DMI와 RI5CY 메모리 포트도 그 문서다.
 
 ## interconnection에 쓰는 버스
 

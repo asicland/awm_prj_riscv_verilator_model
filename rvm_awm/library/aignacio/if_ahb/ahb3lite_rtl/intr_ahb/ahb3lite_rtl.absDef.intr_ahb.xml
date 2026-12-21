@@ -4,12 +4,12 @@
 	<ipxact:library>if_ahb</ipxact:library>
 	<ipxact:name>ahb3lite_rtl</ipxact:name>
 	<ipxact:version>intr_ahb</ipxact:version>
-	<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
-	<ipxact:extends vendor="asicland" library="if_ahb" name="ahb3lite_absdef" version="1.0"/>
+	<ipxact:busType vendor="asicland" library="if_ahb" name="ahb" version="1.0"/>
+	<ipxact:extends vendor="asicland" library="if_ahb" name="absdef_last" version="1.0"/>
 	<ipxact:ports>
 		<ipxact:port>
-			<ipxact:logicalName>HADDR</ipxact:logicalName>
-			<ipxact:description>HADDR. Width 32. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HADDR</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HADDR. Width 32. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -24,8 +24,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HWDATA</ipxact:logicalName>
-			<ipxact:description>HWDATA. Width 32. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HWDATA</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HWDATA. Width 32. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -40,8 +40,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HRDATA</ipxact:logicalName>
-			<ipxact:description>HRDATA. Width 32. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HRDATA</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HRDATA. Width 32. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -56,8 +56,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HWRITE</ipxact:logicalName>
-			<ipxact:description>HWRITE. Width 1. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HWRITE</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HWRITE. Width 1. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -72,8 +72,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HSIZE</ipxact:logicalName>
-			<ipxact:description>HSIZE. Width 3. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HSIZE</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HSIZE. Width 3. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -88,8 +88,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HBURST</ipxact:logicalName>
-			<ipxact:description>HBURST. Width 3. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HBURST</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HBURST. Width 3. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -104,8 +104,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HPROT</ipxact:logicalName>
-			<ipxact:description>HPROT. Width 4. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HPROT</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HPROT. Width 4. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -120,8 +120,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HTRANS</ipxact:logicalName>
-			<ipxact:description>HTRANS. Width 2. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HTRANS</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HTRANS. Width 2. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -136,8 +136,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HMASTLOCK</ipxact:logicalName>
-			<ipxact:description>HMASTLOCK. Width 1. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HMASTLOCK</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HMASTLOCK. Width 1. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -152,8 +152,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HREADY</ipxact:logicalName>
-			<ipxact:description>HREADY. Width 1. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HREADY</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HREADY. Width 1. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -168,8 +168,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HREADYOUT</ipxact:logicalName>
-			<ipxact:description>HREADYOUT. Width 1. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HREADYOUT</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HREADYOUT. Width 1. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -184,8 +184,8 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>HRESP</ipxact:logicalName>
-			<ipxact:description>HRESP. Width 1. Presence required.</ipxact:description>
+			<ipxact:logicalName>ahb3lite_00_HRESP</ipxact:logicalName>
+			<ipxact:description>ahb3lite_00_HRESP. Width 1. Presence required. HSEL stays illegal.</ipxact:description>
 			<ipxact:wire>
 				<ipxact:onMaster>
 					<ipxact:presence>required</ipxact:presence>
@@ -200,7 +200,7 @@
 			</ipxact:wire>
 		</ipxact:port>
 	</ipxact:ports>
-	<ipxact:description>AHB3-Lite without HSEL. Extends asicland:if_ahb:ahb3lite_absdef:1.0. HSEL stays illegal. Other logicals are required.</ipxact:description>
+	<ipxact:description>AHB3-Lite without HSEL. Extends asicland:if_ahb:absdef_last:1.0. ahb3lite_00_HSEL stays illegal. Other ahb3lite_00 logicals are required.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 	</ipxact:vendorExtensions>

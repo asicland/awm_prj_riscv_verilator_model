@@ -51,15 +51,15 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>ahb</ipxact:name>
-			<ipxact:description>asicland:if_ahb:ahb3lite_rtl:no_hmastlock. HMASTLOCK stays illegal because this module has no pin.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:description>absDef asicland:if_ahb:ahb3lite:a0. HMASTLOCK has no pin, so it is omitted from the portMap.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="no_hmastlock"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HSEL</ipxact:name>
+								<ipxact:name>ahb3lite_00_HSEL</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HSEL</ipxact:name>
@@ -67,7 +67,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:name>ahb3lite_00_HADDR</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HADDR</ipxact:name>
@@ -75,7 +75,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:name>ahb3lite_00_HWDATA</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HWDATA</ipxact:name>
@@ -83,7 +83,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:name>ahb3lite_00_HRDATA</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HRDATA</ipxact:name>
@@ -91,7 +91,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HWRITE</ipxact:name>
+								<ipxact:name>ahb3lite_00_HWRITE</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HWRITE</ipxact:name>
@@ -99,7 +99,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:name>ahb3lite_00_HSIZE</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HSIZE</ipxact:name>
@@ -107,7 +107,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:name>ahb3lite_00_HBURST</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HBURST</ipxact:name>
@@ -115,7 +115,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:name>ahb3lite_00_HPROT</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HPROT</ipxact:name>
@@ -123,7 +123,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:name>ahb3lite_00_HTRANS</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HTRANS</ipxact:name>
@@ -131,7 +131,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HREADY</ipxact:name>
+								<ipxact:name>ahb3lite_00_HREADY</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HREADY</ipxact:name>
@@ -139,7 +139,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HREADYOUT</ipxact:name>
+								<ipxact:name>ahb3lite_00_HREADYOUT</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HREADYOUT</ipxact:name>
@@ -147,7 +147,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HRESP</ipxact:name>
+								<ipxact:name>ahb3lite_00_HRESP</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HRESP</ipxact:name>

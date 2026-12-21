@@ -26,21 +26,21 @@ AHB 인터커넥트는 주소가 어떤 슬레이브 창에도 없으면 응답�
 
 ## IP-XACT 버스
 
-`addr_i`, `input_sel_i`, `valid_o`는 버스다. `error_o`는 ad-hoc다. 주소 창 비교를 새 busDef로 만들지 않는다. busType은 `asicland:if_ahb:ahb3lite:1.0`이다.
+`addr_i`, `input_sel_i`, `valid_o`는 버스다. `error_o`는 ad-hoc다. 주소 창 비교를 새 busDef로 만들지 않는다. busType은 `asicland:if_ahb:ahb:1.0`이다.
 
-`haddr`는 slave다. absDef는 `asicland:if_ahb:ahb3lite_rtl:haddr`다. `onSlave` 방향이 `addr_i`의 입력과 같다. `HADDR` presence는 required다. 폭은 32다.
+`haddr`는 slave다. absDef는 `asicland:if_ahb:ahb3lite:HADDR0`다. `onSlave` 방향이 `addr_i`의 입력과 같다. `HADDR` presence는 required다. 폭은 32다.
 
-`hsel_i`는 slave다. absDef는 `asicland:if_ahb:ahb3lite_rtl:hsel`이다. `onSlave` 방향이 `input_sel_i`의 입력과 같다. `HSEL` presence는 required다.
+`hsel_i`는 slave다. absDef는 `asicland:if_ahb:ahb3lite:HSEL0`이다. `onSlave` 방향이 `input_sel_i`의 입력과 같다. `HSEL` presence는 required다.
 
-`hsel_o`는 master다. absDef는 `asicland:if_ahb:ahb3lite_rtl:hsel`이다. `onMaster` 방향이 `valid_o`의 출력과 같다. `HSEL` presence는 required다.
+`hsel_o`는 master다. absDef는 `asicland:if_ahb:ahb3lite:HSEL0`이다. `onMaster` 방향이 `valid_o`의 출력과 같다. `HSEL` presence는 required다.
 
 같은 absDef를 인터페이스 둘에 쓴다. `input_sel_i`와 `valid_o`를 한 인터페이스에 넣지 않는다.
 
 | 인터페이스 | role | 물리 포트 | 버스 | logical |
 |---|---|---|---|---|
-| `haddr` | slave | `addr_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:haddr` | `HADDR` |
-| `hsel_i` | slave | `input_sel_i` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:hsel` | `HSEL` |
-| `hsel_o` | master | `valid_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:hsel` | `HSEL` |
+| `haddr` | slave | `addr_i` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:HADDR0` | `ahb3lite_00_HADDR` |
+| `hsel_i` | slave | `input_sel_i` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:HSEL0` | `ahb3lite_00_HSEL` |
+| `hsel_o` | master | `valid_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:HSEL0` | `ahb3lite_00_HSEL` |
 
 `addr_i`는 변환기 `haddr_o`와 같은 넷이다. `input_sel_i`는 변환기 `hsel_o`다. `valid_o`가 래퍼의 `hsel_o`다. `error_o`는 RTL에서 다른 포트에 붙지 않는다.
 
