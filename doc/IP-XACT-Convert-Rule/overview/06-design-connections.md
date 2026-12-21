@@ -32,7 +32,7 @@ interconnect의 slave 인터페이스가 마스터 장치에 붙는다.
 |---|---|---|
 | `ahb_m0` | `riscv_cpu.ahb_instr` | `ahb_interconnect.mst0` |
 | `ahb_m1` | `riscv_cpu.ahb_data` | `ahb_interconnect.mst1` |
-| `ahb_m2` | `debug_unit_ahb_master.ahb` | `ahb_interconnect.mst2` |
+| `ahb_m2` | `debug_unit_ahb_master.ahb`, `debug_unit_ahb_master.hsel` | `ahb_interconnect.mst2` |
 | `ahb_s0` | `ahb_interconnect.slv0` | `ahb_riscv_rom.ahb` |
 | `ahb_s1` | `ahb_interconnect.slv1` | `ahb_slave_debug_unit.ahb` |
 | `ahb_s2` | `ahb_interconnect.slv2` | `printf_verilator.ahb` |

@@ -102,16 +102,6 @@
 			<ipxact:hierInterface busRef="apu"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>ahb_data_filter_hsel_o_to_ahb_data</ipxact:name>
-			<ipxact:activeInterface componentRef="ahb_data_filter" busRef="hsel_o"/>
-			<ipxact:hierInterface busRef="ahb_data"/>
-		</ipxact:interconnection>
-		<ipxact:interconnection>
-			<ipxact:name>ahb_instr_filter_hsel_o_to_ahb_instr</ipxact:name>
-			<ipxact:activeInterface componentRef="ahb_instr_filter" busRef="hsel_o"/>
-			<ipxact:hierInterface busRef="ahb_instr"/>
-		</ipxact:interconnection>
-		<ipxact:interconnection>
 			<ipxact:name>instr_ahb_clk_to_clk</ipxact:name>
 			<ipxact:activeInterface componentRef="instr_ahb" busRef="clk"/>
 			<ipxact:hierInterface busRef="clk"/>
@@ -360,14 +350,6 @@
 			<kactus2:route kactus2:connRef="data_hsel" kactus2:offPage="true">
 				<kactus2:position x="1180" y="340"/>
 				<kactus2:position x="580" y="100"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="ahb_data_filter_hsel_o_to_ahb_data" kactus2:offPage="true">
-				<kactus2:position x="860" y="130"/>
-				<kactus2:position x="90" y="70"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="ahb_instr_filter_hsel_o_to_ahb_instr" kactus2:offPage="true">
-				<kactus2:position x="860" y="250"/>
-				<kactus2:position x="90" y="110"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="instr_ahb_clk_to_clk" kactus2:offPage="true">
 				<kactus2:position x="1180" y="100"/>

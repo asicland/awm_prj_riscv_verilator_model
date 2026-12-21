@@ -170,7 +170,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. interconnection `core_clk`�
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `mem` | `i_dm_top.sb`. interconnection `sb` |
 | 버스 | `ahb` | `ahb_interconnect.mst2`. interconnection `ahb_m2`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
-| 버스 | `hsel` | RTL의 `hsel_o`는 `ahb_interconnect.mst2`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite:HSEL0`. design interconnection `ahb_m2`에는 이 인터페이스가 없다 |
+| 버스 | `hsel` | `ahb_interconnect.mst2`. interconnection `ahb_m2`. RTL의 `hsel_o`는 `ahb_interconnect.mst2`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
 
 ### `ahb_slave_debug_unit`
 
@@ -193,7 +193,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. interconnection `core_clk`�
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `mst0` | `riscv_cpu.ahb_instr`. interconnection `ahb_m0` |
 | 버스 | `mst1` | `riscv_cpu.ahb_data`. interconnection `ahb_m1` |
-| 버스 | `mst2` | `debug_unit_ahb_master.ahb`. interconnection `ahb_m2` |
+| 버스 | `mst2` | `debug_unit_ahb_master.ahb`, `debug_unit_ahb_master.hsel`. interconnection `ahb_m2` |
 | 버스 | `slv0` | `ahb_riscv_rom.ahb`. interconnection `ahb_s0` |
 | 버스 | `slv1` | `ahb_slave_debug_unit.ahb`. interconnection `ahb_s1` |
 | 버스 | `slv2` | `printf_verilator.ahb`. interconnection `ahb_s2` |

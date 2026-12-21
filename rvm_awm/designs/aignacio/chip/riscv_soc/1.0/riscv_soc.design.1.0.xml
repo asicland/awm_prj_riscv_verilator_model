@@ -276,6 +276,7 @@
 		<ipxact:interconnection>
 			<ipxact:name>ahb_m2</ipxact:name>
 			<ipxact:activeInterface componentRef="debug_unit_ahb_master" busRef="ahb"/>
+			<ipxact:activeInterface componentRef="debug_unit_ahb_master" busRef="hsel"/>
 			<ipxact:activeInterface componentRef="ahb_interconnect" busRef="mst2"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
