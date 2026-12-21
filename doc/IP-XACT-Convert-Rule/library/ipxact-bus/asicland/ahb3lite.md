@@ -37,7 +37,6 @@ absDef asicland:if_ahb:absdef_ip:0
 | `asicland:if_ahb:ahb3lite:a0` | `rvm_awm/library/asicland/if_ahb/ahb3lite/a0/ahb3lite.absDef.a0.xml` |
 | `asicland:if_ahb:ahb3lite:HSEL0` | `rvm_awm/library/asicland/if_ahb/ahb3lite/HSEL0/ahb3lite.absDef.HSEL0.xml` |
 | `asicland:if_ahb:ahb3lite:HADDR0` | `rvm_awm/library/asicland/if_ahb/ahb3lite/HADDR0/ahb3lite.absDef.HADDR0.xml` |
-| `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `rvm_awm/library/aignacio/if_ahb/ahb3lite_rtl/intr_ahb/ahb3lite_rtl.absDef.intr_ahb.xml` |
 
 블록 absDef는 매뉴얼 VLNV 표 전부다. ahb3lite 56개, ahb5 72개.
 
@@ -63,7 +62,7 @@ absDef asicland:if_ahb:absdef_ip:0
 
 ## 이 SoC portMap
 
-전체 AHB 인터페이스는 `asicland:if_ahb:ahb3lite:a0`다. `ahb_dummy`와 `ahb3lite_sram1rw`에는 `HMASTLOCK` 핀이 없으므로 그 portMap만 생략한다. absDef는 그대로 `a0`다.
+전체 AHB 인터페이스는 `asicland:if_ahb:ahb3lite:a0`다. `ahb_dummy`와 `ahb3lite_sram1rw`에는 `HMASTLOCK` 핀이 없으므로 그 portMap만 생략한다. `ri5cy_to_ahb.ahb`는 `a0`이고, `hsel_o`가 `hsel`에 있으므로 `HSEL` portMap만 생략한다. absDef는 그대로 `a0`다.
 
 | 인터페이스 | absDef |
 |---|---|
@@ -72,6 +71,6 @@ absDef asicland:if_ahb:absdef_ip:0
 | wrapper `ahb_instr`, `ahb_data` | `asicland:if_ahb:ahb3lite:a0` |
 | `filter_oor.haddr` | `asicland:if_ahb:ahb3lite:HADDR0` |
 | `filter_oor.hsel_*`, `ri5cy_to_ahb.hsel` | `asicland:if_ahb:ahb3lite:HSEL0` |
-| `ri5cy_to_ahb.ahb` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
+| `ri5cy_to_ahb.ahb` | `asicland:if_ahb:ahb3lite:a0` |
 
-프로젝트 absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`는 `asicland:if_ahb:absdef_last:1.0`을 extend한다. `ahb3lite_00_HSEL`은 illegal이고, 나머지 12신호는 `ahb3lite_00_*` 이름으로 `required`다.
+`ri5cy_to_ahb.ahb`의 실제 `HSEL`은 busInterface `hsel`의 absDef `asicland:if_ahb:ahb3lite:HSEL0`에 있다.

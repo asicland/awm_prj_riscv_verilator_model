@@ -2,7 +2,7 @@
 
 공통 `asicland:if_*` 버스는 [08-asicland-if-bus.md](08-asicland-if-bus.md)에 있다. 그 버스는 `rvm_awm/library/asicland/`에 이미 있으므로 이 문서에서 정의하지 않는다. 클록, 리셋, 단방향 와이어의 interconnection은 그 버스를 쓴다.
 
-이 문서는 이 SoC가 쓰는 버스 중 08에 없는 것을 적는다. AHB3-Lite와 APB3는 `rvm_awm/library/asicland/`에 이미 있다. IRQ, event의 vendor는 `asicland`다. DMI, RI5CY, APU, 프로젝트 absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`의 vendor는 `aignacio`다. 이 표와 08에 없는 버스는 만들지 않는다. absDef의 `ipxact:name`에는 `.absDef`를 붙이지 않는다.
+이 문서는 이 SoC가 쓰는 버스 중 08에 없는 것을 적는다. AHB3-Lite와 APB3는 `rvm_awm/library/asicland/`에 이미 있다. IRQ, event의 vendor는 `asicland`다. DMI, RI5CY, APU의 vendor는 `aignacio`다. 이 표와 08에 없는 버스는 만들지 않는다. absDef의 `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
 방향은 initiator를 master로 본다. `onMaster` 방향을 적고, `onSlave`는 그 반대다. 폭은 `config_soc.v` 기본값이다.
 
@@ -20,9 +20,8 @@
 | absDef | `asicland:if_ahb:ahb3lite:a0` |
 | absDef | `asicland:if_ahb:ahb3lite:HSEL0` |
 | absDef | `asicland:if_ahb:ahb3lite:HADDR0` |
-| absDef | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
 
-`absdef_ip:{n}`의 logical presence는 전부 `illegal`이다. 블록 absDef는 `absdef_last:1.0`을 extend하고 해당 logical만 `required`다. 전체 AHB 인터페이스는 `asicland:if_ahb:ahb3lite:a0`이다. `filter_oor.haddr`는 `HADDR0`, `filter_oor.hsel_*`와 `ri5cy_to_ahb.hsel`는 `HSEL0`이다. `ri5cy_to_ahb.ahb`는 프로젝트 absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다.
+`absdef_ip:{n}`의 logical presence는 전부 `illegal`이다. 블록 absDef는 `absdef_last:1.0`을 extend하고 해당 logical만 `required`다. 전체 AHB 인터페이스는 `asicland:if_ahb:ahb3lite:a0`이다. `filter_oor.haddr`는 `HADDR0`, `filter_oor.hsel_*`와 `ri5cy_to_ahb.hsel`는 `HSEL0`이다. `ri5cy_to_ahb.ahb`는 `a0`이고 `HSEL` portMap만 생략한다. 실제 `HSEL`은 `hsel`에 있다.
 
 | logical | 폭 | master 방향 | `absdef_ip*` presence | `a0` presence |
 |---|---|---|---|---|

@@ -57,7 +57,7 @@ busDef:
 - `aignacio:if_wire:dmi:1.0`
 - `aignacio:if_wire:ri5cy_mem:1.0`
 
-absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-generation.md)의 2절이다. AHB와 APB의 `asicland:if_*` absDef는 이미 있다. 프로젝트 absDef는 `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다. IRQ는 `absdef_ip0`, `absdef_ip1`, `absdef_ip2`, `absdef_ip3` 다음에 `gpio`, `uart`, `timer_4irq`다. `absdef_ip*`의 logical presence는 `illegal`이다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend하고 자기 그룹만 `required`다. event도 `absdef_ip0`부터 `absdef_ip3` 순이다.
+absDef 순서는 [overview/07-one-shot-generation.md](../overview/07-one-shot-generation.md)의 2절이다. AHB와 APB의 `asicland:if_*` absDef는 이미 있다. AHB 프로젝트 absDef는 만들지 않는다. `ri5cy_to_ahb.ahb`는 `asicland:if_ahb:ahb3lite:a0`이고 `HSEL` portMap만 생략한다. IRQ는 `absdef_ip0`, `absdef_ip1`, `absdef_ip2`, `absdef_ip3` 다음에 `gpio`, `uart`, `timer_4irq`다. `absdef_ip*`의 logical presence는 `illegal`이다. `gpio`, `uart`, `timer_4irq`는 `absdef_ip3`를 extend하고 자기 그룹만 `required`다. event도 `absdef_ip0`부터 `absdef_ip3` 순이다.
 
 폴더는 `rvm_awm/library/{vendor}/{library}/{name}/{version}/`다. busDef 파일 이름은 `{name}.{version}.xml`, absDef는 `{name}.absDef.{version}.xml`이다. `ipxact:name`에 `.absDef`를 붙이지 않는다.
 

@@ -20,9 +20,8 @@ plan은 이 순서를 한 작업으로 적는다. 앞 단계 XML이 있어야 �
 
 각 absDef의 `busType`은 1번 VLNV다. `ipxact:name`에는 `.absDef`를 붙이지 않는다.
 
-AHB와 APB의 `asicland:if_*` absDef는 이미 있으므로 다시 만들지 않는다. 프로젝트 absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`, `aignacio:riscv_soc:ahb_to_apb:if_apb_w`, `aignacio:riscv_soc:ahb_to_apb:if_apb_r`, `aignacio:riscv_soc:apb_bus:if_apb_r`를 만든다. `intr_ahb`의 `busType`은 `asicland:if_ahb:ahb:1.0`이고 `asicland:if_ahb:absdef_last:1.0`을 extend한다. `ahb3lite_00_HSEL`은 illegal이고 나머지 12신호는 `required`다. APB 프로젝트 absDef의 `busType`은 `asicland:if_apb:apb:1.0`이고 `asicland:if_apb:absdef_last:1.0`을 extend한다. APU는 `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다.
+AHB와 APB의 `asicland:if_*` absDef는 이미 있으므로 다시 만들지 않는다. 프로젝트 absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`, `aignacio:riscv_soc:ahb_to_apb:if_apb_r`, `aignacio:riscv_soc:apb_bus:if_apb_r`를 만든다. APB 프로젝트 absDef의 `busType`은 `asicland:if_apb:apb:1.0`이고 `asicland:if_apb:absdef_last:1.0`을 extend한다. APU는 `apu_master_absdef`를 먼저 만들고, `apu_master_rtl` version이 그것을 extend한다. `ri5cy_to_ahb.ahb`는 `asicland:if_ahb:ahb3lite:a0`이고 `HSEL` portMap만 생략한다.
 
-- `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`
 - `aignacio:riscv_soc:ahb_to_apb:if_apb_w`
 - `aignacio:riscv_soc:ahb_to_apb:if_apb_r`
 - `aignacio:riscv_soc:apb_bus:if_apb_r`
@@ -86,7 +85,7 @@ XML을 만든 뒤 다음을 센다. 설명을 고쳐서 숫자를 맞추지 않�
 | 항목 | 기대 |
 |---|---|
 | 새로 만든 busDef 파일 | 5. 공통 `asicland:if_*`는 다시 세지 않는다 |
-| 새로 만든 absDef 파일 | 프로젝트 `intr_ahb`, `if_apb_w`/`if_apb_r`, IRQ/event/DMI/RI5CY/APU. 공통 `if_ahb`/`if_apb`는 다시 세지 않는다 |
+| 새로 만든 absDef 파일 | 프로젝트 `if_apb_w`/`if_apb_r`, IRQ/event/DMI/RI5CY/APU. 공통 `if_ahb`/`if_apb`는 다시 세지 않는다 |
 | `library/.../ip/` component | 19. SRAM 모듈은 component 1개. `riscv_core`와 `filter_oor`를 포함한다 |
 | design 인스턴스 | 18. CPU, JTAG, DM, rstgen, AHB 변환 2, interconnect, ROM, dump, SRAM 2, bridge, mux, GPIO, UART, timer, event, rst_ctrl |
 | AHB master interconnection | 3 |

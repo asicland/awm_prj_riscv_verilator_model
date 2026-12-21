@@ -105,7 +105,7 @@ VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. 인스턴스 `debug_unit_ahb_master`, `inst
 | `clk` | slave, 물리 `clk` |
 | `rst` | slave, 물리 `rstn` |
 | `mem` | slave, `ri5cy_mem_master` |
-| `ahb` | master, `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
+| `ahb` | master, `asicland:if_ahb:ahb3lite:a0`. `HSEL` portMap은 생략한다 |
 | `hsel` | master, `asicland:if_ahb:ahb3lite:HSEL0` |
 
 fileSet: `ips/utils/ri5cy_to_ahb.sv`.
