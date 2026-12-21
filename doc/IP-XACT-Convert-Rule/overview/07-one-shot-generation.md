@@ -92,7 +92,7 @@ XML을 만든 뒤 다음을 센다. 설명을 고쳐서 숫자를 맞추지 않�
 | AHB master interconnection | 3 |
 | AHB slave interconnection | 6 |
 | APB interconnection | `apb_if_apb_w` 1, `apb_mst_if_apb_r` 1, mux–슬레이브 `if_apb_r` 5 |
-| `periph_clk`에 연결된 인스턴스 | 0 |
+| `periph_clk`에 연결된 인스턴스 | 3. `gpio`, `apb_uart`, `apb_timer` |
 | VHDL 파일, `fpga_wrapper` | 0 |
 | `chip` design 안의 `filter_oor` 인스턴스 | 0 |
 | `ips/utils/filter_oor.sv`를 fileSet으로 가진 component | `aignacio:ip:filter_oor:1.0` 하나 |

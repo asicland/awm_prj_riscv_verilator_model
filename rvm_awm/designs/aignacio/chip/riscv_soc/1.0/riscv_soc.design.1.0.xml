@@ -231,12 +231,16 @@
 			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="clk"/>
 			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="clk_apb"/>
 			<ipxact:activeInterface componentRef="apb_bus" busRef="clk"/>
-			<ipxact:activeInterface componentRef="gpio" busRef="clk"/>
-			<ipxact:activeInterface componentRef="apb_uart" busRef="clk"/>
-			<ipxact:activeInterface componentRef="apb_timer" busRef="clk"/>
 			<ipxact:activeInterface componentRef="apb_event_unit" busRef="clk"/>
 			<ipxact:activeInterface componentRef="rst_ctrl" busRef="clk"/>
 			<ipxact:hierInterface busRef="core_clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>periph_clk</ipxact:name>
+			<ipxact:activeInterface componentRef="gpio" busRef="clk"/>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="clk"/>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="clk"/>
+			<ipxact:hierInterface busRef="periph_clk"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>reset_n</ipxact:name>
@@ -1042,7 +1046,7 @@
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 	</ipxact:adHocConnections>
-	<ipxact:description>riscv_soc design. Interconnection core_clk binds hier core_clk to every leaf clock interface. Leaf clocks use single-clock absDefs on busDef asicland:if_clock:clock:1.0. The chip core_clk and periph_clk pins use project absDef aignacio:riscv_soc:riscv_soc:core_clk. Resets use asicland:if_reset:ahb_bus:1.0 and the chip reset pin uses wire:hw. periph_clk has no active interface. i_rstgen_main.rst_ni is reset_n AND NOT i_dm_top.ndmreset_o. riscv_cpu.core_rstn is reset_n AND i_rstgen_main.rst_no. Those two resets are glue and are not interconnections. Peripheral IRQs connect to apb_event_unit.if_irq (absDef aignacio:riscv_soc:apb_event_unit:if_irq on busDef asicland:if_irq:irq:1.0) via apb_uart.irq (irq_i[23]), gpio.irq (irq_i[24]), apb_timer.irq0 (irq_i[26:25]), and apb_timer.irq1 (irq_i[28:27]), with irq_i[22:0] and irq_i[31:29] tied to 0 by ad-hoc connections. event_i mirrors the same 32-bit IRQ pack in riscv_soc.sv and stays glue. CPU irq_i is the OR of irq_signals. irq_id is the highest set bit. dm_gnt equals dm_req and dm_rvalid is a flop in riscv_soc.sv. APB broadcast uses interconnection apb_if_apb_w (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_w) from ahb_to_apb to apb_bus.paddr and the five APB slaves. APB decode uses apb_mst_if_apb_r (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_r) and slvN_if_apb_r (absDef aignacio:riscv_soc:apb_bus:if_apb_r). PPROT and PSTRB are not connected to APB slaves. Open ports: i_dmi_jtag.dmi_rst_no, tdo_oe_o, i_dm_top.dmactive_o, i_rstgen_main.init_no, riscv_cpu sec_lvl_o, irq_ack_o, irq_id_o, APU outputs, apb_event_unit.fetch_enable_o, clk_gate_core_o, gpio.gpio_in_sync, gpio_dir, gpio_padcfg.</ipxact:description>
+	<ipxact:description>riscv_soc design. Interconnection core_clk binds hier core_clk to CPU, debug, rstgen, AHB, SRAM, bridge, mux, event, and rst_ctrl clocks. Interconnection periph_clk binds hier periph_clk to gpio.clk, apb_uart.clk, and apb_timer.clk. Leaf clocks use single-clock absDefs on busDef asicland:if_clock:clock:1.0. The chip core_clk pin uses project absDef aignacio:riscv_soc:riscv_soc:core_clk. The chip periph_clk pin uses project absDef aignacio:riscv_soc:riscv_soc:peri_clk. Resets use asicland:if_reset:ahb_bus:1.0 and the chip reset pin uses wire:hw. i_rstgen_main.rst_ni is reset_n AND NOT i_dm_top.ndmreset_o. riscv_cpu.core_rstn is reset_n AND i_rstgen_main.rst_no. Those two resets are glue and are not interconnections. Peripheral IRQs connect to apb_event_unit.if_irq (absDef aignacio:riscv_soc:apb_event_unit:if_irq on busDef asicland:if_irq:irq:1.0) via apb_uart.irq (irq_i[23]), gpio.irq (irq_i[24]), apb_timer.irq0 (irq_i[26:25]), and apb_timer.irq1 (irq_i[28:27]), with irq_i[22:0] and irq_i[31:29] tied to 0 by ad-hoc connections. event_i mirrors the same 32-bit IRQ pack in riscv_soc.sv and stays glue. CPU irq_i is the OR of irq_signals. irq_id is the highest set bit. dm_gnt equals dm_req and dm_rvalid is a flop in riscv_soc.sv. APB broadcast uses interconnection apb_if_apb_w (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_w) from ahb_to_apb to apb_bus.paddr and the five APB slaves. APB decode uses apb_mst_if_apb_r (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_r) and slvN_if_apb_r (absDef aignacio:riscv_soc:apb_bus:if_apb_r). PPROT and PSTRB are not connected to APB slaves. Open ports: i_dmi_jtag.dmi_rst_no, tdo_oe_o, i_dm_top.dmactive_o, i_rstgen_main.init_no, riscv_cpu sec_lvl_o, irq_ack_o, irq_id_o, APU outputs, apb_event_unit.fetch_enable_o, clk_gate_core_o, gpio.gpio_in_sync, gpio_dir, gpio_padcfg.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:columnLayout>
@@ -1056,6 +1060,10 @@
 			<kactus2:route kactus2:connRef="core_clk" kactus2:offPage="true">
 				<kactus2:position x="740" y="100"/>
 				<kactus2:position x="90" y="430"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="periph_clk" kactus2:offPage="true">
+				<kactus2:position x="740" y="140"/>
+				<kactus2:position x="90" y="390"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="reset_n" kactus2:offPage="true">
 				<kactus2:position x="140" y="1170"/>

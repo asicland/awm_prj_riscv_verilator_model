@@ -110,57 +110,6 @@
 			</ipxact:wire>
 		</ipxact:port>
 		<ipxact:port>
-			<ipxact:logicalName>uart_00_pclk</ipxact:logicalName>
-			<ipxact:description>UART clock. Required on this abstraction.</ipxact:description>
-			<ipxact:wire>
-				<ipxact:onMaster>
-					<ipxact:presence>required</ipxact:presence>
-					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>out</ipxact:direction>
-				</ipxact:onMaster>
-				<ipxact:onSlave>
-					<ipxact:presence>required</ipxact:presence>
-					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>in</ipxact:direction>
-				</ipxact:onSlave>
-				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:logicalName>gpio_00_pclk</ipxact:logicalName>
-			<ipxact:description>GPIO clock. Required on this abstraction.</ipxact:description>
-			<ipxact:wire>
-				<ipxact:onMaster>
-					<ipxact:presence>required</ipxact:presence>
-					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>out</ipxact:direction>
-				</ipxact:onMaster>
-				<ipxact:onSlave>
-					<ipxact:presence>required</ipxact:presence>
-					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>in</ipxact:direction>
-				</ipxact:onSlave>
-				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
-			<ipxact:logicalName>timer_00_pclk</ipxact:logicalName>
-			<ipxact:description>Timer clock. Required on this abstraction.</ipxact:description>
-			<ipxact:wire>
-				<ipxact:onMaster>
-					<ipxact:presence>required</ipxact:presence>
-					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>out</ipxact:direction>
-				</ipxact:onMaster>
-				<ipxact:onSlave>
-					<ipxact:presence>required</ipxact:presence>
-					<ipxact:width>1</ipxact:width>
-					<ipxact:direction>in</ipxact:direction>
-				</ipxact:onSlave>
-				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
-			</ipxact:wire>
-		</ipxact:port>
-		<ipxact:port>
 			<ipxact:logicalName>sram_00_hclk</ipxact:logicalName>
 			<ipxact:description>SRAM clock. Required on this abstraction.</ipxact:description>
 			<ipxact:wire>
@@ -178,7 +127,7 @@
 			</ipxact:wire>
 		</ipxact:port>
 	</ipxact:ports>
-	<ipxact:description>Project clock master for aignacio:chip:riscv_soc:1.0. Extends asicland:if_clock:absdef_last:1.0. Required ports are the clocks used by riscv_soc leaves. Each logical maps to the same physical core_clk or periph_clk pin.</ipxact:description>
+	<ipxact:description>Project clock master for hier core_clk of aignacio:chip:riscv_soc:1.0. Extends asicland:if_clock:absdef_last:1.0. Required ports are system_00_sync_clk, cpu_00_hclk, cpu_00_ahb_bus_hclk, cpu_00_apb_ss_hclk, sfr_00_pclk, sfr_01_pclk, and sram_00_hclk. Each logical maps to the physical core_clk pin.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 	</ipxact:vendorExtensions>

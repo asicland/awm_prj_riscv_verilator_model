@@ -6,13 +6,11 @@ design VLNV는 `aignacio:chip:riscv_soc.design:1.0`이다. designConfig VLNV는 
 
 ## 클록
 
-버스는 `asicland:if_clock:clock:1.0`이다. hier `core_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, leaf는 각자 단일 클럭 absDef다. interconnection `core_clk` 하나가 hier `core_clk`와 모든 leaf 클럭 인터페이스를 묶고, 계층 required logical과 leaf logical이 이름으로 이어진다.
+버스는 `asicland:if_clock:clock:1.0`이다. hier `core_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, hier `periph_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:peri_clk`다. leaf는 각자 단일 클럭 absDef다. 계층 required logical과 leaf logical이 이름으로 이어진다.
 
-기본 구성(`USE_SAME_CLOCK_CORE_PERIPH=1`)에서 내부 클록은 전부 hier `core_clk`다.
+interconnection `core_clk` 연결 대상: `riscv_cpu.clk`, `i_dmi_jtag.clk`, `i_dm_top.clk`, `i_rstgen_main.clk`, `debug_unit_ahb_master.clk`, `ahb_slave_debug_unit.clk`, `ahb_interconnect.clk`, `ahb_riscv_rom.clk`, `printf_verilator.clk`, `instr_ram.clk`, `data_ram.clk`, `ahb_to_apb`의 AHB 클록과 APB 클록, `apb_bus.clk`, `apb_event_unit.clk`, `rst_ctrl.clk`.
 
-연결 대상: `riscv_cpu.clk`, `i_dmi_jtag.clk`, `i_dm_top.clk`, `i_rstgen_main.clk`, `debug_unit_ahb_master.clk`, `ahb_slave_debug_unit.clk`, `ahb_interconnect.clk`, `ahb_riscv_rom.clk`, `printf_verilator.clk`, `instr_ram.clk`, `data_ram.clk`, `ahb_to_apb`의 AHB 클록과 APB 클록, `apb_bus.clk`, `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`, `apb_event_unit.clk`, `rst_ctrl.clk`.
-
-hier `periph_clk`에는 아무것도 연결하지 않는다. 포트는 component에 남겨 둔다.
+interconnection `periph_clk` 연결 대상: `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`.
 
 ## 리셋
 

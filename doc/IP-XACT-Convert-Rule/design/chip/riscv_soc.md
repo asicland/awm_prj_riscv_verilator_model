@@ -45,8 +45,8 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 | 포트 | 방향 | 폭 | 버스 | logical |
 |---|---|---|---|---|
-| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | SoC에서 쓰는 클럭 logical 전부 |
-| `periph_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | SoC에서 쓰는 클럭 logical 전부 |
+| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | CPU·AHB·SRAM·bridge·mux·event·rst_ctrl·rstgen 클럭 logical |
+| `periph_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:peri_clk` | `uart_00_pclk`, `gpio_00_pclk`, `timer_00_pclk` |
 | `reset_n` | in | 1 | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_hw` |
 | `rx_i` | in | 1 | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` |
 | `tx_o` | out | 1 | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` |
@@ -60,15 +60,15 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 | 인터페이스 | role | busDef / absDef | 물리 포트 | logical |
 |---|---|---|---|---|
-| `core_clk` | slave | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | `core_clk` | required logical 전부 |
-| `periph_clk` | slave | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | `periph_clk` | required logical 전부 |
+| `core_clk` | slave | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | `core_clk` | required logical 7개 |
+| `periph_clk` | slave | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:peri_clk` | `periph_clk` | `uart_00_pclk`, `gpio_00_pclk`, `timer_00_pclk` |
 | `reset_n` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_n` | `reset_hw` |
 | `serial_rx` | slave | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `rx_i` | `bit0` |
 | `serial_tx` | master | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `tx_o` | `bit0` |
 | `jtag_in` | slave | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit32:1.0` | `jtag_tck`, `jtag_tms`, `jtag_tdi`, `jtag_trstn` | `bit0`–`bit3` |
 | `jtag_tdo` | master | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `jtag_tdo` | `bit0` |
 
-`core_clk`와 `periph_clk`는 absDef `aignacio:riscv_soc:riscv_soc:core_clk`가 같고 인터페이스가 둘이다. 그 absDef의 required logical은 모두 같은 물리 핀에 portMap한다. 클럭 logical은 master 출력, slave 입력이다. 기본 구성 `USE_SAME_CLOCK_CORE_PERIPH=1`에서는 내부 클록이 `core_clk`에만 연결되고 `periph_clk` 포트는 남는다.
+`core_clk`는 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, `periph_clk`는 absDef `aignacio:riscv_soc:riscv_soc:peri_clk`다. 각 absDef의 required logical은 해당 물리 핀에 portMap한다. 클럭 logical은 master 출력, slave 입력이다. IP-XACT design에서는 gpio·uart·timer 클록이 hier `periph_clk`에 연결된다. RTL 기본값 `USE_SAME_CLOCK_CORE_PERIPH=1`이면 APB 클록 mux는 여전히 `core_clk`를 고른다.
 
 `reset_hw`는 master 출력, slave 입력이다. `reset_n`은 active-low이고 polarity는 description에 적는다. `wire:hw`에는 `reset_sw`가 없다.
 
@@ -82,7 +82,7 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 ## 인스턴스별 연결
 
-hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=1`이면 내부 클록은 interconnection `core_clk` 하나로 hier `core_clk`에 묶인다. hier `periph_clk`에는 activeInterface가 없다. 그 파라미터가 0일 때 RTL은 APB 쪽 클록만 `periph_clk`로 바꾼다.
+hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. interconnection `core_clk`는 hier `core_clk`와 CPU·AHB·SRAM·bridge·mux·event·rst_ctrl·rstgen 클록을 묶는다. interconnection `periph_clk`는 hier `periph_clk`와 `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`를 묶는다. RTL 파라미터 `USE_SAME_CLOCK_CORE_PERIPH`가 0일 때 RTL은 APB 쪽 클록만 `periph_clk`로 바꾼다.
 
 리셋 interconnection `reset_n`의 hier는 `reset_n`이다. `i_rstgen_main.rst`와 `riscv_cpu.rst`는 이 interconnection에 없다.
 
@@ -300,7 +300,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
+| 버스 | `clk` | hier `periph_clk`. interconnection `periph_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 16 |
 | 버스 | `if_apb_r` | `apb_bus.slv0_if_apb_r`. interconnection `apb_slv0_gpio_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
@@ -319,7 +319,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
+| 버스 | `clk` | hier `periph_clk`. interconnection `periph_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `rx` | hier `serial_rx`. interconnection `serial_rx` |
 | 버스 | `tx` | hier `serial_tx`. interconnection `serial_tx` |
@@ -333,7 +333,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
+| 버스 | `clk` | hier `periph_clk`. interconnection `periph_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 16 |
 | 버스 | `if_apb_r` | `apb_bus.slv2_if_apb_r`. interconnection `apb_slv2_apb_timer_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |

@@ -287,7 +287,7 @@ VLNV `aignacio:platform:riscv_soc:1.0`.
 | 이름 | 방향 | abstraction | 물리 |
 |---|---|---|---|
 | `core_clk` | slave | `aignacio:riscv_soc:riscv_soc:core_clk` | `core_clk` |
-| `periph_clk` | slave | `aignacio:riscv_soc:riscv_soc:core_clk` | `periph_clk` |
+| `periph_clk` | slave | `aignacio:riscv_soc:riscv_soc:peri_clk` | `periph_clk` |
 | `reset_n` | slave | `wire:hw` | `reset_n` |
 | `serial_rx` | slave | `wire_mosi_bit1` | `rx_i` |
 | `serial_tx` | master | `wire_mosi_bit1` | `tx_o` |

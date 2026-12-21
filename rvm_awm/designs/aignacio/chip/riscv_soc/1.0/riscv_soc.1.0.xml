@@ -7,7 +7,7 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>core_clk</ipxact:name>
-			<ipxact:description>Project absDef aignacio:riscv_soc:riscv_soc:core_clk. All required logicals map to core_clk.</ipxact:description>
+			<ipxact:description>Project absDef aignacio:riscv_soc:riscv_soc:core_clk. Required logicals map to core_clk.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
@@ -56,30 +56,6 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>sfr_01_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>core_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>uart_00_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>core_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>gpio_00_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>core_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>timer_00_pclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>core_clk</ipxact:name>
@@ -100,60 +76,12 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>periph_clk</ipxact:name>
-			<ipxact:description>Project absDef aignacio:riscv_soc:riscv_soc:core_clk. All required logicals map to periph_clk. No instance connects to this interface in the default configuration.</ipxact:description>
+			<ipxact:description>Project absDef aignacio:riscv_soc:riscv_soc:peri_clk. uart_00_pclk, gpio_00_pclk, and timer_00_pclk map to periph_clk.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="riscv_soc" version="core_clk"/>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="riscv_soc" version="peri_clk"/>
 					<ipxact:portMaps>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>system_00_sync_clk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>cpu_00_hclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>cpu_00_ahb_bus_hclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>cpu_00_apb_ss_hclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>sfr_00_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>sfr_01_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>uart_00_pclk</ipxact:name>
@@ -173,14 +101,6 @@
 						<ipxact:portMap>
 							<ipxact:logicalPort>
 								<ipxact:name>timer_00_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>periph_clk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>sram_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>periph_clk</ipxact:name>
@@ -533,7 +453,7 @@
 			<ipxact:dependency>${REPO_DESIGN}/ips/riscv/rtl/include</ipxact:dependency>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>RVM chip. rtlSource is $(REPO_DESIGN)/tb/wrappers/riscv_soc.sv. Instance riscv_cpu is aignacio:platform:ri5cy_ahb_wrapper:1.0. USE_SAME_CLOCK_CORE_PERIPH default is 1, so APB clocks use core_clk and periph_clk stays open. GPIO widths stay 12 and 4. fetch_enable_i, gpio_out, and gpio_in are ad-hoc.</ipxact:description>
+	<ipxact:description>RVM chip. rtlSource is $(REPO_DESIGN)/tb/wrappers/riscv_soc.sv. Instance riscv_cpu is aignacio:platform:ri5cy_ahb_wrapper:1.0. USE_SAME_CLOCK_CORE_PERIPH default is 1. Hier core_clk uses absDef aignacio:riscv_soc:riscv_soc:core_clk. Hier periph_clk uses absDef aignacio:riscv_soc:riscv_soc:peri_clk for gpio, uart, and timer clocks. GPIO widths stay 12 and 4. fetch_enable_i, gpio_out, and gpio_in are ad-hoc.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="USE_SAME_CLOCK_CORE_PERIPH" resolve="user" type="longint">
 			<ipxact:name>USE_SAME_CLOCK_CORE_PERIPH</ipxact:name>
