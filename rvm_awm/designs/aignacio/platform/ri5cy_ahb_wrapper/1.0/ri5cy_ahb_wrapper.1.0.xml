@@ -7,25 +7,19 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk</ipxact:name>
-			<ipxact:description>clk_en is required on wire_1ch and is not mapped. RTL clk_en_i is ad-hoc.</ipxact:description>
+			<ipxact:description>asicland:if_clock:cpu:hclk0. RTL clk_en_i is ad-hoc.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="cpu" version="hclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>cpu_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>core_clk</ipxact:name>
 							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>clk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:logicalTieOff>1'h0</ipxact:logicalTieOff>
 						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>

@@ -10,8 +10,7 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 
 | 역할 | busDef | absDef | logical | master 방향 |
 |---|---|---|---|---|
-| 클록 | `asicland:if_clock:clock:1.0` | `asicland:if_clock:wire_1ch:1.0` | `clk` | out |
-|  |  |  | `clk_en` | in |
+| 클록 | `asicland:if_clock:clock:1.0` | leaf는 단일 클럭 absDef, 칩 핀은 `aignacio:riscv_soc:riscv_soc:core_clk` | 블록 logical (`cpu_00_hclk` 등) | out |
 | 리셋 | `asicland:if_reset:reset:1.0` | `asicland:if_reset:wire:hw` | `reset_hw` | out |
 | 1비트 와이어 | `asicland:if_wire:wire_mosi:1.0` | `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` | out |
 | 32비트 와이어 | `asicland:if_wire:wire_mosi:1.0` | `asicland:if_wire:wire_mosi_bit32:1.0` | `bit0`–`bit31` | out |
@@ -24,8 +23,10 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 | VLNV | 파일 |
 |---|---|
 | `asicland:if_clock:clock:1.0` | `rvm_awm/library/asicland/if_clock/clock/1.0/clock.1.0.xml` |
-| `asicland:if_clock:wire_1ch:1.0` | `rvm_awm/library/asicland/if_clock/wire_1ch/1.0/wire_1ch.1.0.xml` |
-| `asicland:if_clock:wire_1ch:clk` | `rvm_awm/library/asicland/if_clock/wire_1ch/clk/wire_1ch.absDef.clk.xml` |
+| `asicland:if_clock:absdef_ip:0` | `rvm_awm/library/asicland/if_clock/absdef_ip/0/absdef_ip.absDef.0.xml` |
+| `asicland:if_clock:absdef_last:1.0` | `rvm_awm/library/asicland/if_clock/absdef_last/1.0/absdef_last.absDef.1.0.xml` |
+| `asicland:if_clock:cpu:hclk0` | `rvm_awm/library/asicland/if_clock/cpu/hclk0/cpu.absDef.hclk0.xml` |
+| `aignacio:riscv_soc:riscv_soc:core_clk` | `rvm_awm/library/aignacio/riscv_soc/riscv_soc/core_clk/riscv_soc.absDef.core_clk.xml` |
 | `asicland:if_reset:reset:1.0` | `rvm_awm/library/asicland/if_reset/reset/1.0/reset.1.0.xml` |
 | `asicland:if_reset:wire:hw` | `rvm_awm/library/asicland/if_reset/wire/hw/wire.absDef.hw.xml` |
 | `asicland:if_wire:wire_mosi:1.0` | `rvm_awm/library/asicland/if_wire/wire_mosi/1.0/wire_mosi.1.0.xml` |
@@ -33,9 +34,9 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 | `asicland:if_wire:wire_mosi_bit32:1.0` | `rvm_awm/library/asicland/if_wire/wire_mosi_bit32/1.0/wire_mosi_bit32.absDef.1.0.xml` |
 | `asicland:if_wire:wire_mosi_bit512:1.0` | `rvm_awm/library/asicland/if_wire/wire_mosi_bit512/1.0/wire_mosi_bit512.absDef.1.0.xml` |
 
-`wire_1ch` 파일 이름에는 `.absDef`가 없다. 내용은 abstractionDefinition이고, `busType`은 `asicland:if_clock:clock:1.0`이다. `clk`와 `clk_en`의 presence는 required다. `clk_en`은 master가 입력, slave가 출력이다. `asicland:if_clock:wire_1ch:clk`는 이것을 extend한다. `clk`만 required이고 `clk_en`은 illegal이다. `aignacio:ip:riscv_core:1.0`의 `clk`가 그 absDef다.
+if_clock 상속은 `asicland:if_clock:absdef_ip:0` → `asicland:if_clock:absdef_ip:1` → `asicland:if_clock:absdef_ip:2` → `asicland:if_clock:absdef_last:1.0`이다. `absdef_ip`는 인스턴스 `00`/`01`/`02`의 논리 포트 25개를 `illegal`로 모은다. 블록 absDef는 `absdef_last:1.0`을 extend하고 해당 클럭만 `required`로 연다. 폭 1, default `1'b0`, master `out`, slave `in`. 새 모델에는 `clk_en`이 없다. 블록은 `system`, `cpu`, `sfr`, `uart`, `gpio`, `qspi`, `spi_dual`, `timer`, `dma`, `sram`, `wdt`, `can`이다. 합계 블록 absDef 148개다. 논리 이름은 `uart_00_pclk`, `sram_00_hclk`처럼 `{block}_{nn}_{clock}`이다.
 
-이 SoC RTL의 클록 핀은 `clk`에 해당하는 포트만 있다. portMap은 그 포트를 `clk`에 둔다. enable 핀이 없으면 `clk_en`용 포트를 만들지 않고, 연결하지 않은 사실을 component description에 적는다.
+이 SoC leaf는 RTL 핀에 맞는 단일 클럭 absDef를 쓴다. 예: `aignacio:ip:apb_uart_sv:1.0`은 `asicland:if_clock:uart:pclk0` / `uart_00_pclk`, `aignacio:ip:riscv_core:1.0`은 `asicland:if_clock:cpu:hclk0` / `cpu_00_hclk`. 칩 `core_clk`/`periph_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, required logical을 같은 물리 핀에 모두 portMap한다. RTL enable 핀(`clock_en_i`, `clk_en_i`)은 ad-hoc다.
 
 리셋 absDef `asicland:if_reset:wire:hw`의 `ipxact:name`은 `wire`, version은 `hw`다. `busType`은 `asicland:if_reset:reset:1.0`이고, `asicland:if_reset:wire:base`를 extend한다. logical `reset_hw`만 required다. 이 SoC의 리셋 포트는 active-low다. polarity는 description에 적고, logical 이름을 `rstn`으로 바꾸지 않는다. `reset_sw`가 있는 `asicland:if_reset:wire:1ch`는 이 연결에 쓰지 않는다.
 
@@ -45,7 +46,8 @@ design의 interconnection은 아래 버스를 쓴다. 클록, 리셋, 단방향 
 
 | RTL | 버스 |
 |---|---|
-| `core_clk`, `periph_clk`, 블록 클록 | `wire_1ch`의 `clk`. 블록 쪽은 slave |
+| `core_clk`, `periph_clk` | `aignacio:riscv_soc:riscv_soc:core_clk`. 칩 쪽은 slave |
+| 블록 클록 | 단일 클럭 absDef의 해당 logical. 블록 쪽은 slave |
 | `reset_n`, `rst_ni`, `HRESETn`, `RSTN`, `RESETn` | `wire:hw`의 `reset_hw`. 블록 쪽은 slave |
 | GPIO `interrupt` | `asicland:if_intr:gpio:gpio0`의 `gpio0`. 소스가 master |
 | UART `event_o` | `asicland:if_intr:uart:uart0`의 `uart0`. 소스가 master |
@@ -60,7 +62,7 @@ UART의 `rx`와 `tx`, JTAG의 입력과 `tdo`는 방향이 반대다. 한 `wire_
 
 ## 같은 트리의 다른 `if_*` 라이브러리
 
-이 폴더에도 busDef가 있다. 이 SoC의 첫 interconnection은 위 표만 쓴다. ROA용 absDef(`roa_*`, `uart`, `qspi`, `cm3` 등)를 이 SoC 포트에 붙이지 않는다.
+이 폴더에도 busDef가 있다. 이 SoC의 첫 interconnection은 위 표만 쓴다. if_clock에서는 매뉴얼 카탈로그 absDef를 쓰고, 카탈로그에 없는 옛 VLNV(`ahb_bus`, `wire_1ch`, `cm3` 등)는 두지 않는다.
 
 | library | 공통 busDef | 이 SoC |
 |---|---|---|

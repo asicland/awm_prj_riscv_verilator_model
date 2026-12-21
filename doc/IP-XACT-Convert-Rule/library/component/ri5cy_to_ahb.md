@@ -47,7 +47,7 @@ flat component. VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. component는 하나다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `clk` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `clk` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `cpu_00_hclk` |
 | `rstn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
 | `req_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `req` |
 | `we_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `we` |

@@ -38,7 +38,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_sram1rw:1.0`. component는 하나이�
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:sram:hclk0` | `sram_00_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 | `HSEL` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
 | `HADDR` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |

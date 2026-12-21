@@ -56,7 +56,7 @@ flat component. VLNV `aignacio:ip:ahb3lite_interconnect:1.0`. `chip` `riscv_soc`
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:ahb_bus_hclk0` | `cpu_00_ahb_bus_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 | `mst_HSEL[n]` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
 | `mst_HADDR[n]` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |

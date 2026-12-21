@@ -95,13 +95,13 @@ view 이름은 `hierarchy`다. leaf fileSet은 없다. `ri5cy_ahb_wrapper.sv`는
 
 | 인터페이스 | role | 버스 |
 |---|---|---|
-| `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` |
+| `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` |
 | `rst` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` |
 | `ahb_instr` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` |
 | `ahb_data` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` |
 | `apu` | master | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` |
 
-`clk_en`은 portMap에서 뺀다. `HMASTLOCK`은 핀이 있으므로 넣는다. ad-hoc 목록은 그 md 마지막 문장이다. `chip`이 `riscv_cpu`에 이 인터페이스를 잇는 일은 Step 4다.
+if_clock에는 `clk_en`이 없다. `HMASTLOCK`은 핀이 있으므로 넣는다. ad-hoc 목록은 그 md 마지막 문장이다. `chip`이 `riscv_cpu`에 이 인터페이스를 잇는 일은 Step 4다.
 
 ## Step 4. chip
 

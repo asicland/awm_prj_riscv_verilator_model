@@ -7,15 +7,15 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk</ipxact:name>
-			<ipxact:description>clk_en or any enable logical is required on some abstractions and has no pin here, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>asicland:if_clock:cpu:hclk0. Maps the RTL clock pin to cpu_00_hclk.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="cpu" version="hclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hclk</ipxact:name>
+								<ipxact:name>cpu_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>clk_i</ipxact:name>

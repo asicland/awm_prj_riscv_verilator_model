@@ -56,7 +56,7 @@ SLV_PSEL[s] = MST_PSEL & ((MST_PADDR & slv_mask[s]) == (slv_addr[s] & slv_mask[s
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:apb_ss_hclk0` | `cpu_00_apb_ss_hclk` |
 | `PRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
 | `MST_PSEL` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_r` | `apb3_00_PSEL` |
 | `MST_PRDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_r` | `apb3_00_PRDATA` |

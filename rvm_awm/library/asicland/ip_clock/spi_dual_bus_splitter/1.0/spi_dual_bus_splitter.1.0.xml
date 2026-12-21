@@ -10,114 +10,22 @@
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="spi_dual" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="spi_dual" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>spi_dual0_pclk</ipxact:name>
+								<ipxact:name>spi_dual_00_pclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>i_pclk</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>spi_dual0_sclk</ipxact:name>
+								<ipxact:name>spi_dual_00_sclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>i_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual0_pclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_pclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual0_sclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual1_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_pclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual1_sclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual1_pclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_pclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual1_sclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual2_pclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_pclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual2_sclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual2_pclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_pclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>spi_dual2_sclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk_en</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>
@@ -130,22 +38,14 @@
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="spi_dual" version="pclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>spi_dual_00_pclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>o_pclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>clk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_pclk_en</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>
@@ -158,22 +58,14 @@
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="spi_dual" version="sclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>spi_dual_00_sclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>o_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>clk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_sclk_en</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>

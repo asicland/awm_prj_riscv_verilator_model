@@ -31,7 +31,7 @@ flat component. VLNV `aignacio:ip:dmi_jtag:1.0`. `chip` `riscv_soc` 인스턴스
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `clk_i` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `clk_i` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `cpu_00_hclk` |
 | `rst_ni` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
 | `tck_i` | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit32:1.0` | `bit0` |
 | `tms_i` | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit32:1.0` | `bit1` |

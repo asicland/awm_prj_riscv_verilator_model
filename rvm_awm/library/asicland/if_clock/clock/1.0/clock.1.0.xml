@@ -6,7 +6,7 @@
 	<ipxact:version>1.0</ipxact:version>
 	<ipxact:directConnection>true</ipxact:directConnection>
 	<ipxact:isAddressable>false</ipxact:isAddressable>
-	<ipxact:description>Clock is an output when the interface is a master. Enable is an output when the interface is a slave.</ipxact:description>
+	<ipxact:description>Common clock bus definition for Asicland Bus Model (if_clock). Clock source is master (out) and block is slave (in).</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 	</ipxact:vendorExtensions>

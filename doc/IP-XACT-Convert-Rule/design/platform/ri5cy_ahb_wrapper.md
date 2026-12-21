@@ -34,7 +34,7 @@ design VLNV는 `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`이다.
 
 ### 클록
 
-버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:wire_1ch:1.0`이다. logical `clk`를 연결한다.
+버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:cpu:hclk0`이다. logical `cpu_00_hclk`를 연결한다.
 
 hier `clk`에 연결하는 인스턴스: `riscv_core_i.clk`, `instr_ahb.clk`, `data_ahb.clk`. `ahb_instr_filter`와 `ahb_data_filter`에는 클록이 없다.
 
@@ -253,11 +253,11 @@ physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다.
 | `data_hreadyout_i` | in | 1 |
 | `data_hresp_i` | in | 1 |
 
-클록은 `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0`의 `clk`다. 리셋은 `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw`의 `reset_hw`다. 둘 다 slave다. AHB 두 개는 `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` master다. `HMASTLOCK` 핀이 있다.
+클록은 `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0`의 `cpu_00_hclk`다. 리셋은 `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw`의 `reset_hw`다. 둘 다 slave다. AHB 두 개는 `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` master다. `HMASTLOCK` 핀이 있다.
 
 | 포트 | 방향 | 폭 | 버스 | logical |
 |---|---|---|---|---|
-| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `clk` |
+| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `cpu_00_hclk` |
 | `core_rstn` | in | 1 | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_hw` |
 | `instr_hsel_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
 | `instr_haddr_o` | out | `AHB_ADDR_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |
@@ -300,13 +300,13 @@ physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다.
 
 | 인터페이스 | role | busDef / absDef | 물리 포트 |
 |---|---|---|---|
-| `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `core_clk` |
+| `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `core_clk` |
 | `rst` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `core_rstn` |
 | `ahb_instr` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `instr_h*` |
 | `ahb_data` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `data_h*` |
 | `apu` | master | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_*` |
 
-`clk`의 logical은 `clk`만이다. `wire_1ch`의 `clk_en`은 required지만 `core_clk`에 붙이지 않는다. RTL의 `clk_en_i`는 그 logical이 아니고 ad-hoc이다. `core_rstn`은 active-low다. logical은 `reset_hw`이고 `reset_sw`는 이 absDef에 없다.
+`clk`의 logical은 `cpu_00_hclk`다. RTL의 `clk_en_i`는 ad-hoc이다. `core_rstn`은 active-low다. logical은 `reset_hw`이고 `reset_sw`는 이 absDef에 없다.
 
 `ahb_instr`과 `ahb_data`는 같은 absDef의 master 둘이다. `onMaster` 방향이 위 표의 물리 방향과 같다. logical 폭은 주소·데이터 32이고, 물리 폭은 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`다. `HMASTLOCK`은 핀이 있으므로 portMap에 넣는다. abstraction은 `asicland:if_ahb:ahb3lite:a0`이고 그 presence는 required다. `chip`에서는 `ahb_instr`이 interconnect `mst0`, `ahb_data`가 `mst1`에 붙는다.
 

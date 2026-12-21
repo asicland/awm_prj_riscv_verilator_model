@@ -36,7 +36,7 @@ flat component. VLNV `aignacio:ip:ahb_dummy:1.0`. `chip` `riscv_soc` 인스턴�
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:ahb_bus_hclk0` | `cpu_00_ahb_bus_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 | `HSEL` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
 | `HADDR` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |
@@ -51,7 +51,7 @@ flat component. VLNV `aignacio:ip:ahb_dummy:1.0`. `chip` `riscv_soc` 인스턴�
 | `HREADY` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADY` |
 | `HRESP` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRESP` |
 
-`HCLK`는 `asicland:if_clock:ahb_bus:1.0`의 `ahb_bus_hclk`에 연결한다. 이 absDef의 required logical은 그 포트뿐이다. `HRESETn`은 `asicland:if_reset:ahb_bus:hw`의 `ahb_bus_hresetn_hw`에 연결한다. active-low는 이 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 illegal이고 portMap에 없다. memory map `mem`의 address block `window` range는 `'h10000`이다. `addressUnitBits`는 8이다.
+`HCLK`는 `asicland:if_clock:cpu:ahb_bus_hclk0`의 `cpu_00_ahb_bus_hclk`에 연결한다. 이 absDef의 required logical은 그 포트뿐이다. `HRESETn`은 `asicland:if_reset:ahb_bus:hw`의 `ahb_bus_hresetn_hw`에 연결한다. active-low는 이 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 illegal이고 portMap에 없다. memory map `mem`의 address block `window` range는 `'h10000`이다. `addressUnitBits`는 8이다.
 
 `HADDR`의 물리 폭은 `HADDR_SIZE`, `HWDATA`와 `HRDATA`의 물리 폭은 `HDATA_SIZE`다. 기본값은 32다. absDef logical 폭도 32다.
 

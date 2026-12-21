@@ -32,7 +32,7 @@ flat component. VLNV `aignacio:ip:apb_gpio:1.0`. `chip` `riscv_soc` 인스턴스
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:gpio:pclk0` | `gpio_00_pclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 | `PADDR` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PADDR` |
 | `PWDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PWDATA` |

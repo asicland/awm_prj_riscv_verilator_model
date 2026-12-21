@@ -26,25 +26,19 @@
 			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>clk</ipxact:name>
+			<ipxact:name>system_00_main_clk</ipxact:name>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="system" version="main_clk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>system_00_main_clk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>o_clk</ipxact:name>
 							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>clk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:logicalTieOff>1'h0</ipxact:logicalTieOff>
 						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
@@ -97,7 +91,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>Passes the xockdig60 slave clock through to a wire_1ch master. o_clk is assigned from i_XoCkDig60. clk_en on the master is tied to 1'h0.</ipxact:description>
+	<ipxact:description>Passes the xockdig60 slave clock through to asicland:if_clock:system:main_clk0 master. o_clk is assigned from i_XoCkDig60.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:kts_attributes>

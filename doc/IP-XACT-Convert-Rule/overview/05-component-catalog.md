@@ -6,7 +6,7 @@ leaf는 `aignacio:ip:<module>:1.0`이다. 계층은 `aignacio:platform:riscv_soc
 
 ## 공통 규칙
 
-- 클록 인터페이스의 busType은 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:wire_1ch:1.0`이다. logical `clk`를 RTL 클록 포트에 연결한다. 방향은 slave다. RTL에 enable 핀이 없으면 `clk_en` 포트를 만들지 않고, 연결하지 않은 사실을 description에 적는다.
+- 클록 인터페이스의 busType은 `asicland:if_clock:clock:1.0`이다. leaf는 RTL 핀에 맞는 단일 클럭 absDef를 쓰고, 해당 logical을 RTL 클록 포트에 연결한다. 방향은 slave다. 새 모델에는 `clk_en`이 없다. RTL enable 핀은 ad-hoc로 남긴다.
 - 리셋 인터페이스의 busType은 `asicland:if_reset:reset:1.0`, abstraction은 `asicland:if_reset:wire:hw`이다. logical은 `reset_hw`다. 방향은 slave다. 이 SoC의 리셋 포트는 active-low다. polarity는 description에 적고 logical 이름을 바꾸지 않는다.
 - UART, JTAG, IRQ의 단방향 와이어는 [08-asicland-if-bus.md](08-asicland-if-bus.md)의 `asicland:if_wire:wire_mosi:1.0`이다.
 - AHB initiator는 master, AHB target은 slave다.
@@ -18,7 +18,7 @@ VLNV `aignacio:platform:ri5cy_ahb_wrapper:1.0`. 인스턴스 `riscv_cpu`.
 
 | 버스 이름 | 방향 | abstraction | 물리 포트 |
 |---|---|---|---|
-| `clk` | slave | `wire_1ch` | `core_clk` |
+| `clk` | slave | `cpu:hclk0` | `core_clk` |
 | `rst` | slave | `wire:hw` | `core_rstn` |
 | `ahb_instr` | master | `ahb3lite:a0` | `instr_h*` |
 | `ahb_data` | master | `ahb3lite:a0` | `data_h*` |
@@ -36,7 +36,7 @@ VLNV `aignacio:ip:riscv_core:1.0`. 인스턴스 `riscv_core_i`.
 
 | 버스 | 방향 | 물리 |
 |---|---|---|
-| `clk` | slave, `wire_1ch` | `clk_i` |
+| `clk` | slave, `cpu:hclk0` | `clk_i` |
 | `rst` | slave, `wire:hw` | `rst_ni` |
 | `instr` | master, `ri5cy_mem_master` | `instr_req_o`, `instr_addr_o`, `instr_gnt_i`, `instr_rvalid_i`, `instr_rdata_i` |
 | `data` | master, `ri5cy_mem_master` | `data_req_o`, `data_we_o`, `data_be_o`, `data_addr_o`, `data_wdata_o`, `data_gnt_i`, `data_rvalid_i`, `data_rdata_i` |
@@ -286,8 +286,8 @@ VLNV `aignacio:platform:riscv_soc:1.0`.
 
 | 이름 | 방향 | abstraction | 물리 |
 |---|---|---|---|
-| `core_clk` | slave | `wire_1ch` | `core_clk` |
-| `periph_clk` | slave | `wire_1ch` | `periph_clk` |
+| `core_clk` | slave | `aignacio:riscv_soc:riscv_soc:core_clk` | `core_clk` |
+| `periph_clk` | slave | `aignacio:riscv_soc:riscv_soc:core_clk` | `periph_clk` |
 | `reset_n` | slave | `wire:hw` | `reset_n` |
 | `serial_rx` | slave | `wire_mosi_bit1` | `rx_i` |
 | `serial_tx` | master | `wire_mosi_bit1` | `tx_o` |

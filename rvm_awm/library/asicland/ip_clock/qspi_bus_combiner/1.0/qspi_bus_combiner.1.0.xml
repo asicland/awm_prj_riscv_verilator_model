@@ -10,114 +10,22 @@
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="qspi" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="qspi" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>qspi0_hclk</ipxact:name>
+								<ipxact:name>qspi_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>o_hclk</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
 							<ipxact:logicalPort>
-								<ipxact:name>qspi0_hclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_hclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi0_sclk</ipxact:name>
+								<ipxact:name>qspi_00_sclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>o_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 0</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi0_sclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi1_hclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_hclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi1_hclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_hclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi1_sclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 1</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi1_sclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi2_hclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_hclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi2_hclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_hclk_en</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi2_sclk</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:isPresent>IP_ID == 2</ipxact:isPresent>
-							<ipxact:logicalPort>
-								<ipxact:name>qspi2_sclk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>i_sclk_en</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>
@@ -130,22 +38,14 @@
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="qspi" version="hclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>qspi_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>i_hclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>clk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_hclk_en</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>
@@ -158,22 +58,14 @@
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="qspi" version="sclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>qspi_00_sclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>i_sclk</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>clk_en</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>o_sclk_en</ipxact:name>
 							</ipxact:physicalPort>
 						</ipxact:portMap>
 					</ipxact:portMaps>

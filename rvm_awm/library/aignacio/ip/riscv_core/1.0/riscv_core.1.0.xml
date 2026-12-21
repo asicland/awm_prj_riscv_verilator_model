@@ -7,15 +7,15 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk</ipxact:name>
-			<ipxact:description>asicland:if_clock:wire_1ch:clk. clk_en stays illegal. clock_en_i is ad-hoc.</ipxact:description>
+			<ipxact:description>asicland:if_clock:cpu:hclk0. clock_en_i is ad-hoc.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="wire_1ch" version="clk"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="cpu" version="hclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>clk</ipxact:name>
+								<ipxact:name>cpu_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>clk_i</ipxact:name>

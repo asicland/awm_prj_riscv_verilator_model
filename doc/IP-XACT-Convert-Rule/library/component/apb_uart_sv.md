@@ -30,7 +30,7 @@ VHDL `apb_uart` 인스턴스 `apb_uart_vhd`는 이 component가 아니다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `CLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `CLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:uart:pclk0` | `uart_00_pclk` |
 | `RSTN` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:hw` | `ahb_bus_hresetn_hw` |
 | `PADDR` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PADDR` |
 | `PWDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PWDATA` |

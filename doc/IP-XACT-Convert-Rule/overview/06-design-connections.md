@@ -1,12 +1,12 @@
 # `riscv_soc` design 연결
 
-design VLNV는 `aignacio:platform:riscv_soc.design:1.0`이다. designConfig VLNV는 `aignacio:platform:riscv_soc.designcfg:1.0`이고, designRef는 위 design이다. 모든 인스턴스 view는 `rtl`이다.
+design VLNV는 `aignacio:chip:riscv_soc.design:1.0`이다. designConfig VLNV는 `aignacio:chip:riscv_soc.designcfg:1.0`이고, designRef는 위 design이다. 모든 인스턴스 view는 `rtl`이다.
 
 인스턴스 이름과 component는 [05-component-catalog.md](05-component-catalog.md)와 같다. 인스턴스를 추가하거나 이름을 바꾸지 않는다.
 
 ## 클록
 
-버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:wire_1ch:1.0`이다. logical `clk`를 연결한다.
+버스는 `asicland:if_clock:clock:1.0`이다. hier `core_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, leaf는 각자 단일 클럭 absDef다. interconnection `core_clk` 하나가 hier `core_clk`와 모든 leaf 클럭 인터페이스를 묶고, 계층 required logical과 leaf logical이 이름으로 이어진다.
 
 기본 구성(`USE_SAME_CLOCK_CORE_PERIPH=1`)에서 내부 클록은 전부 hier `core_clk`다.
 
