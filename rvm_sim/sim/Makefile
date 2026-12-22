@@ -8,6 +8,6 @@ tb:
 	@/usr/bin/python3 ${REPO_TOOL}/bin/make_tb.py 
 
 run:
-	@echo "Running: python3 ${REPO_TOOL}/bin/tb_run.py"
-	@/usr/bin/python3 ${REPO_TOOL}/bin/tb_run.py 
+	@echo "Running: python3 ${REPO_TOOL}/bin/make_run.py"
+	@/usr/bin/python3 ${REPO_TOOL}/bin/make_run.py 
 
