@@ -1,0 +1,29 @@
+---
+description: Validate AWorldMagic testbench generation and hello_world after library or design changes
+globs: rvm_awm/library/**/*,rvm_awm/designs/**/*
+alwaysApply: false
+---
+
+# AWorldMagic 시뮬레이션 검증
+
+`rvm_awm/library/` 또는 `rvm_awm/designs/`를 수정한 뒤에는 AWorldMagic CLI로 테스트벤치가 정상 생성되는지 확인한다.
+
+## 테스트벤치 생성
+
+component `aignacio:system:artix_wrapper:1.0`의 hierarchy view에서 Verilog 테스트벤치를 생성한다.
+
+```powershell
+& "C:\Asicland\github\AWorldMagicData\bin\win\awm\awm.exe" sim tb build -vlnv=aignacio:system:artix_wrapper:1.0 -view=hierarchy -generate_verilog=true
+```
+
+명령의 종료 상태와 출력에서 생성 오류가 없는지 확인한다.
+
+## hello_world testcase 실행
+
+테스트벤치 생성이 성공하면 `awm_tb_artix_wrapper_latest`에서 `hello_world` testcase를 실행한다.
+
+```powershell
+& "C:\Asicland\github\AWorldMagicData\bin\win\awm\awm.exe" sim tc run -tb=awm_tb_artix_wrapper_latest -tc=hello_world
+```
+
+명령의 종료 상태와 시뮬레이션 결과에서 testcase 성공 여부를 확인한다.
