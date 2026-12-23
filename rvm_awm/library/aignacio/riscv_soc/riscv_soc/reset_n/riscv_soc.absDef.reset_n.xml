@@ -177,6 +177,23 @@
 				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
 			</ipxact:wire>
 		</ipxact:port>
+		<ipxact:port>
+			<ipxact:logicalName>system_00_sys_reset</ipxact:logicalName>
+			<ipxact:description>System rstgen reset. Required on this abstraction.</ipxact:description>
+			<ipxact:wire>
+				<ipxact:onMaster>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>out</ipxact:direction>
+				</ipxact:onMaster>
+				<ipxact:onSlave>
+					<ipxact:presence>required</ipxact:presence>
+					<ipxact:width>1</ipxact:width>
+					<ipxact:direction>in</ipxact:direction>
+				</ipxact:onSlave>
+				<ipxact:defaultValue>1'b0</ipxact:defaultValue>
+			</ipxact:wire>
+		</ipxact:port>
 	</ipxact:ports>
 	<ipxact:description>Project HW reset master for hier reset_n of aignacio:chip:riscv_soc:1.0. Active-low reset_n. Extends asicland:if_reset_hw:absdef_last:1.0. Required ports are cpu_00_cm3_poresetn, cpu_00_cm3_sysresetn, cpu_00_ahb_bus_hresetn, cpu_00_apb_ss_hresetn, sfr_00_presetn, sfr_01_presetn, uart_00_presetn, gpio_00_presetn, timer_00_presetn, and sram_00_hresetn. Each logical maps to the physical reset_n pin.</ipxact:description>
 	<ipxact:vendorExtensions>

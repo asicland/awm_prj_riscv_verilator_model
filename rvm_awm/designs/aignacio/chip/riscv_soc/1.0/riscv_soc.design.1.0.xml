@@ -213,6 +213,26 @@
 				<kactus2:position x="920" y="180"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>u_irq_encoder</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="riscv_irq_encoder" version="1.0"/>
+			<ipxact:vendorExtensions>
+				<kactus2:uuid>{a4c3e891-7b2d-4e5a-9c1f-8d6a3b2e1f04}</kactus2:uuid>
+				<kactus2:position x="920" y="540"/>
+			</ipxact:vendorExtensions>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>u_periph_clk_mux</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="periph_clk_mux" version="1.0">
+				<ipxact:configurableElementValues>
+					<ipxact:configurableElementValue referenceId="USE_SAME_CLOCK_CORE_PERIPH">USE_SAME_CLOCK_CORE_PERIPH</ipxact:configurableElementValue>
+				</ipxact:configurableElementValues>
+			</ipxact:componentRef>
+			<ipxact:vendorExtensions>
+				<kactus2:uuid>{b7d4f902-8c3e-4f6b-ad20-9e7b4c3f2015}</kactus2:uuid>
+				<kactus2:position x="920" y="680"/>
+			</ipxact:vendorExtensions>
+		</ipxact:componentInstance>
 	</ipxact:componentInstances>
 	<ipxact:interconnections>
 		<ipxact:interconnection>
@@ -233,17 +253,25 @@
 			<ipxact:activeInterface componentRef="apb_bus" busRef="clk"/>
 			<ipxact:activeInterface componentRef="apb_event_unit" busRef="clk"/>
 			<ipxact:activeInterface componentRef="rst_ctrl" busRef="clk"/>
+			<ipxact:activeInterface componentRef="u_periph_clk_mux" busRef="core_clk"/>
 			<ipxact:hierInterface busRef="core_clk"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>periph_clk</ipxact:name>
-			<ipxact:activeInterface componentRef="gpio" busRef="clk"/>
-			<ipxact:activeInterface componentRef="apb_uart" busRef="clk"/>
-			<ipxact:activeInterface componentRef="apb_timer" busRef="clk"/>
+			<ipxact:activeInterface componentRef="u_periph_clk_mux" busRef="periph_clk"/>
 			<ipxact:hierInterface busRef="periph_clk"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
+			<ipxact:name>periph_clk_mux_out</ipxact:name>
+			<ipxact:activeInterface componentRef="u_periph_clk_mux" busRef="peri_clk_out"/>
+			<ipxact:activeInterface componentRef="gpio" busRef="clk"/>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="clk"/>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
 			<ipxact:name>reset_n</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_cpu" busRef="rst"/>
+			<ipxact:activeInterface componentRef="i_rstgen_main" busRef="rst"/>
 			<ipxact:activeInterface componentRef="i_dmi_jtag" busRef="rst"/>
 			<ipxact:activeInterface componentRef="i_dm_top" busRef="rst"/>
 			<ipxact:activeInterface componentRef="debug_unit_ahb_master" busRef="rst"/>
@@ -428,6 +456,16 @@
 			<ipxact:name>ahb_to_apb_if_apb_w_to_rst_ctrl_if_apb_w</ipxact:name>
 			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
 			<ipxact:activeInterface componentRef="rst_ctrl" busRef="if_apb_w"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>event_irq_out</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="irq_out"/>
+			<ipxact:activeInterface componentRef="u_irq_encoder" busRef="irq_in"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>cpu_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="u_irq_encoder" busRef="cpu_irq"/>
+			<ipxact:activeInterface componentRef="riscv_cpu" busRef="irq"/>
 		</ipxact:interconnection>
 	</ipxact:interconnections>
 	<ipxact:adHocConnections>
@@ -1221,6 +1259,18 @@
 			<kactus2:route kactus2:connRef="ahb_to_apb_if_apb_w_to_rst_ctrl_if_apb_w" kactus2:offPage="true">
 				<kactus2:position x="420" y="180"/>
 				<kactus2:position x="1060" y="260"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="periph_clk_mux_out" kactus2:offPage="true">
+				<kactus2:position x="1060" y="720"/>
+				<kactus2:position x="1100" y="450"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="event_irq_out" kactus2:offPage="true">
+				<kactus2:position x="1060" y="460"/>
+				<kactus2:position x="1060" y="580"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="cpu_irq" kactus2:offPage="true">
+				<kactus2:position x="780" y="580"/>
+				<kactus2:position x="740" y="220"/>
 			</kactus2:route>
 		</kactus2:routes>
 		<kactus2:adHocVisibilities>
