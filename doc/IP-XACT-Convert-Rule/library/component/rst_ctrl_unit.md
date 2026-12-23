@@ -27,20 +27,20 @@ flat component. VLNV `aignacio:ip:rst_ctrl_unit:1.0`. `chip` `riscv_soc` 인스�
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_4` slave이고 `PSEL`, `PRDATA`, `PREADY`, `PSLVERR`다. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4`다. 이 인터페이스는 `IP_ID`를 쓰지 않는다. 그 네 신호의 나머지 인덱스는 이 인터페이스에 핀이 없으므로 portMap에 넣지 않는다. `PADDR_n`은 이 absDef에 없다. `paddr`, `penable`, `pwrite`, `pwdata`는 포트별 `apb4_rtl` slave다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. design의 `PADDR_SIZE`와 `PDATA_SIZE`는 32라 logical 폭과 같다.
+클록과 리셋은 slave다. APB는 busDef `asicland:if_apb:apb:1.0`이다. `if_apb_w`는 `absDef aignacio:riscv_soc:ahb_to_apb:if_apb_w` slave이고 `PWRITE`/`PWDATA`/`PENABLE`/`PADDR`를 `apb3_00_PWRITE`/`apb3_00_PWDATA`/`apb3_00_PENABLE`/`apb3_00_PADDR`에 매핑한다. `if_apb_r`는 `absDef aignacio:riscv_soc:apb_bus:if_apb_r` slave이고 `PSEL`/`PRDATA`/`PREADY`/`PSLVERR`를 `apb3_00_PSEL`/`apb3_00_PRDATA`/`apb3_00_PREADY`/`apb3_00_PSLVERR`에 매핑한다. `IP_ID == n` 다중 매핑은 쓰지 않는다. `PPROT`와 `PSTRB`는 이 인터페이스에 없다. `PADDR` 물리 폭은 32이고 logical 폭은 32다. `memoryMapRef` `mem`은 `if_apb_w`에 둔다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:sfr:pclk1` | `sfr_01_pclk` |
 | `RESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_4` | `PSEL_4` |
-| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_4` | `PRDATA_4` |
-| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_4` | `PREADY_4` |
-| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_4` | `PSLVERR_4` |
-| `PADDR` | `asicland:if_apb:apb4_rtl:paddr` | `PADDR_0`–`PADDR_9` |
-| `PENABLE` | `asicland:if_apb:apb4_rtl:penable` | `PENABLE_0`–`PENABLE_9` |
-| `PWRITE` | `asicland:if_apb:apb4_rtl:pwrite` | `PWRITE_0`–`PWRITE_9` |
-| `PWDATA` | `asicland:if_apb:apb4_rtl:pwdata` | `PWDATA_0`–`PWDATA_9` |
+| `PADDR` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PADDR` |
+| `PWDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PWDATA` |
+| `PWRITE` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PWRITE` |
+| `PSEL` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PSEL` |
+| `PENABLE` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:ahb_to_apb:if_apb_w` | `apb3_00_PENABLE` |
+| `PRDATA` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PRDATA` |
+| `PREADY` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PREADY` |
+| `PSLVERR` | `asicland:if_apb:apb:1.0` / `aignacio:riscv_soc:apb_bus:if_apb_r` | `apb3_00_PSLVERR` |
 
 `RESETn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 portMap에 넣지 않는다. `rst_addr_o`는 ad-hoc이다.
 

@@ -56,7 +56,7 @@ flowchart LR
 | 포트 | 방향 | 폭 | 연결 |
 |---|---|---|---|
 | `core_clk` | in | 1 | AHB 클록. 기본 파라미터에서는 APB 클록이기도 하다 |
-| `periph_clk` | in | 1 | `USE_SAME_CLOCK_CORE_PERIPH=0`일 때만 APB 클록. 기본 생성에서는 포트만 두고 내부 클록은 `core_clk`에 연결한다 |
+| `periph_clk` | in | 1 | `USE_SAME_CLOCK_CORE_PERIPH=0`일 때 RTL APB 클록. IP-XACT design에서는 `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`가 이 핀에 연결된다 |
 | `reset_n` | in | 1 | active-low |
 | `fetch_enable_i` | in | 1 | CPU와 event unit에 직접 연결 |
 | `gpio_out` | out | 12 | `apb_gpio.gpio_out`은 32비트다. RTL은 폭이 다른 채로 연결한다. XML도 그 폭을 유지한다 |
@@ -69,7 +69,7 @@ flowchart LR
 ## 클록과 리셋
 
 - `HCLK = core_clk`. AHB 쪽 인스턴스의 클록 포트는 전부 `core_clk`다.
-- APB 클록 식은 `USE_SAME_CLOCK_CORE_PERIPH ? core_clk : periph_clk`다. 첫 design은 기본값 1이므로 APB 클록 인터페이스도 hier `core_clk`에 연결한다.
+- APB 클록 식은 `USE_SAME_CLOCK_CORE_PERIPH ? core_clk : periph_clk`다. IP-XACT design에서는 `ahb_to_apb.clk_apb`, `apb_bus.clk`, `apb_event_unit.clk`, `rst_ctrl.clk`가 hier `core_clk`에 연결되고, `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`는 hier `periph_clk`에 연결된다.
 - CPU `core_rstn`은 `reset_n & ndmreset_n`이다. `ndmreset_n`은 `i_rstgen_main` 출력이다.
 - `i_rstgen_main` 입력 리셋은 `reset_n & ~ndmreset`이다. `ndmreset`은 `i_dm_top.ndmreset_o`다.
 - 나머지 블록의 리셋은 `reset_n`이다.
@@ -117,9 +117,9 @@ ROM 창은 64KB, dump와 debug도 64KB, IRAM/DRAM/APB 창은 1MB다. IRAM/DRAM�
 | 3 | `apb_event_unit` | `0x40030000` | `apb_event_unit` | IRQ 집선 |
 | 4 | `rst_ctrl` | `0x40040000` | `rst_ctrl_unit` | `rst_addr_o`가 CPU `boot_addr_i` |
 
-`apb_mux`는 `PSEL` 디코드와 `PRDATA`/`PREADY`/`PSLVERR` 다중화만 한다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB 마스터에서 각 슬레이브로 직접 간다. `PPROT`와 `PSTRB`는 브리지 인터페이스에만 있고 슬레이브에는 없다.
+`apb_mux`는 `PSEL` 디코드와 `PRDATA`/`PREADY`/`PSLVERR` 다중화만 한다. RTL에서 `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB 마스터에서 각 슬레이브로 직접 간다. `PPROT`와 `PSTRB`는 브리지 인터페이스에만 있고 슬레이브에는 없다.
 
-IP-XACT에서는 APB 슬레이브 인터페이스를 슬레이브에 두고, design 연결도 이 RTL과 같게 나눈다. mux가 주소를 재구동한다고 적지 않는다.
+IP-XACT에서는 broadcast를 `if_apb_w`, decode/응답을 `if_apb_r`로 묶는다. mux `paddr`는 `MST_PADDR`만 이어진다. mux가 주소를 재구동한다고 적지 않는다.
 
 ## IRQ
 

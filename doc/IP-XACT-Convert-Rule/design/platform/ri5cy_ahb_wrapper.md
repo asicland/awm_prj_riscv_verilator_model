@@ -34,7 +34,7 @@ design VLNV는 `aignacio:platform:ri5cy_ahb_wrapper.design:1.0`이다.
 
 ### 클록
 
-버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:wire_1ch:1.0`이다. logical `clk`를 연결한다.
+버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:cpu:hclk0`이다. logical `cpu_00_hclk`를 연결한다.
 
 hier `clk`에 연결하는 인스턴스: `riscv_core_i.clk`, `instr_ahb.clk`, `data_ahb.clk`. `ahb_instr_filter`와 `ahb_data_filter`에는 클록이 없다.
 
@@ -57,30 +57,30 @@ hier `rst`에 연결하는 인스턴스: `riscv_core_i.rst`, `instr_ahb.rst`, `d
 
 ### AHB
 
-`ahb_instr_bus`와 `ahb_data_bus`가 명령 AHB와 데이터 AHB를 경계로 내보낸다. busType은 `asicland:if_ahb:ahb3lite:1.0`이다.
+`ahb_instr_bus`와 `ahb_data_bus`가 명령 AHB와 데이터 AHB를 경계로 내보낸다. busType은 `asicland:if_ahb:ahb:1.0`이다.
 
-`instr_ahb.ahb`와 `data_ahb.ahb`의 absDef는 `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다. hier `ahb_instr`과 `ahb_data`는 `asicland:if_ahb:ahb3lite_rtl:all`이다. 변환기 `ahb`에는 `HSEL`이 없다.
+`instr_ahb.ahb`와 `data_ahb.ahb`의 absDef는 `asicland:if_ahb:ahb3lite:a0`다. hier `ahb_instr`과 `ahb_data`도 `asicland:if_ahb:ahb3lite:a0`이다. 변환기 `ahb`에는 `HSEL` portMap이 없다. 실제 `HSEL`은 변환기 `hsel`에 있다.
 
-필터 `haddr`의 absDef는 `asicland:if_ahb:ahb3lite_rtl:haddr`다. `HADDR`는 변환기 `ahb`, 필터 `haddr`, hier가 한 interconnection이다.
+필터 `haddr`의 absDef는 `asicland:if_ahb:ahb3lite:HADDR0`다. `HADDR`는 변환기 `ahb`, 필터 `haddr`, hier가 한 interconnection이다.
 
-필터 `hsel_o`의 absDef는 `asicland:if_ahb:ahb3lite_rtl:hsel`이다. hier `HSEL`은 이 인터페이스가 구동한다. 변환기 `hsel`은 그 넷에 없다.
+필터 `hsel_o`의 absDef는 `asicland:if_ahb:ahb3lite:HSEL0`이다. hier `HSEL`은 이 인터페이스가 구동한다. 변환기 `hsel`은 그 넷에 없다.
 
-변환기 `hsel`과 필터 `hsel_i`는 별도 interconnection이다. absDef는 둘 다 `asicland:if_ahb:ahb3lite_rtl:hsel`이다.
+변환기 `hsel`과 필터 `hsel_i`는 별도 interconnection이다. absDef는 둘 다 `asicland:if_ahb:ahb3lite:HSEL0`이다.
 
 | interconnection | 참여자 | absDef |
 |---|---|---|
-| `ahb_instr_bus` | `instr_ahb.ahb` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
-| `ahb_instr_bus` | `ahb_instr_filter.haddr` | `asicland:if_ahb:ahb3lite_rtl:haddr` |
-| `ahb_instr_bus` | `ahb_instr_filter.hsel_o` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| `ahb_instr_bus` | hier `ahb_instr` | `asicland:if_ahb:ahb3lite_rtl:all` |
-| `instr_hsel` | `instr_ahb.hsel` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| `instr_hsel` | `ahb_instr_filter.hsel_i` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| `ahb_data_bus` | `data_ahb.ahb` | `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` |
-| `ahb_data_bus` | `ahb_data_filter.haddr` | `asicland:if_ahb:ahb3lite_rtl:haddr` |
-| `ahb_data_bus` | `ahb_data_filter.hsel_o` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| `ahb_data_bus` | hier `ahb_data` | `asicland:if_ahb:ahb3lite_rtl:all` |
-| `data_hsel` | `data_ahb.hsel` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| `data_hsel` | `ahb_data_filter.hsel_i` | `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| `ahb_instr_bus` | `instr_ahb.ahb` | `asicland:if_ahb:ahb3lite:a0` |
+| `ahb_instr_bus` | `ahb_instr_filter.haddr` | `asicland:if_ahb:ahb3lite:HADDR0` |
+| `ahb_instr_bus` | `ahb_instr_filter.hsel_o` | `asicland:if_ahb:ahb3lite:HSEL0` |
+| `ahb_instr_bus` | hier `ahb_instr` | `asicland:if_ahb:ahb3lite:a0` |
+| `instr_hsel` | `instr_ahb.hsel` | `asicland:if_ahb:ahb3lite:HSEL0` |
+| `instr_hsel` | `ahb_instr_filter.hsel_i` | `asicland:if_ahb:ahb3lite:HSEL0` |
+| `ahb_data_bus` | `data_ahb.ahb` | `asicland:if_ahb:ahb3lite:a0` |
+| `ahb_data_bus` | `ahb_data_filter.haddr` | `asicland:if_ahb:ahb3lite:HADDR0` |
+| `ahb_data_bus` | `ahb_data_filter.hsel_o` | `asicland:if_ahb:ahb3lite:HSEL0` |
+| `ahb_data_bus` | hier `ahb_data` | `asicland:if_ahb:ahb3lite:a0` |
+| `data_hsel` | `data_ahb.hsel` | `asicland:if_ahb:ahb3lite:HSEL0` |
+| `data_hsel` | `ahb_data_filter.hsel_i` | `asicland:if_ahb:ahb3lite:HSEL0` |
 
 `ahb_instr_bus`에서 `HADDR`는 세 참여자에 있다. `HSEL`은 `ahb_instr_filter.hsel_o`와 hier `ahb_instr`만 잇는다. 그 밖 logical은 `instr_ahb.ahb`와 hier `ahb_instr`만 잇는다. `ahb_data_bus`도 같다.
 
@@ -154,8 +154,8 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 | 버스 | `clk` | hier `clk` (`core_clk`) |
 | 버스 | `rst` | hier `rst` (`core_rstn`) |
 | 버스 | `mem` | `riscv_core_i.instr`. interconnection `instr_mem` |
-| 버스 | `ahb` | `ahb_instr_bus`. hier `ahb_instr`, `ahb_instr_filter.haddr`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
-| 버스 | `hsel` | `instr_hsel`. `ahb_instr_filter.hsel_i`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `ahb` | `ahb_instr_bus`. hier `ahb_instr`, `ahb_instr_filter.haddr`. absDef `asicland:if_ahb:ahb3lite:a0`. `HSEL` portMap은 이 인터페이스에 없다 |
+| 버스 | `hsel` | `instr_hsel`. `ahb_instr_filter.hsel_i`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
 | ad-hoc | `we_i` | 상수 0 |
 | ad-hoc | `be_i` | 상수 `4'hf` |
 | ad-hoc | `wdata_i` | 상수 0 |
@@ -169,8 +169,8 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 | 버스 | `clk` | hier `clk` (`core_clk`) |
 | 버스 | `rst` | hier `rst` (`core_rstn`) |
 | 버스 | `mem` | `riscv_core_i.data`. interconnection `data_mem` |
-| 버스 | `ahb` | `ahb_data_bus`. hier `ahb_data`, `ahb_data_filter.haddr`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
-| 버스 | `hsel` | `data_hsel`. `ahb_data_filter.hsel_i`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `ahb` | `ahb_data_bus`. hier `ahb_data`, `ahb_data_filter.haddr`. absDef `asicland:if_ahb:ahb3lite:a0`. `HSEL` portMap은 이 인터페이스에 없다 |
+| 버스 | `hsel` | `data_hsel`. `ahb_data_filter.hsel_i`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
 
 ### `ahb_instr_filter`
 
@@ -178,9 +178,9 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `haddr` | `ahb_instr_bus`. `instr_ahb.ahb`의 `HADDR`, hier `ahb_instr`의 `HADDR`. absDef `asicland:if_ahb:ahb3lite_rtl:haddr` |
-| 버스 | `hsel_i` | `instr_hsel`. `instr_ahb.hsel`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| 버스 | `hsel_o` | `ahb_instr_bus`. hier `ahb_instr`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `haddr` | `ahb_instr_bus`. `instr_ahb.ahb`의 `HADDR`, hier `ahb_instr`의 `HADDR`. absDef `asicland:if_ahb:ahb3lite:HADDR0` |
+| 버스 | `hsel_i` | `instr_hsel`. `instr_ahb.hsel`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
+| 버스 | `hsel_o` | `ahb_instr_bus`. hier `ahb_instr`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
 | ad-hoc | `error_o` | 연결 없음 |
 
 ### `ahb_data_filter`
@@ -189,9 +189,9 @@ hier는 `aignacio:platform:ri5cy_ahb_wrapper:1.0`의 경계다. `chip`에서 그
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `haddr` | `ahb_data_bus`. `data_ahb.ahb`의 `HADDR`, hier `ahb_data`의 `HADDR`. absDef `asicland:if_ahb:ahb3lite_rtl:haddr` |
-| 버스 | `hsel_i` | `data_hsel`. `data_ahb.hsel`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
-| 버스 | `hsel_o` | `ahb_data_bus`. hier `ahb_data`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel` |
+| 버스 | `haddr` | `ahb_data_bus`. `data_ahb.ahb`의 `HADDR`, hier `ahb_data`의 `HADDR`. absDef `asicland:if_ahb:ahb3lite:HADDR0` |
+| 버스 | `hsel_i` | `data_hsel`. `data_ahb.hsel`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
+| 버스 | `hsel_o` | `ahb_data_bus`. hier `ahb_data`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
 | ad-hoc | `error_o` | 연결 없음 |
 
 ## 경계 포트
@@ -253,38 +253,38 @@ physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다.
 | `data_hreadyout_i` | in | 1 |
 | `data_hresp_i` | in | 1 |
 
-클록은 `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0`의 `clk`다. 리셋은 `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw`의 `reset_hw`다. 둘 다 slave다. AHB 두 개는 `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` master다. `HMASTLOCK` 핀이 있다.
+클록은 `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0`의 `cpu_00_hclk`다. 리셋은 `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw`의 `reset_hw`다. 둘 다 slave다. AHB 두 개는 `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` master다. `HMASTLOCK` 핀이 있다.
 
 | 포트 | 방향 | 폭 | 버스 | logical |
 |---|---|---|---|---|
-| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `clk` |
+| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `cpu_00_hclk` |
 | `core_rstn` | in | 1 | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_hw` |
-| `instr_hsel_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSEL` |
-| `instr_haddr_o` | out | `AHB_ADDR_WIDTH` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HADDR` |
-| `instr_hwdata_o` | out | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWDATA` |
-| `instr_hwrite_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWRITE` |
-| `instr_hsize_o` | out | 3 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSIZE` |
-| `instr_hburst_o` | out | 3 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HBURST` |
-| `instr_hprot_o` | out | 4 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HPROT` |
-| `instr_htrans_o` | out | 2 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HTRANS` |
-| `instr_hmastlock_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HMASTLOCK` |
-| `instr_hready_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
-| `instr_hrdata_i` | in | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRDATA` |
-| `instr_hreadyout_i` | in | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADYOUT` |
-| `instr_hresp_i` | in | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
-| `data_hsel_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSEL` |
-| `data_haddr_o` | out | `AHB_ADDR_WIDTH` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HADDR` |
-| `data_hwdata_o` | out | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWDATA` |
-| `data_hwrite_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWRITE` |
-| `data_hsize_o` | out | 3 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSIZE` |
-| `data_hburst_o` | out | 3 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HBURST` |
-| `data_hprot_o` | out | 4 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HPROT` |
-| `data_htrans_o` | out | 2 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HTRANS` |
-| `data_hmastlock_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HMASTLOCK` |
-| `data_hready_o` | out | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
-| `data_hrdata_i` | in | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRDATA` |
-| `data_hreadyout_i` | in | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADYOUT` |
-| `data_hresp_i` | in | 1 | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
+| `instr_hsel_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
+| `instr_haddr_o` | out | `AHB_ADDR_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |
+| `instr_hwdata_o` | out | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWDATA` |
+| `instr_hwrite_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWRITE` |
+| `instr_hsize_o` | out | 3 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSIZE` |
+| `instr_hburst_o` | out | 3 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HBURST` |
+| `instr_hprot_o` | out | 4 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HPROT` |
+| `instr_htrans_o` | out | 2 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HTRANS` |
+| `instr_hmastlock_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HMASTLOCK` |
+| `instr_hready_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADY` |
+| `instr_hrdata_i` | in | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRDATA` |
+| `instr_hreadyout_i` | in | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADYOUT` |
+| `instr_hresp_i` | in | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRESP` |
+| `data_hsel_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
+| `data_haddr_o` | out | `AHB_ADDR_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |
+| `data_hwdata_o` | out | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWDATA` |
+| `data_hwrite_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWRITE` |
+| `data_hsize_o` | out | 3 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSIZE` |
+| `data_hburst_o` | out | 3 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HBURST` |
+| `data_hprot_o` | out | 4 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HPROT` |
+| `data_htrans_o` | out | 2 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HTRANS` |
+| `data_hmastlock_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HMASTLOCK` |
+| `data_hready_o` | out | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADY` |
+| `data_hrdata_i` | in | `AHB_DATA_WIDTH` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRDATA` |
+| `data_hreadyout_i` | in | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADYOUT` |
+| `data_hresp_i` | in | 1 | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRESP` |
 | `apu_master_req_o` | out | 1 | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_req_o` |
 | `apu_master_ready_o` | out | 1 | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_ready_o` |
 | `apu_master_gnt_i` | in | 1 | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_gnt_i` |
@@ -300,15 +300,15 @@ physical port는 `rvm_design/tb/wrappers/ri5cy_ahb_wrapper.sv` 모듈 포트다.
 
 | 인터페이스 | role | busDef / absDef | 물리 포트 |
 |---|---|---|---|
-| `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `core_clk` |
+| `clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `core_clk` |
 | `rst` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `core_rstn` |
-| `ahb_instr` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `instr_h*` |
-| `ahb_data` | master | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `data_h*` |
+| `ahb_instr` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `instr_h*` |
+| `ahb_data` | master | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `data_h*` |
 | `apu` | master | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_*` |
 
-`clk`의 logical은 `clk`만이다. `wire_1ch`의 `clk_en`은 required지만 `core_clk`에 붙이지 않는다. RTL의 `clk_en_i`는 그 logical이 아니고 ad-hoc이다. `core_rstn`은 active-low다. logical은 `reset_hw`이고 `reset_sw`는 이 absDef에 없다.
+`clk`의 logical은 `cpu_00_hclk`다. RTL의 `clk_en_i`는 ad-hoc이다. `core_rstn`은 active-low다. logical은 `reset_hw`이고 `reset_sw`는 이 absDef에 없다.
 
-`ahb_instr`과 `ahb_data`는 같은 absDef의 master 둘이다. `onMaster` 방향이 위 표의 물리 방향과 같다. logical 폭은 주소·데이터 32이고, 물리 폭은 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`다. `HMASTLOCK`은 핀이 있으므로 portMap에 넣는다. abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이고 그 presence는 required다. `chip`에서는 `ahb_instr`이 interconnect `mst0`, `ahb_data`가 `mst1`에 붙는다.
+`ahb_instr`과 `ahb_data`는 같은 absDef의 master 둘이다. `onMaster` 방향이 위 표의 물리 방향과 같다. logical 폭은 주소·데이터 32이고, 물리 폭은 `AHB_ADDR_WIDTH`, `AHB_DATA_WIDTH`다. `HMASTLOCK`은 핀이 있으므로 portMap에 넣는다. abstraction은 `asicland:if_ahb:ahb3lite:a0`이고 그 presence는 required다. `chip`에서는 `ahb_instr`이 interconnect `mst0`, `ahb_data`가 `mst1`에 붙는다.
 
 `apu`의 물리 이름과 logical 이름은 같다. `WAPUTYPE`가 0이면 `apu_master_type_o` 폭은 0이다. logical `apu_master_type_o`는 portMap에 남긴다. `chip`은 이 인터페이스를 interconnection으로 잇지 않는다. 입력은 상수 0이고 출력은 열린다. `apu_master_type_o`도 그 열린 출력에 포함한다.
 

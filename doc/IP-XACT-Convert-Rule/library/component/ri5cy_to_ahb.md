@@ -43,11 +43,11 @@ flat component. VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. component는 하나다.
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `mem`은 `ri5cy_mem_master` slave다. `ahb`와 `hsel`은 AHB master다. `ahb`의 absDef는 `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`다. `hsel`의 absDef는 `asicland:if_ahb:ahb3lite_rtl:hsel`이다. busType은 둘 다 `asicland:if_ahb:ahb3lite:1.0`이다. master의 `onMaster` 방향이 AHB 물리 방향과 같다. `intr_ahb`는 `HSEL`이 `illegal`이고 나머지 logical presence는 required다. `hsel`의 `HSEL` presence는 required다.
+클록과 리셋은 slave다. `mem`은 `ri5cy_mem_master` slave다. `ahb`와 `hsel`은 AHB master다. `ahb`의 absDef는 `asicland:if_ahb:ahb3lite:a0`다. `hsel`의 absDef는 `asicland:if_ahb:ahb3lite:HSEL0`이다. busType은 둘 다 `asicland:if_ahb:ahb:1.0`이다. master의 `onMaster` 방향이 AHB 물리 방향과 같다. `a0`의 `HSEL`은 required이지만 `hsel_o`는 `hsel`에 있으므로 `ahb` portMap에서는 `HSEL`을 생략한다. `hsel`의 `HSEL` presence는 required다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `clk` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `clk` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `cpu_00_hclk` |
 | `rstn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
 | `req_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `req` |
 | `we_i` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `we` |
@@ -57,19 +57,19 @@ flat component. VLNV `aignacio:ip:ri5cy_to_ahb:1.0`. component는 하나다.
 | `gnt_o` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `gnt` |
 | `rvalid_o` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `rvalid` |
 | `rdata_o` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:1.0` | `rdata` |
-| `hsel_o` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:hsel` | `HSEL` |
-| `haddr_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HADDR` |
-| `hwdata_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HWDATA` |
-| `hwrite_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HWRITE` |
-| `hsize_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HSIZE` |
-| `hburst_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HBURST` |
-| `hprot_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HPROT` |
-| `htrans_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HTRANS` |
-| `hmastlock_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HMASTLOCK` |
-| `hready_o` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HREADY` |
-| `hrdata_i` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HRDATA` |
-| `hreadyout_i` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HREADYOUT` |
-| `hresp_i` | `asicland:if_ahb:ahb3lite:1.0` / `aignacio:if_ahb:ahb3lite_rtl:intr_ahb` | `HRESP` |
+| `hsel_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:HSEL0` | `ahb3lite_00_HSEL` |
+| `haddr_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |
+| `hwdata_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWDATA` |
+| `hwrite_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWRITE` |
+| `hsize_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSIZE` |
+| `hburst_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HBURST` |
+| `hprot_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HPROT` |
+| `htrans_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HTRANS` |
+| `hmastlock_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HMASTLOCK` |
+| `hready_o` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADY` |
+| `hrdata_i` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRDATA` |
+| `hreadyout_i` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADYOUT` |
+| `hresp_i` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRESP` |
 
 `rstn`은 active-low다. polarity는 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 이 모듈에 핀이 없으므로 portMap에 넣지 않는다.
 

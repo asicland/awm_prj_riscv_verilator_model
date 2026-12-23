@@ -9,10 +9,10 @@ VLNV는 `vendor:library:name:version`이다. 이 프로젝트에서 새로 만�
 `vendor/library/name/version/` 아래에 파일 하나를 둔다.
 
 ```
-rvm_awm/library/asicland/if_ahb/ahb3lite/1.0/ahb3lite.1.0.xml
-rvm_awm/library/asicland/if_ahb/ahb3lite_absdef/1.0/ahb3lite_absdef.absDef.1.0.xml
-rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/all/ahb3lite_rtl.absDef.all.xml
-rvm_awm/library/asicland/if_ahb/ahb3lite_rtl/haddr/ahb3lite_rtl.absDef.haddr.xml
+rvm_awm/library/asicland/if_ahb/ahb/1.0/ahb.1.0.xml
+rvm_awm/library/asicland/if_ahb/absdef_last/1.0/absdef_last.absDef.1.0.xml
+rvm_awm/library/asicland/if_ahb/ahb3lite/a0/ahb3lite.absDef.a0.xml
+rvm_awm/library/asicland/if_ahb/ahb3lite/HADDR0/ahb3lite.absDef.HADDR0.xml
 rvm_awm/library/aignacio/ip/ahb_dummy/1.0/ahb_dummy.1.0.xml
 rvm_awm/designs/aignacio/platform/riscv_soc/1.0/riscv_soc.1.0.xml
 rvm_awm/designs/aignacio/platform/riscv_soc/1.0/riscv_soc.design.1.0.xml
@@ -21,7 +21,7 @@ rvm_awm/designs/aignacio/platform/riscv_soc/1.0/riscv_soc.designcfg.1.0.xml
 
 | 객체 | library | 파일 이름 | `ipxact:name` |
 |---|---|---|---|
-| busDef | 이미 있는 `asicland:if_clock`, `asicland:if_reset`, `asicland:if_wire`는 [08-asicland-if-bus.md](08-asicland-if-bus.md). AHB3-Lite는 `asicland:if_ahb:ahb3lite:1.0`이다. 그 밖 새 버스의 vendor는 `aignacio`이고 library는 `if_apb`, `if_apu`, 그리고 `if_wire`의 DMI·RI5CY 이름 | `{name}.{version}.xml` | `{name}` |
+| busDef | 이미 있는 `asicland:if_clock`, `asicland:if_reset`, `asicland:if_wire`, `asicland:if_ahb`, `asicland:if_apb`는 [08-asicland-if-bus.md](08-asicland-if-bus.md)와 [04-bus-catalog.md](04-bus-catalog.md). 그 밖 새 버스의 vendor는 `aignacio`이고 library는 `if_apu`, 그리고 `if_wire`의 DMI·RI5CY 이름 | `{name}.{version}.xml` | `{name}` |
 | absDef | busDef와 같은 library. 폴더는 absDef 자신의 name | `{name}.absDef.{version}.xml` | `{name}` (`.absDef`를 붙이지 않음) |
 | leaf component | `ip` | `{name}.{version}.xml` | RTL 모듈 이름 |
 | 계층 component | `platform` | `{name}.{version}.xml` | `riscv_soc` |
@@ -37,16 +37,16 @@ component `name`은 RTL `module` 이름과 같게 한다. 인스턴스 이름은
 | 버스 | `directConnection` | `isAddressable` |
 |---|---|---|
 | DMI, RI5CY mem, `intr`, `event` | `true` | `false` |
-| `ahb3lite`, `apb4` | `true` | `true` |
+| `ahb`, `apb` | `true` | `true` |
 
 ## absDef
 
 - `ipxact:busType`에 refBusDef VLNV를 적는다. 카탈로그에 없는 busType을 만들지 않는다.
 - logical port마다 `onMaster`와 `onSlave`의 `presence`, `width`, `direction`을 적는다.
-- 클록 `clk`와 리셋 `reset_hw`는 master가 출력, slave가 입력이다. `clk_en`은 그 반대다. VLNV는 [08-asicland-if-bus.md](08-asicland-if-bus.md)다.
+- 클록 logical과 리셋 `reset_hw`는 master가 출력, slave가 입력이다. if_clock에는 `clk_en`이 없다. VLNV는 [08-asicland-if-bus.md](08-asicland-if-bus.md)다.
 - AHB/APB에서 initiator가 master, target이 slave다. interconnect의 "master port"는 전기적으로 slave 인터페이스다. 방향은 [06-design-connections.md](06-design-connections.md)를 따른다.
-- AHB3-Lite의 부모 absDef `asicland:if_ahb:ahb3lite_absdef:1.0`은 logical presence가 전부 `illegal`이다. 그것을 extend하는 `asicland:if_ahb:ahb3lite_rtl:all`은 모든 logical이 `required`다. `asicland:if_ahb:ahb3lite_rtl:haddr`처럼 version이 logical 소문자인 absDef는 그 logical만 `required`다. 나머지 logical은 상속된 `illegal`이다. 표는 [ahb3lite.md](../library/ipxact-bus/ahb3lite.md)다.
-- APB4의 `asicland:if_apb:apb4_absdef:1.0`은 접미사 없는 logical이고 presence가 전부 `illegal`이다. `asicland:if_apb:apb4_absdef:0`부터 `asicland:if_apb:apb4_absdef:9`는 그 신호를 `이름_번호`로 두고 presence가 `illegal`이다. `:1`은 `:0`을 extend하고 `:9`까지 직전 번호를 extend한다. `asicland:if_apb:apb4_absdef:last`는 `:9`를 extend하고 `PSLVERR_9`를 illegal로 한 번 적는다. `asicland:if_apb:apb4_rtl:*`는 `last`를 extend한다. `all`은 `PSEL_0`부터 `PSLVERR_9`가 `required`다. `paddr`처럼 version이 logical 소문자인 absDef는 그 신호의 `_0`부터 `_9`만 `required`다. 나머지는 상속된 `illegal`이다. `core`의 `PPROT_n`, `PSTRB_n`은 portMap에서 뺀다. `aignacio:ip:ahb3lite_apb_bridge:1.0`의 `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 표는 [apb4.md](../library/ipxact-bus/apb4.md)다.
+- AHB3-Lite의 `asicland:if_ahb:absdef_ip:0|1|2`는 logical presence가 전부 `illegal`이다. `asicland:if_ahb:absdef_last:1.0`은 `absdef_ip:2`를 extend한다. `asicland:if_ahb:ahb3lite:a0`은 인스턴스 `00`의 13신호가 `required`다. `asicland:if_ahb:ahb3lite:HADDR0`처럼 단일 신호 absDef는 그 logical만 `required`다. 나머지 logical은 상속된 `illegal`이다. 표는 [ahb3lite.md](../library/ipxact-bus/asicland/ahb3lite.md)다.
+- APB3의 `asicland:if_apb:absdef_ip:0|1|2`는 logical presence가 전부 `illegal`이다. `asicland:if_apb:absdef_last:1.0`은 `absdef_ip:2`를 extend한다. `asicland:if_apb:apb3:a0`은 인스턴스 `00`의 8신호가 `required`다. `asicland:if_apb:apb3:PSEL0`처럼 단일 신호 absDef는 그 logical만 `required`다. 이 SoC의 broadcast는 프로젝트 absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`, decode/응답은 `aignacio:riscv_soc:ahb_to_apb:if_apb_r`와 `aignacio:riscv_soc:apb_bus:if_apb_r`다. mux `MST_PADDR`만 `asicland:if_apb:apb3:PADDR0`다. 브리지 `PPROT`와 `PSTRB`는 portMap에서 뺀다. 표는 [apb3.md](../library/ipxact-bus/asicland/apb3.md)다.
 
 ## component
 

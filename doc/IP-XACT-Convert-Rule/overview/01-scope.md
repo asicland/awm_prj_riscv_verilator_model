@@ -22,7 +22,7 @@
 - JTAG debug (`dmi_jtag`, `dm_top`)와 AHB 변환기 (`ri5cy_to_ahb`, `ahb_to_ri5cy`). `tb/inc/config_soc.v`가 `USE_RI5CY`와 `USE_RI5CY_JTAG`를 정의한다.
 - AHB interconnect, ROM, IRAM, DRAM, Verilator dump slave, AHB–APB bridge, APB mux.
 - APB slave 다섯 개: GPIO, SystemVerilog UART, timer, event unit, reset control.
-- 클록, 리셋, UART, JTAG, IRQ의 interconnection은 이미 있는 `asicland:if_*` 버스를 쓴다. AHB3-Lite는 `asicland:if_ahb:ahb3lite:1.0`이고 [library/ipxact-bus/ahb3lite.md](library/ipxact-bus/ahb3lite.md)다. APB4, DMI, RI5CY 메모리 포트는 [04-bus-catalog.md](04-bus-catalog.md)대로 만든다.
+- 클록, 리셋, UART, JTAG, IRQ, AHB, APB의 interconnection은 이미 있는 `asicland:if_*` 버스를 쓴다. AHB3-Lite는 `asicland:if_ahb:ahb:1.0`이고 [library/ipxact-bus/asicland/ahb3lite.md](../library/ipxact-bus/asicland/ahb3lite.md)다. APB3는 `asicland:if_apb:apb:1.0`이고 [library/ipxact-bus/asicland/apb3.md](../library/ipxact-bus/asicland/apb3.md)다. DMI, RI5CY 메모리 포트는 [04-bus-catalog.md](04-bus-catalog.md)대로 만든다.
 
 주소의 기준 파일은 `rvm_design/tb/inc/config_soc.v`이다. README 메모리 맵과 같다. 두 문서가 다르면 `config_soc.v`를 따른다.
 

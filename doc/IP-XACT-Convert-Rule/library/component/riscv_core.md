@@ -71,11 +71,11 @@ flat component. VLNV `aignacio:ip:riscv_core:1.0`. `platform` `ri5cy_ahb_wrapper
 
 ## IP-XACT 버스
 
-클록과 리셋은 slave다. `clk`는 `asicland:if_clock:wire_1ch:clk`다. `instr`은 `aignacio:if_wire:ri5cy_mem_master:read` master다. `we`, `be`, `wdata`는 illegal이다. `data`는 `aignacio:if_wire:ri5cy_mem_master:1.0` master다. 여덟 logical을 모두 넣는다. `apu`는 master이고 absDef는 `aignacio:if_apu:apu_master_rtl:all`이다. 그 logical presence는 required다. 물리 이름과 logical 이름은 같다.
+클록과 리셋은 slave다. `clk`는 `asicland:if_clock:cpu:hclk0`다. `instr`은 `aignacio:if_wire:ri5cy_mem_master:read` master다. `we`, `be`, `wdata`는 illegal이다. `data`는 `aignacio:if_wire:ri5cy_mem_master:1.0` master다. 여덟 logical을 모두 넣는다. `apu`는 master이고 absDef는 `aignacio:if_apu:apu_master_rtl:all`이다. 그 logical presence는 required다. 물리 이름과 logical 이름은 같다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `clk_i` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:clk` | `clk` |
+| `clk_i` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:hclk0` | `cpu_00_hclk` |
 | `rst_ni` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_hw` |
 | `instr_req_o` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:read` | `req` |
 | `instr_addr_o` | `aignacio:if_wire:ri5cy_mem:1.0` / `aignacio:if_wire:ri5cy_mem_master:read` | `addr` |
@@ -101,7 +101,7 @@ flat component. VLNV `aignacio:ip:riscv_core:1.0`. `platform` `ri5cy_ahb_wrapper
 | `apu_master_result_i` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_result_i` |
 | `apu_master_flags_i` | `aignacio:if_apu:apu_master:1.0` / `aignacio:if_apu:apu_master_rtl:all` | `apu_master_flags_i` |
 
-인터페이스 이름은 `clk`, `rst`, `instr`, `data`, `apu`다. `rst_ni`는 active-low다. polarity는 리셋 인터페이스 description에 적는다. `asicland:if_clock:wire_1ch:clk`에서 `clk_en`은 illegal이다. `clock_en_i`는 ad-hoc다.
+인터페이스 이름은 `clk`, `rst`, `instr`, `data`, `apu`다. `rst_ni`는 active-low다. polarity는 리셋 인터페이스 description에 적는다. `asicland:if_clock:cpu:hclk0`에는 enable logical이 없다. `clock_en_i`는 ad-hoc다.
 
 ad-hoc: `clock_en_i`, `test_en_i`, `fregfile_disable_i`, `boot_addr_i`, `core_id_i`, `cluster_id_i`, `irq_i`, `irq_id_i`, `irq_ack_o`, `irq_id_o`, `irq_sec_i`, `sec_lvl_o`, `debug_req_i`, `fetch_enable_i`, `core_busy_o`, `ext_perf_counters_i`.
 

@@ -26,15 +26,15 @@
 			<ipxact:slave/>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>wire_sw</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
+			<ipxact:name>system_00_sys_reset</ipxact:name>
+			<ipxact:busType vendor="asicland" library="if_reset_sw" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="wire" version="sw"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset_sw" name="system" version="sys_reset0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>reset_sw</ipxact:name>
+								<ipxact:name>system_00_sys_reset</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>o_reset_sw</ipxact:name>
@@ -43,7 +43,7 @@
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
-			<ipxact:slave/>
+			<ipxact:master/>
 		</ipxact:busInterface>
 	</ipxact:busInterfaces>
 	<ipxact:model>
@@ -91,7 +91,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>Passes the ext_reset slave through to a wire sw slave. o_reset_sw is assigned from i_ext_reset.</ipxact:description>
+	<ipxact:description>Passes the ext_reset slave through to asicland:if_reset_sw:system:sys_reset0 master. o_reset_sw is assigned from i_ext_reset.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:kts_attributes>

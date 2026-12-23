@@ -19,8 +19,6 @@
 					<kactus2:adHocVisible portName="debug_req_i" x="110" y="30"/>
 					<kactus2:adHocVisible portName="fetch_enable_i" x="110" y="30"/>
 					<kactus2:adHocVisible portName="irq_ack_o" x="110" y="40"/>
-					<kactus2:adHocVisible portName="irq_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="irq_id_i" x="110" y="30"/>
 					<kactus2:adHocVisible portName="irq_id_o" x="110" y="40"/>
 					<kactus2:adHocVisible portName="irq_sec_i" x="110" y="30"/>
 					<kactus2:adHocVisible portName="sec_lvl_o" x="110" y="40"/>
@@ -102,16 +100,6 @@
 			<ipxact:hierInterface busRef="apu"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>ahb_data_filter_hsel_o_to_ahb_data</ipxact:name>
-			<ipxact:activeInterface componentRef="ahb_data_filter" busRef="hsel_o"/>
-			<ipxact:hierInterface busRef="ahb_data"/>
-		</ipxact:interconnection>
-		<ipxact:interconnection>
-			<ipxact:name>ahb_instr_filter_hsel_o_to_ahb_instr</ipxact:name>
-			<ipxact:activeInterface componentRef="ahb_instr_filter" busRef="hsel_o"/>
-			<ipxact:hierInterface busRef="ahb_instr"/>
-		</ipxact:interconnection>
-		<ipxact:interconnection>
 			<ipxact:name>instr_ahb_clk_to_clk</ipxact:name>
 			<ipxact:activeInterface componentRef="instr_ahb" busRef="clk"/>
 			<ipxact:hierInterface busRef="clk"/>
@@ -140,6 +128,11 @@
 			<ipxact:name>riscv_core_i_clk_to_clk</ipxact:name>
 			<ipxact:activeInterface componentRef="riscv_core_i" busRef="clk"/>
 			<ipxact:hierInterface busRef="clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>cpu_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_core_i" busRef="irq"/>
+			<ipxact:hierInterface busRef="irq"/>
 		</ipxact:interconnection>
 	</ipxact:interconnections>
 	<ipxact:adHocConnections>
@@ -204,20 +197,6 @@
 			<ipxact:portReferences>
 				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="debug_req_i"/>
 				<ipxact:externalPortReference portRef="debug_req_i"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>irq_i</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_i"/>
-				<ipxact:externalPortReference portRef="irq_i"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>irq_id_i</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="riscv_core_i" portRef="irq_id_i"/>
-				<ipxact:externalPortReference portRef="irq_id_i"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
@@ -325,14 +304,6 @@
 				<kactus2:position x="210" y="340"/>
 				<kactus2:position x="540" y="240"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="irq_i" kactus2:offPage="true">
-				<kactus2:position x="210" y="270"/>
-				<kactus2:position x="540" y="180"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="irq_id_i" kactus2:offPage="true">
-				<kactus2:position x="210" y="220"/>
-				<kactus2:position x="540" y="160"/>
-			</kactus2:route>
 			<kactus2:route kactus2:connRef="irq_sec_i" kactus2:offPage="true">
 				<kactus2:position x="210" y="180"/>
 				<kactus2:position x="540" y="120"/>
@@ -361,14 +332,6 @@
 				<kactus2:position x="1180" y="340"/>
 				<kactus2:position x="580" y="100"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="ahb_data_filter_hsel_o_to_ahb_data" kactus2:offPage="true">
-				<kactus2:position x="860" y="130"/>
-				<kactus2:position x="90" y="70"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="ahb_instr_filter_hsel_o_to_ahb_instr" kactus2:offPage="true">
-				<kactus2:position x="860" y="250"/>
-				<kactus2:position x="90" y="110"/>
-			</kactus2:route>
 			<kactus2:route kactus2:connRef="instr_ahb_clk_to_clk" kactus2:offPage="true">
 				<kactus2:position x="1180" y="100"/>
 				<kactus2:position x="90" y="460"/>
@@ -393,6 +356,10 @@
 				<kactus2:position x="540" y="360"/>
 				<kactus2:position x="90" y="460"/>
 			</kactus2:route>
+			<kactus2:route kactus2:connRef="cpu_irq" kactus2:offPage="true">
+				<kactus2:position x="540" y="420"/>
+				<kactus2:position x="90" y="210"/>
+			</kactus2:route>
 		</kactus2:routes>
 		<kactus2:adHocVisibilities>
 			<kactus2:adHocVisible portName="boot_addr_i" x="180" y="620"/>
@@ -403,8 +370,6 @@
 			<kactus2:adHocVisible portName="debug_req_i" x="180" y="340"/>
 			<kactus2:adHocVisible portName="fetch_enable_i" x="180" y="470"/>
 			<kactus2:adHocVisible portName="irq_ack_o" x="180" y="80"/>
-			<kactus2:adHocVisible portName="irq_i" x="180" y="270"/>
-			<kactus2:adHocVisible portName="irq_id_i" x="180" y="220"/>
 			<kactus2:adHocVisible portName="irq_id_o" x="180" y="130"/>
 			<kactus2:adHocVisible portName="irq_sec_i" x="180" y="180"/>
 			<kactus2:adHocVisible portName="sec_lvl_o" x="180" y="380"/>
@@ -432,6 +397,11 @@
 		<kactus2:interfaceGraphics>
 			<kactus2:name>apu</kactus2:name>
 			<kactus2:position x="60" y="160"/>
+			<kactus2:direction x="1" y="0"/>
+		</kactus2:interfaceGraphics>
+		<kactus2:interfaceGraphics>
+			<kactus2:name>irq</kactus2:name>
+			<kactus2:position x="60" y="210"/>
 			<kactus2:direction x="1" y="0"/>
 		</kactus2:interfaceGraphics>
 	</ipxact:vendorExtensions>

@@ -115,6 +115,8 @@ int main(void) {
 
     *(address_rst) = (uint32_t )&_start;
 
+    printf("\n\rCheck Printf ...  OK\n\r");
+
     // To calculate uart speed,
     // consider the following:
     // baud_rate = periph_clk / 2^(parameter)

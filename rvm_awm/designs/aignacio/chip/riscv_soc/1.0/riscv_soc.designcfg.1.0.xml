@@ -77,6 +77,14 @@
 		<ipxact:instanceName>rst_ctrl</ipxact:instanceName>
 		<ipxact:view viewRef="rtl"/>
 	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>u_irq_encoder</ipxact:instanceName>
+		<ipxact:view viewRef="rtl"/>
+	</ipxact:viewConfiguration>
+	<ipxact:viewConfiguration>
+		<ipxact:instanceName>u_periph_clk_mux</ipxact:instanceName>
+		<ipxact:view viewRef="rtl"/>
+	</ipxact:viewConfiguration>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 	</ipxact:vendorExtensions>

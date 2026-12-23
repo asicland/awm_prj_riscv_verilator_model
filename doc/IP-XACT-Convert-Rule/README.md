@@ -14,6 +14,7 @@
 | [09-hierarchy.md](09-hierarchy.md) | `rvm_design`을 system, chip, platform, subplat0, subplat1, flat으로 분류 |
 | [04-bus-catalog.md](04-bus-catalog.md) | 이 SoC가 새로 만드는 busDef / absDef와 logical port |
 | [08-asicland-if-bus.md](08-asicland-if-bus.md) | 이미 있는 `asicland:if_*` 공통 버스. interconnection은 이 VLNV를 쓴다 |
+| [clock/clock-flow.md](clock/clock-flow.md) | `riscv_soc` 클럭의 RTL 흐름과 IP-XACT interconnection `core_clk` |
 | [05-component-catalog.md](05-component-catalog.md) | leaf component, RTL 파일, 버스 인터페이스 |
 | [06-design-connections.md](06-design-connections.md) | `riscv_soc` design의 인스턴스와 연결 |
 | [07-one-shot-generation.md](07-one-shot-generation.md) | 한 번에 생성하는 순서와 끝난 뒤 검사 |

@@ -45,8 +45,8 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 | 포트 | 방향 | 폭 | 버스 | logical |
 |---|---|---|---|---|
-| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `clk` |
-| `periph_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `clk` |
+| `core_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | CPU·AHB·SRAM·bridge·mux·event·rst_ctrl·rstgen 클럭 logical |
+| `periph_clk` | in | 1 | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:peri_clk` | `uart_00_pclk`, `gpio_00_pclk`, `timer_00_pclk` |
 | `reset_n` | in | 1 | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_hw` |
 | `rx_i` | in | 1 | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` |
 | `tx_o` | out | 1 | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `bit0` |
@@ -60,15 +60,15 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 | 인터페이스 | role | busDef / absDef | 물리 포트 | logical |
 |---|---|---|---|---|
-| `core_clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `core_clk` | `clk` |
-| `periph_clk` | slave | `asicland:if_clock:clock:1.0` / `asicland:if_clock:wire_1ch:1.0` | `periph_clk` | `clk` |
+| `core_clk` | slave | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:core_clk` | `core_clk` | required logical 7개 |
+| `periph_clk` | slave | `asicland:if_clock:clock:1.0` / `aignacio:riscv_soc:riscv_soc:peri_clk` | `periph_clk` | `uart_00_pclk`, `gpio_00_pclk`, `timer_00_pclk` |
 | `reset_n` | slave | `asicland:if_reset:reset:1.0` / `asicland:if_reset:wire:hw` | `reset_n` | `reset_hw` |
 | `serial_rx` | slave | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `rx_i` | `bit0` |
 | `serial_tx` | master | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `tx_o` | `bit0` |
 | `jtag_in` | slave | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit32:1.0` | `jtag_tck`, `jtag_tms`, `jtag_tdi`, `jtag_trstn` | `bit0`–`bit3` |
 | `jtag_tdo` | master | `asicland:if_wire:wire_mosi:1.0` / `asicland:if_wire:wire_mosi_bit1:1.0` | `jtag_tdo` | `bit0` |
 
-`core_clk`와 `periph_clk`는 absDef가 같고 인터페이스가 둘이다. `wire_1ch`의 `clk`는 master 출력, slave 입력이다. `clk_en`도 required지만 핀이 없으므로 두 portMap 모두에서 뺀다. 기본 구성 `USE_SAME_CLOCK_CORE_PERIPH=1`에서는 내부 클록이 `core_clk`에만 연결되고 `periph_clk` 포트는 남는다.
+`core_clk`는 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, `periph_clk`는 absDef `aignacio:riscv_soc:riscv_soc:peri_clk`다. 각 absDef의 required logical은 해당 물리 핀에 portMap한다. 클럭 logical은 master 출력, slave 입력이다. IP-XACT design에서는 gpio·uart·timer 클록이 hier `periph_clk`에 연결된다. RTL 기본값 `USE_SAME_CLOCK_CORE_PERIPH=1`이면 APB 클록 mux는 여전히 `core_clk`를 고른다.
 
 `reset_hw`는 master 출력, slave 입력이다. `reset_n`은 active-low이고 polarity는 description에 적는다. `wire:hw`에는 `reset_sw`가 없다.
 
@@ -82,7 +82,7 @@ view 이름은 `hierarchy`다. designRef는 위 design이다. leaf용 fileSet은
 
 ## 인스턴스별 연결
 
-hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=1`이면 내부 클록은 interconnection `core_clk`이고 hier는 `core_clk`다. hier `periph_clk`에는 activeInterface가 없다. 그 파라미터가 0일 때 RTL은 APB 쪽 클록만 `periph_clk`로 바꾼다.
+hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. interconnection `core_clk`는 hier `core_clk`와 CPU·AHB·SRAM·bridge·mux·event·rst_ctrl·rstgen 클록을 묶는다. interconnection `periph_clk`는 hier `periph_clk`와 `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`를 묶는다. RTL 파라미터 `USE_SAME_CLOCK_CORE_PERIPH`가 0일 때 RTL은 APB 쪽 클록만 `periph_clk`로 바꾼다.
 
 리셋 interconnection `reset_n`의 hier는 `reset_n`이다. `i_rstgen_main.rst`와 `riscv_cpu.rst`는 이 interconnection에 없다.
 
@@ -169,8 +169,8 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `mem` | `i_dm_top.sb`. interconnection `sb` |
-| 버스 | `ahb` | `ahb_interconnect.mst2`. interconnection `ahb_m2`. absDef `aignacio:if_ahb:ahb3lite_rtl:intr_ahb`. `HSEL`은 이 absDef에 없다 |
-| 버스 | `hsel` | RTL의 `hsel_o`는 `ahb_interconnect.mst2`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite_rtl:hsel`. design interconnection `ahb_m2`에는 이 인터페이스가 없다 |
+| 버스 | `ahb` | `ahb_interconnect.mst2`. interconnection `ahb_m2`. absDef `asicland:if_ahb:ahb3lite:a0`. `HSEL` portMap은 이 인터페이스에 없다 |
+| 버스 | `hsel` | `ahb_interconnect.mst2`. interconnection `ahb_m2`. RTL의 `hsel_o`는 `ahb_interconnect.mst2`의 `HSEL`. absDef `asicland:if_ahb:ahb3lite:HSEL0` |
 
 ### `ahb_slave_debug_unit`
 
@@ -193,7 +193,7 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `mst0` | `riscv_cpu.ahb_instr`. interconnection `ahb_m0` |
 | 버스 | `mst1` | `riscv_cpu.ahb_data`. interconnection `ahb_m1` |
-| 버스 | `mst2` | `debug_unit_ahb_master.ahb`. interconnection `ahb_m2` |
+| 버스 | `mst2` | `debug_unit_ahb_master.ahb`, `debug_unit_ahb_master.hsel`. interconnection `ahb_m2` |
 | 버스 | `slv0` | `ahb_riscv_rom.ahb`. interconnection `ahb_s0` |
 | 버스 | `slv1` | `ahb_slave_debug_unit.ahb`. interconnection `ahb_s1` |
 | 버스 | `slv2` | `printf_verilator.ahb`. interconnection `ahb_s2` |
@@ -267,30 +267,22 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n`. 물리 포트 `HRESETn` |
 | 버스 | `rst_apb` | 같은 interconnection `reset_n`. 물리 포트 `PRESETn` |
 | 버스 | `ahb` | `ahb_interconnect.slv5`. interconnection `ahb_s5`. 베이스 `32'h40000000`, 마스크 `32'hFFF00000` |
-| 버스 | `decode` | `apb_bus.mst`. interconnection `apb_decode_mst`. absDef `asicland:if_apb:apb4_rtl:dec_r_0`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
-| ad-hoc | `PADDR` | `apb_bus.MST_PADDR`. ad-hoc `apb_decode_mst_paddr` |
-| ad-hoc | `PENABLE` | `gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PENABLE` |
-| 버스 | `penable` | `rst_ctrl.penable`. interconnection `apb_penable_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:penable` |
-| ad-hoc | `PWRITE` | `gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PWRITE` |
-| 버스 | `pwrite` | `rst_ctrl.pwrite`. interconnection `apb_pwrite_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:pwrite` |
-| ad-hoc | `PWDATA` | `gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PWDATA` |
-| 버스 | `pwdata` | `rst_ctrl.pwdata`. interconnection `apb_pwdata_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:pwdata` |
-| ad-hoc | `PADDR[15:0]` | `gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PADDR` |
-| 버스 | `paddr` | `rst_ctrl.paddr`. interconnection `apb_paddr_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:paddr`. partSelect는 없다. RTL은 하위 16비트다 |
+| 버스 | `if_apb_w` | `apb_bus.paddr`, `gpio.if_apb_w`, `apb_uart.if_apb_w`, `apb_timer.if_apb_w`, `apb_event_unit.if_apb_w`, `rst_ctrl.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. logical은 `apb3_00_PWRITE`, `apb3_00_PWDATA`, `apb3_00_PENABLE`, `apb3_00_PADDR` |
+| 버스 | `if_apb_r` | `apb_bus.if_apb_r`. interconnection `apb_mst_if_apb_r`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_r`. logical은 `apb3_00_PSEL`, `apb3_00_PRDATA`, `apb3_00_PREADY`, `apb3_00_PSLVERR` |
 | ad-hoc | `PPROT` | 슬레이브에 연결하지 않는다 |
 | ad-hoc | `PSTRB` | 슬레이브에 연결하지 않는다 |
 
 ### `apb_bus`
 
-`aignacio:ip:apb_mux:1.0`. `PENABLE`, `PWRITE`, `PWDATA` 포트는 없다. `mst`는 `asicland:if_apb:apb4_rtl:dec_r_0`이다. `slv`는 `asicland:if_apb:apb4_rtl:dec_r` master 하나다. logical `n`은 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n`이다. `PADDR`는 이 absDef에 없다. `n=0`은 `gpio.decode`, `n=1`은 `apb_uart.decode`, `n=2`는 `apb_timer.decode`, `n=3`은 `apb_event_unit.decode`, `n=4`는 `rst_ctrl.decode`다. `MST_PADDR`, `slv_addr`, `slv_mask`는 ad-hoc이다.
+`aignacio:ip:apb_mux:1.0`. `PENABLE`, `PWRITE`, `PWDATA` 포트는 없다. slave `if_apb_r`는 `MST_PSEL`/`MST_PRDATA`/`MST_PREADY`/`MST_PSLVERR`다. `paddr`는 `MST_PADDR`이고 absDef는 `asicland:if_apb:apb3:PADDR0`다. master는 `slv0_if_apb_r`부터 `slv4_if_apb_r`다. logical은 `apb3_00_*`다. `n=0`은 `gpio`, `n=1`은 `apb_uart`, `n=2`는 `apb_timer`, `n=3`은 `apb_event_unit`, `n=4`는 `rst_ctrl`다. `slv_addr`, `slv_mask`는 ad-hoc이다.
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
 | 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
-| 버스 | `mst` | `ahb_to_apb.decode`. interconnection `apb_decode_mst`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
-| ad-hoc | `MST_PADDR` | `ahb_to_apb.PADDR`. ad-hoc `apb_decode_mst_paddr` |
-| 버스 | `slv` | absDef `asicland:if_apb:apb4_rtl:dec_r`. logical `0`은 `gpio.decode`, `1`은 `apb_uart.decode`, `2`는 `apb_timer.decode`, `3`은 `apb_event_unit.decode`, `4`는 `rst_ctrl.decode`. 각 번호의 logical은 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n` |
+| 버스 | `if_apb_r` | `ahb_to_apb.if_apb_r`. interconnection `apb_mst_if_apb_r`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_r` |
+| 버스 | `paddr` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `asicland:if_apb:apb3:PADDR0`. logical은 `apb3_00_PADDR` |
+| 버스 | `slv0_if_apb_r` … `slv4_if_apb_r` | `n=0` `gpio`, `n=1` `apb_uart`, `n=2` `apb_timer`, `n=3` `apb_event_unit`, `n=4` `rst_ctrl`의 `if_apb_r`. interconnection `apb_slv0_gpio_if_apb_r` 등. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
 | ad-hoc | `slv_addr[0]` | `32'h40000000`. ad-hoc `apb_slv_addr_0` |
 | ad-hoc | `slv_mask[0]` | `32'hFFFF0000`. ad-hoc `apb_slv_mask_0` |
 | ad-hoc | `slv_addr[1]` | `32'h40010000`. ad-hoc `apb_slv_addr_1` |
@@ -308,18 +300,15 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
+| 버스 | `clk` | hier `periph_clk`. interconnection `periph_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
-| 버스 | `decode` | `apb_bus.slv`의 logical `0`. absDef `asicland:if_apb:apb4_rtl:dec_r_0`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
-| ad-hoc | `PADDR` | `ahb_to_apb.PADDR[15:0]`. ad-hoc `apb_paddr_gpio` |
-| ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_gpio` |
-| ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_gpio` |
-| ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_gpio` |
+| 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 16 |
+| 버스 | `if_apb_r` | `apb_bus.slv0_if_apb_r`. interconnection `apb_slv0_gpio_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
 | ad-hoc | `gpio_out[11:0]` | hier `gpio_out`. ad-hoc `gpio_out`. IP 포트는 32비트 |
 | ad-hoc | `gpio_in[31:28]` | hier `gpio_in`. ad-hoc `gpio_in_high` |
 | ad-hoc | `gpio_in[27:0]` | 상수 0. ad-hoc `gpio_in_low` |
 | ad-hoc | `dft_cg_enable_i` | 상수 0. ad-hoc `gpio_dft` |
-| 버스 | `irq` | glue. `interrupt`는 `apb_event_unit.irq_i[24]`와 `event_i[24]` |
+| 버스 | `irq` | `apb_event_unit.if_irq` (`gpio_00` -> `irq_i[24]`). interconnection `gpio_irq_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:gpio:a0` |
 | ad-hoc | `gpio_in_sync` | 연결 없음 |
 | ad-hoc | `gpio_dir` | 연결 없음 |
 | ad-hoc | `gpio_padcfg` | 연결 없음 |
@@ -330,16 +319,13 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
+| 버스 | `clk` | hier `periph_clk`. interconnection `periph_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | 버스 | `rx` | hier `serial_rx`. interconnection `serial_rx` |
 | 버스 | `tx` | hier `serial_tx`. interconnection `serial_tx` |
-| 버스 | `decode` | `apb_bus.slv`의 logical `1`. absDef `asicland:if_apb:apb4_rtl:dec_r_1`. logical은 `PSEL_1`, `PRDATA_1`, `PREADY_1`, `PSLVERR_1` |
-| ad-hoc | `PADDR` | `ahb_to_apb.PADDR[15:0]`. ad-hoc `apb_paddr_apb_uart` |
-| ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_apb_uart` |
-| ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_apb_uart` |
-| ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_apb_uart` |
-| 버스 | `irq` | glue. `event_o`는 `apb_event_unit.irq_i[23]`와 `event_i[23]` |
+| 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 16 |
+| 버스 | `if_apb_r` | `apb_bus.slv1_if_apb_r`. interconnection `apb_slv1_apb_uart_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
+| 버스 | `irq` | `apb_event_unit.if_irq` (`uart_00` -> `irq_i[23]`). interconnection `apb_uart_irq_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:uart:a0` |
 
 ### `apb_timer`
 
@@ -347,14 +333,12 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 
 | 종류 | 이름 | 연결 |
 |---|---|---|
-| 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
+| 버스 | `clk` | hier `periph_clk`. interconnection `periph_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
-| 버스 | `decode` | `apb_bus.slv`의 logical `2`. absDef `asicland:if_apb:apb4_rtl:dec_r`. logical은 `PSEL_2`, `PRDATA_2`, `PREADY_2`, `PSLVERR_2` |
-| ad-hoc | `PADDR` | `ahb_to_apb.PADDR[15:0]`. ad-hoc `apb_paddr_apb_timer` |
-| ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_apb_timer` |
-| ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_apb_timer` |
-| ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_apb_timer` |
-| 버스 | `irq` | glue. `irq_o[3:0]`는 `apb_event_unit.irq_i[28:25]`와 `event_i[28:25]` |
+| 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 16 |
+| 버스 | `if_apb_r` | `apb_bus.slv2_if_apb_r`. interconnection `apb_slv2_apb_timer_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
+| 버스 | `irq0` | `apb_event_unit.if_irq` (`timer_00_overflow`, `timer_00_output_compare` -> `irq_i[26:25]`). interconnection `apb_timer_irq0_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:timer:a0` |
+| 버스 | `irq1` | `apb_event_unit.if_irq` (`timer_01_overflow`, `timer_01_output_compare` -> `irq_i[28:27]`). interconnection `apb_timer_irq1_to_apb_event_unit_if_irq`. `absDef asicland:if_irq:timer:a1` |
 
 ### `apb_event_unit`
 
@@ -365,13 +349,13 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 | 버스 | `clk` | hier `core_clk`. interconnection `core_clk`. 물리 포트 `HCLK` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
 | ad-hoc | `clk_i` | hier `core_clk` |
-| 버스 | `decode` | `apb_bus.slv`의 logical `3`. absDef `asicland:if_apb:apb4_rtl:dec_r`. logical은 `PSEL_3`, `PRDATA_3`, `PREADY_3`, `PSLVERR_3` |
-| ad-hoc | `PADDR` | `ahb_to_apb.PADDR[15:0]`. ad-hoc `apb_paddr_apb_event_unit` |
-| ad-hoc | `PENABLE` | `ahb_to_apb.PENABLE`. ad-hoc `apb_penable_apb_event_unit` |
-| ad-hoc | `PWRITE` | `ahb_to_apb.PWRITE`. ad-hoc `apb_pwrite_apb_event_unit` |
-| ad-hoc | `PWDATA` | `ahb_to_apb.PWDATA`. ad-hoc `apb_pwdata_apb_event_unit` |
-| 버스 | `irq_in` | glue. `{3'b0, timer_irq[3:0], gpio interrupt, uart event_o, 23'b0}` |
-| ad-hoc | `event_i` | `irq_in`과 같은 32비트 |
+| 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 16 |
+| 버스 | `if_apb_r` | `apb_bus.slv3_if_apb_r`. interconnection `apb_slv3_apb_event_unit_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
+| 버스 | `if_irq` | `apb_uart.irq`, `gpio.irq`, `apb_timer.irq0`, `apb_timer.irq1` 연결 (`irq_i[28:23]`). `absDef aignacio:riscv_soc:apb_event_unit:if_irq` |
+| ad-hoc | `irq_i[22:0]` | 상수 0. ad-hoc `apb_event_unit_irq_i_low` |
+| ad-hoc | `irq_i[31:29]` | 상수 0. ad-hoc `apb_event_unit_irq_i_high` |
+| 버스 | `irq_in` | legacy 미연결 (`absDef asicland:if_event:absdef_ip0:1.0`) |
+| ad-hoc | `event_i` | glue. `irq_i`와 같은 32비트 식 |
 | 버스 | `irq_out` | glue. `irq_o`는 `irq_signals`. CPU `irq_i`는 그 OR이고 `irq_id_i`는 최상위 1의 번호 |
 | ad-hoc | `fetch_enable_i` | hier `fetch_enable_i`. ad-hoc `fetch_enable` |
 | ad-hoc | `core_busy_i` | `riscv_cpu.core_busy_o`. ad-hoc `core_busy` |
@@ -386,9 +370,6 @@ hier는 `aignacio:chip:riscv_soc:1.0`의 경계다. `USE_SAME_CLOCK_CORE_PERIPH=
 |---|---|---|
 | 버스 | `clk` | hier `core_clk`. interconnection `core_clk` |
 | 버스 | `rst` | hier `reset_n`. interconnection `reset_n` |
-| 버스 | `decode` | `apb_bus.slv`의 logical `4`. absDef `asicland:if_apb:apb4_rtl:dec_r_4`. logical은 `PSEL_4`, `PRDATA_4`, `PREADY_4`, `PSLVERR_4` |
-| 버스 | `paddr` | `ahb_to_apb.paddr`. interconnection `apb_paddr_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:paddr`. RTL은 하위 16비트 |
-| 버스 | `penable` | `ahb_to_apb.penable`. interconnection `apb_penable_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:penable` |
-| 버스 | `pwrite` | `ahb_to_apb.pwrite`. interconnection `apb_pwrite_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:pwrite` |
-| 버스 | `pwdata` | `ahb_to_apb.pwdata`. interconnection `apb_pwdata_rst_ctrl`. absDef `asicland:if_apb:apb4_rtl:pwdata` |
+| 버스 | `if_apb_w` | `ahb_to_apb.if_apb_w`. interconnection `apb_if_apb_w`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. `PADDR` 물리 폭은 32 |
+| 버스 | `if_apb_r` | `apb_bus.slv4_if_apb_r`. interconnection `apb_slv4_rst_ctrl_if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
 | ad-hoc | `rst_addr_o` | `riscv_cpu.boot_addr_i`. ad-hoc `boot_addr` |

@@ -10,11 +10,18 @@
 			<ipxact:componentRef vendor="aignacio" library="platform" name="ri5cy_ahb_wrapper" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{d3b3a66c-578d-48de-8cca-51a83b6d793d}</kactus2:uuid>
+				<kactus2:portPositions>
+					<kactus2:portPosition busRef="ahb_instr" x="110" y="120"/>
+					<kactus2:portPosition busRef="apu" x="110" y="160"/>
+					<kactus2:portPosition busRef="clk" x="110" y="40"/>
+				</kactus2:portPositions>
 				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="boot_addr_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="core_busy_o" x="110" y="40"/>
-					<kactus2:adHocVisible portName="debug_req_i" x="110" y="30"/>
-					<kactus2:adHocVisible portName="fetch_enable_i" x="110" y="30"/>
+					<kactus2:adHocVisible portName="apu_master_flags_i" x="110" y="200"/>
+					<kactus2:adHocVisible portName="apu_master_valid_i" x="110" y="180"/>
+					<kactus2:adHocVisible portName="boot_addr_i" x="110" y="220"/>
+					<kactus2:adHocVisible portName="core_busy_o" x="110" y="290"/>
+					<kactus2:adHocVisible portName="debug_req_i" x="110" y="240"/>
+					<kactus2:adHocVisible portName="fetch_enable_i" x="110" y="260"/>
 				</kactus2:adHocVisibilities>
 				<kactus2:position x="600" y="60"/>
 			</ipxact:vendorExtensions>
@@ -24,7 +31,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="dmi_jtag" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{40a1f596-caeb-4d3f-b6f1-16285c1d9819}</kactus2:uuid>
-				<kactus2:position x="280" y="1190"/>
+				<kactus2:position x="280" y="1130"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -35,7 +42,7 @@
 				<kactus2:adHocVisibilities>
 					<kactus2:adHocVisible portName="debug_req_o" x="110" y="40"/>
 				</kactus2:adHocVisibilities>
-				<kactus2:position x="280" y="650"/>
+				<kactus2:position x="280" y="590"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -43,7 +50,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="rstgen" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{2fade72d-dc92-4028-83ac-e0861b79ba8b}</kactus2:uuid>
-				<kactus2:position x="280" y="1070"/>
+				<kactus2:position x="280" y="1010"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -51,7 +58,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ri5cy_to_ahb" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{475e98b9-7543-4478-abdf-2c393320a819}</kactus2:uuid>
-				<kactus2:position x="280" y="920"/>
+				<kactus2:position x="280" y="860"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -59,7 +66,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ahb_to_ri5cy" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{0b086214-c942-4009-9629-7310f8274017}</kactus2:uuid>
-				<kactus2:position x="280" y="800"/>
+				<kactus2:position x="280" y="740"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -67,7 +74,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ahb3lite_interconnect" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{76ed9777-302b-472b-bb93-b6ff8b062792}</kactus2:uuid>
-				<kactus2:position x="600" y="360"/>
+				<kactus2:position x="600" y="400"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -75,7 +82,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ahb_ri5cy_rom" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{a8dfddfe-c367-41af-bb49-de7eada550c0}</kactus2:uuid>
-				<kactus2:position x="280" y="530"/>
+				<kactus2:position x="280" y="470"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -83,7 +90,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ahb_dummy" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{3295a350-1593-4ec3-859c-b8c8913aec91}</kactus2:uuid>
-				<kactus2:position x="280" y="410"/>
+				<kactus2:position x="280" y="350"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -96,7 +103,7 @@
 			</ipxact:componentRef>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{5ddbf2d0-4efa-4b3b-b9ad-781876eb3171}</kactus2:uuid>
-				<kactus2:position x="920" y="260"/>
+				<kactus2:position x="920" y="60"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -109,7 +116,7 @@
 			</ipxact:componentRef>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{19d89aa4-d24b-40a3-a83d-42c3acbdaa29}</kactus2:uuid>
-				<kactus2:position x="280" y="290"/>
+				<kactus2:position x="280" y="230"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -117,12 +124,11 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="ahb3lite_apb_bridge" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{4228fb0d-46cd-40c2-bc4a-11ad30f8681a}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="PADDR" x="110" y="40"/>
-					<kactus2:adHocVisible portName="PENABLE" x="110" y="40"/>
-					<kactus2:adHocVisible portName="PWDATA" x="110" y="40"/>
-					<kactus2:adHocVisible portName="PWRITE" x="110" y="40"/>
-				</kactus2:adHocVisibilities>
+				<kactus2:portPositions>
+					<kactus2:portPosition busRef="ahb" x="-110" y="120"/>
+					<kactus2:portPosition busRef="if_apb_r" x="110" y="100"/>
+					<kactus2:portPosition busRef="if_apb_w" x="110" y="120"/>
+				</kactus2:portPositions>
 				<kactus2:position x="280" y="60"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
@@ -131,10 +137,7 @@
 			<ipxact:componentRef vendor="aignacio" library="ip" name="apb_mux" version="1.0"/>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{416d49cf-cf67-4257-86c8-58782b64a229}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="MST_PADDR" x="110" y="30"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="600" y="630"/>
+				<kactus2:position x="600" y="670"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -143,10 +146,6 @@
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{a205516c-b0d4-4c8d-ad6d-249c7f9dd7fd}</kactus2:uuid>
 				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="PADDR" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PENABLE" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWDATA" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWRITE" x="110" y="30"/>
 					<kactus2:adHocVisible portName="gpio_in" x="110" y="30"/>
 					<kactus2:adHocVisible portName="gpio_out" x="110" y="40"/>
 				</kactus2:adHocVisibilities>
@@ -162,13 +161,7 @@
 			</ipxact:componentRef>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{d5f5b3e6-255c-476c-8d5e-30e5701526be}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="PADDR" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PENABLE" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWDATA" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWRITE" x="110" y="30"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="1240" y="310"/>
+				<kactus2:position x="1240" y="230"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -180,13 +173,12 @@
 			</ipxact:componentRef>
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{edfe78ae-a4ba-4e8e-9df3-8bf9c2a10e1a}</kactus2:uuid>
-				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="PADDR" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PENABLE" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWDATA" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWRITE" x="110" y="30"/>
-				</kactus2:adHocVisibilities>
-				<kactus2:position x="920" y="60"/>
+				<kactus2:portPositions>
+					<kactus2:portPosition busRef="if_apb_w" x="110" y="70"/>
+					<kactus2:portPosition busRef="irq0" x="-110" y="140"/>
+					<kactus2:portPosition busRef="irq1" x="-110" y="110"/>
+				</kactus2:portPositions>
+				<kactus2:position x="1240" y="410"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -199,14 +191,10 @@
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{4a9cdffc-21ec-4331-ad73-71d12c653261}</kactus2:uuid>
 				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="PADDR" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PENABLE" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWDATA" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWRITE" x="110" y="30"/>
 					<kactus2:adHocVisible portName="core_busy_i" x="110" y="30"/>
 					<kactus2:adHocVisible portName="fetch_enable_i" x="110" y="30"/>
 				</kactus2:adHocVisibilities>
-				<kactus2:position x="1240" y="530"/>
+				<kactus2:position x="920" y="310"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 		<ipxact:componentInstance>
@@ -220,13 +208,29 @@
 			<ipxact:vendorExtensions>
 				<kactus2:uuid>{2d618b17-61c5-4e8c-9f63-21d702426504}</kactus2:uuid>
 				<kactus2:adHocVisibilities>
-					<kactus2:adHocVisible portName="PADDR" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PENABLE" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWDATA" x="110" y="30"/>
-					<kactus2:adHocVisible portName="PWRITE" x="110" y="30"/>
 					<kactus2:adHocVisible portName="rst_addr_o" x="110" y="40"/>
 				</kactus2:adHocVisibilities>
-				<kactus2:position x="920" y="380"/>
+				<kactus2:position x="920" y="180"/>
+			</ipxact:vendorExtensions>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>u_irq_encoder</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="riscv_irq_encoder" version="1.0"/>
+			<ipxact:vendorExtensions>
+				<kactus2:uuid>{a4c3e891-7b2d-4e5a-9c1f-8d6a3b2e1f04}</kactus2:uuid>
+				<kactus2:position x="920" y="540"/>
+			</ipxact:vendorExtensions>
+		</ipxact:componentInstance>
+		<ipxact:componentInstance>
+			<ipxact:instanceName>u_periph_clk_mux</ipxact:instanceName>
+			<ipxact:componentRef vendor="aignacio" library="ip" name="periph_clk_mux" version="1.0">
+				<ipxact:configurableElementValues>
+					<ipxact:configurableElementValue referenceId="USE_SAME_CLOCK_CORE_PERIPH">USE_SAME_CLOCK_CORE_PERIPH</ipxact:configurableElementValue>
+				</ipxact:configurableElementValues>
+			</ipxact:componentRef>
+			<ipxact:vendorExtensions>
+				<kactus2:uuid>{b7d4f902-8c3e-4f6b-ad20-9e7b4c3f2015}</kactus2:uuid>
+				<kactus2:position x="920" y="680"/>
 			</ipxact:vendorExtensions>
 		</ipxact:componentInstance>
 	</ipxact:componentInstances>
@@ -247,15 +251,27 @@
 			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="clk"/>
 			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="clk_apb"/>
 			<ipxact:activeInterface componentRef="apb_bus" busRef="clk"/>
-			<ipxact:activeInterface componentRef="gpio" busRef="clk"/>
-			<ipxact:activeInterface componentRef="apb_uart" busRef="clk"/>
-			<ipxact:activeInterface componentRef="apb_timer" busRef="clk"/>
 			<ipxact:activeInterface componentRef="apb_event_unit" busRef="clk"/>
 			<ipxact:activeInterface componentRef="rst_ctrl" busRef="clk"/>
+			<ipxact:activeInterface componentRef="u_periph_clk_mux" busRef="core_clk"/>
 			<ipxact:hierInterface busRef="core_clk"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
+			<ipxact:name>periph_clk</ipxact:name>
+			<ipxact:activeInterface componentRef="u_periph_clk_mux" busRef="periph_clk"/>
+			<ipxact:hierInterface busRef="periph_clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>periph_clk_mux_out</ipxact:name>
+			<ipxact:activeInterface componentRef="u_periph_clk_mux" busRef="peri_clk_out"/>
+			<ipxact:activeInterface componentRef="gpio" busRef="clk"/>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="clk"/>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="clk"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
 			<ipxact:name>reset_n</ipxact:name>
+			<ipxact:activeInterface componentRef="riscv_cpu" busRef="rst"/>
+			<ipxact:activeInterface componentRef="i_rstgen_main" busRef="rst"/>
 			<ipxact:activeInterface componentRef="i_dmi_jtag" busRef="rst"/>
 			<ipxact:activeInterface componentRef="i_dm_top" busRef="rst"/>
 			<ipxact:activeInterface componentRef="debug_unit_ahb_master" busRef="rst"/>
@@ -288,6 +304,7 @@
 		<ipxact:interconnection>
 			<ipxact:name>ahb_m2</ipxact:name>
 			<ipxact:activeInterface componentRef="debug_unit_ahb_master" busRef="ahb"/>
+			<ipxact:activeInterface componentRef="debug_unit_ahb_master" busRef="hsel"/>
 			<ipxact:activeInterface componentRef="ahb_interconnect" busRef="mst2"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
@@ -321,18 +338,44 @@
 			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="ahb"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>apb_decode_mst</ipxact:name>
-			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="decode"/>
-			<ipxact:activeInterface componentRef="apb_bus" busRef="mst"/>
+			<ipxact:name>apb_if_apb_w</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="paddr"/>
+			<ipxact:activeInterface componentRef="gpio" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="rst_ctrl" busRef="if_apb_w"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>apb_decode_slv</ipxact:name>
-			<ipxact:activeInterface componentRef="apb_bus" busRef="slv"/>
-			<ipxact:activeInterface componentRef="gpio" busRef="decode"/>
-			<ipxact:activeInterface componentRef="apb_uart" busRef="decode"/>
-			<ipxact:activeInterface componentRef="apb_timer" busRef="decode"/>
-			<ipxact:activeInterface componentRef="apb_event_unit" busRef="decode"/>
-			<ipxact:activeInterface componentRef="rst_ctrl" busRef="decode"/>
+			<ipxact:name>apb_mst_if_apb_r</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_r"/>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="if_apb_r"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>apb_slv0_gpio_if_apb_r</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="slv0_if_apb_r"/>
+			<ipxact:activeInterface componentRef="gpio" busRef="if_apb_r"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>apb_slv1_apb_uart_if_apb_r</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="slv1_if_apb_r"/>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="if_apb_r"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>apb_slv2_apb_timer_if_apb_r</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="slv2_if_apb_r"/>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="if_apb_r"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>apb_slv3_apb_event_unit_if_apb_r</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="slv3_if_apb_r"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_apb_r"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>apb_slv4_rst_ctrl_if_apb_r</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_bus" busRef="slv4_if_apb_r"/>
+			<ipxact:activeInterface componentRef="rst_ctrl" busRef="if_apb_r"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
 			<ipxact:name>serial_rx</ipxact:name>
@@ -370,24 +413,59 @@
 			<ipxact:activeInterface componentRef="i_dm_top" busRef="sba"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>apb_bus_slv_to_rst_ctrl_decode</ipxact:name>
-			<ipxact:activeInterface componentRef="apb_bus" busRef="slv"/>
-			<ipxact:activeInterface componentRef="rst_ctrl" busRef="decode"/>
+			<ipxact:name>apb_uart_irq_to_apb_event_unit_if_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="irq"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_irq"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>apb_bus_slv_to_apb_event_unit_decode</ipxact:name>
-			<ipxact:activeInterface componentRef="apb_bus" busRef="slv"/>
-			<ipxact:activeInterface componentRef="apb_event_unit" busRef="decode"/>
+			<ipxact:name>gpio_irq_to_apb_event_unit_if_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="gpio" busRef="irq"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_irq"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>apb_bus_slv_to_apb_timer_decode</ipxact:name>
-			<ipxact:activeInterface componentRef="apb_bus" busRef="slv"/>
-			<ipxact:activeInterface componentRef="apb_timer" busRef="decode"/>
+			<ipxact:name>apb_timer_irq0_to_apb_event_unit_if_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="irq0"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_irq"/>
 		</ipxact:interconnection>
 		<ipxact:interconnection>
-			<ipxact:name>apb_bus_slv_to_apb_uart_decode</ipxact:name>
-			<ipxact:activeInterface componentRef="apb_bus" busRef="slv"/>
-			<ipxact:activeInterface componentRef="apb_uart" busRef="decode"/>
+			<ipxact:name>apb_timer_irq1_to_apb_event_unit_if_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="irq1"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_irq"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_to_apb_if_apb_w_to_gpio_if_apb_w</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="gpio" busRef="if_apb_w"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_to_apb_if_apb_w_to_apb_uart_if_apb_w</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_uart" busRef="if_apb_w"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_to_apb_if_apb_w_to_apb_timer_if_apb_w</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_timer" busRef="if_apb_w"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_to_apb_if_apb_w_to_apb_event_unit_if_apb_w</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="if_apb_w"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>ahb_to_apb_if_apb_w_to_rst_ctrl_if_apb_w</ipxact:name>
+			<ipxact:activeInterface componentRef="ahb_to_apb" busRef="if_apb_w"/>
+			<ipxact:activeInterface componentRef="rst_ctrl" busRef="if_apb_w"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>event_irq_out</ipxact:name>
+			<ipxact:activeInterface componentRef="apb_event_unit" busRef="irq_out"/>
+			<ipxact:activeInterface componentRef="u_irq_encoder" busRef="irq_in"/>
+		</ipxact:interconnection>
+		<ipxact:interconnection>
+			<ipxact:name>cpu_irq</ipxact:name>
+			<ipxact:activeInterface componentRef="u_irq_encoder" busRef="cpu_irq"/>
+			<ipxact:activeInterface componentRef="riscv_cpu" busRef="irq"/>
 		</ipxact:interconnection>
 	</ipxact:interconnections>
 	<ipxact:adHocConnections>
@@ -681,48 +759,6 @@
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
-			<ipxact:name>apb_decode_mst_paddr</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PADDR"/>
-				<ipxact:internalPortReference componentRef="apb_bus" portRef="MST_PADDR"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_paddr_gpio</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PADDR">
-					<ipxact:partSelect>
-						<ipxact:range>
-							<ipxact:left>15</ipxact:left>
-							<ipxact:right>0</ipxact:right>
-						</ipxact:range>
-					</ipxact:partSelect>
-				</ipxact:internalPortReference>
-				<ipxact:internalPortReference componentRef="gpio" portRef="PADDR"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_penable_gpio</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PENABLE"/>
-				<ipxact:internalPortReference componentRef="gpio" portRef="PENABLE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwrite_gpio</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWRITE"/>
-				<ipxact:internalPortReference componentRef="gpio" portRef="PWRITE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwdata_gpio</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWDATA"/>
-				<ipxact:internalPortReference componentRef="gpio" portRef="PWDATA"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_addr_1</ipxact:name>
 			<ipxact:tiedValue>32'h40010000</ipxact:tiedValue>
 			<ipxact:portReferences>
@@ -754,41 +790,6 @@
 						</ipxact:indices>
 					</ipxact:partSelect>
 				</ipxact:internalPortReference>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_paddr_apb_uart</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PADDR">
-					<ipxact:partSelect>
-						<ipxact:range>
-							<ipxact:left>15</ipxact:left>
-							<ipxact:right>0</ipxact:right>
-						</ipxact:range>
-					</ipxact:partSelect>
-				</ipxact:internalPortReference>
-				<ipxact:internalPortReference componentRef="apb_uart" portRef="PADDR"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_penable_apb_uart</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PENABLE"/>
-				<ipxact:internalPortReference componentRef="apb_uart" portRef="PENABLE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwrite_apb_uart</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWRITE"/>
-				<ipxact:internalPortReference componentRef="apb_uart" portRef="PWRITE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwdata_apb_uart</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWDATA"/>
-				<ipxact:internalPortReference componentRef="apb_uart" portRef="PWDATA"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
@@ -826,41 +827,6 @@
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
-			<ipxact:name>apb_paddr_apb_timer</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PADDR">
-					<ipxact:partSelect>
-						<ipxact:range>
-							<ipxact:left>15</ipxact:left>
-							<ipxact:right>0</ipxact:right>
-						</ipxact:range>
-					</ipxact:partSelect>
-				</ipxact:internalPortReference>
-				<ipxact:internalPortReference componentRef="apb_timer" portRef="PADDR"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_penable_apb_timer</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PENABLE"/>
-				<ipxact:internalPortReference componentRef="apb_timer" portRef="PENABLE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwrite_apb_timer</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWRITE"/>
-				<ipxact:internalPortReference componentRef="apb_timer" portRef="PWRITE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwdata_apb_timer</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWDATA"/>
-				<ipxact:internalPortReference componentRef="apb_timer" portRef="PWDATA"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_addr_3</ipxact:name>
 			<ipxact:tiedValue>32'h40030000</ipxact:tiedValue>
 			<ipxact:portReferences>
@@ -895,41 +861,6 @@
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
-			<ipxact:name>apb_paddr_apb_event_unit</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PADDR">
-					<ipxact:partSelect>
-						<ipxact:range>
-							<ipxact:left>15</ipxact:left>
-							<ipxact:right>0</ipxact:right>
-						</ipxact:range>
-					</ipxact:partSelect>
-				</ipxact:internalPortReference>
-				<ipxact:internalPortReference componentRef="apb_event_unit" portRef="PADDR"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_penable_apb_event_unit</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PENABLE"/>
-				<ipxact:internalPortReference componentRef="apb_event_unit" portRef="PENABLE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwrite_apb_event_unit</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWRITE"/>
-				<ipxact:internalPortReference componentRef="apb_event_unit" portRef="PWRITE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwdata_apb_event_unit</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWDATA"/>
-				<ipxact:internalPortReference componentRef="apb_event_unit" portRef="PWDATA"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
 			<ipxact:name>apb_slv_addr_4</ipxact:name>
 			<ipxact:tiedValue>32'h40040000</ipxact:tiedValue>
 			<ipxact:portReferences>
@@ -961,34 +892,6 @@
 						</ipxact:indices>
 					</ipxact:partSelect>
 				</ipxact:internalPortReference>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_paddr_rst_ctrl</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PADDR"/>
-				<ipxact:internalPortReference componentRef="rst_ctrl" portRef="PADDR"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_penable_rst_ctrl</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PENABLE"/>
-				<ipxact:internalPortReference componentRef="rst_ctrl" portRef="PENABLE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwrite_rst_ctrl</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWRITE"/>
-				<ipxact:internalPortReference componentRef="rst_ctrl" portRef="PWRITE"/>
-			</ipxact:portReferences>
-		</ipxact:adHocConnection>
-		<ipxact:adHocConnection>
-			<ipxact:name>apb_pwdata_rst_ctrl</ipxact:name>
-			<ipxact:portReferences>
-				<ipxact:internalPortReference componentRef="ahb_to_apb" portRef="PWDATA"/>
-				<ipxact:internalPortReference componentRef="rst_ctrl" portRef="PWDATA"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
 		<ipxact:adHocConnection>
@@ -1153,8 +1056,36 @@
 				<ipxact:internalPortReference componentRef="gpio" portRef="dft_cg_enable_i"/>
 			</ipxact:portReferences>
 		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apb_event_unit_irq_i_low</ipxact:name>
+			<ipxact:tiedValue>0</ipxact:tiedValue>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="apb_event_unit" portRef="irq_i">
+					<ipxact:partSelect>
+						<ipxact:range>
+							<ipxact:left>22</ipxact:left>
+							<ipxact:right>0</ipxact:right>
+						</ipxact:range>
+					</ipxact:partSelect>
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
+		<ipxact:adHocConnection>
+			<ipxact:name>apb_event_unit_irq_i_high</ipxact:name>
+			<ipxact:tiedValue>0</ipxact:tiedValue>
+			<ipxact:portReferences>
+				<ipxact:internalPortReference componentRef="apb_event_unit" portRef="irq_i">
+					<ipxact:partSelect>
+						<ipxact:range>
+							<ipxact:left>31</ipxact:left>
+							<ipxact:right>29</ipxact:right>
+						</ipxact:range>
+					</ipxact:partSelect>
+				</ipxact:internalPortReference>
+			</ipxact:portReferences>
+		</ipxact:adHocConnection>
 	</ipxact:adHocConnections>
-	<ipxact:description>riscv_soc design. Leaf clocks and resets use asicland:if_clock:ahb_bus:1.0 and asicland:if_reset:ahb_bus:1.0. The chip pins use wire_1ch and wire:hw. periph_clk has no active interface. i_rstgen_main.rst_ni is reset_n AND NOT i_dm_top.ndmreset_o. riscv_cpu.core_rstn is reset_n AND i_rstgen_main.rst_no. Those two resets are glue and are not interconnections. IRQ pack is {3'b0, timer_irq, gpio interrupt, uart event_o, 23'b0} into irq_i and event_i. CPU irq_i is the OR of irq_signals. irq_id is the highest set bit. dm_gnt equals dm_req and dm_rvalid is a flop in riscv_soc.sv. PPROT and PSTRB are not connected to APB slaves. Open ports: i_dmi_jtag.dmi_rst_no, tdo_oe_o, i_dm_top.dmactive_o, i_rstgen_main.init_no, riscv_cpu sec_lvl_o, irq_ack_o, irq_id_o, APU outputs, apb_event_unit.fetch_enable_o, clk_gate_core_o, gpio.gpio_in_sync, gpio_dir, gpio_padcfg.</ipxact:description>
+	<ipxact:description>riscv_soc design. Interconnection core_clk binds hier core_clk to CPU, debug, rstgen, AHB, SRAM, bridge, mux, event, and rst_ctrl clocks. Interconnection periph_clk binds hier periph_clk to gpio.clk, apb_uart.clk, and apb_timer.clk. Leaf clocks use single-clock absDefs on busDef asicland:if_clock:clock:1.0. The chip core_clk pin uses project absDef aignacio:riscv_soc:riscv_soc:core_clk. The chip periph_clk pin uses project absDef aignacio:riscv_soc:riscv_soc:peri_clk. Leaf resets use single-reset absDefs on busDef asicland:if_reset_hw:reset:1.0. The chip reset_n pin uses project absDef aignacio:riscv_soc:riscv_soc:reset_n. i_rstgen_main.rst_ni is reset_n AND NOT i_dm_top.ndmreset_o. riscv_cpu.core_rstn is reset_n AND i_rstgen_main.rst_no. Those two resets are glue and are not interconnections. Peripheral IRQs connect to apb_event_unit.if_irq (absDef aignacio:riscv_soc:apb_event_unit:if_irq on busDef asicland:if_irq:irq:1.0) via apb_uart.irq (irq_i[23]), gpio.irq (irq_i[24]), apb_timer.irq0 (irq_i[26:25]), and apb_timer.irq1 (irq_i[28:27]), with irq_i[22:0] and irq_i[31:29] tied to 0 by ad-hoc connections. event_i mirrors the same 32-bit IRQ pack in riscv_soc.sv and stays glue. CPU irq_i is the OR of irq_signals. irq_id is the highest set bit. dm_gnt equals dm_req and dm_rvalid is a flop in riscv_soc.sv. APB broadcast uses interconnection apb_if_apb_w (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_w) from ahb_to_apb to apb_bus.paddr and the five APB slaves. APB decode uses apb_mst_if_apb_r (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_r) and slvN_if_apb_r (absDef aignacio:riscv_soc:apb_bus:if_apb_r). PPROT and PSTRB are not connected to APB slaves. Open ports: i_dmi_jtag.dmi_rst_no, tdo_oe_o, i_dm_top.dmactive_o, i_rstgen_main.init_no, riscv_cpu sec_lvl_o, irq_ack_o, irq_id_o, APU outputs, apb_event_unit.fetch_enable_o, clk_gate_core_o, gpio.gpio_in_sync, gpio_dir, gpio_padcfg.</ipxact:description>
 	<ipxact:vendorExtensions>
 		<kactus2:version>3,12,11,0</kactus2:version>
 		<kactus2:columnLayout>
@@ -1166,180 +1097,96 @@
 		</kactus2:columnLayout>
 		<kactus2:routes>
 			<kactus2:route kactus2:connRef="core_clk" kactus2:offPage="true">
-				<kactus2:position x="740" y="170"/>
-				<kactus2:position x="420" y="1230"/>
+				<kactus2:position x="740" y="100"/>
+				<kactus2:position x="90" y="430"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="periph_clk" kactus2:offPage="true">
+				<kactus2:position x="740" y="140"/>
+				<kactus2:position x="90" y="390"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="reset_n" kactus2:offPage="true">
-				<kactus2:position x="140" y="1230"/>
-				<kactus2:position x="140" y="690"/>
+				<kactus2:position x="140" y="1170"/>
+				<kactus2:position x="90" y="350"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_m0" kactus2:offPage="true">
-				<kactus2:position x="740" y="190"/>
-				<kactus2:position x="740" y="430"/>
+				<kactus2:position x="740" y="180"/>
+				<kactus2:position x="740" y="470"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_m1" kactus2:offPage="true">
 				<kactus2:position x="460" y="130"/>
-				<kactus2:position x="460" y="430"/>
+				<kactus2:position x="460" y="470"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_m2" kactus2:offPage="true">
-				<kactus2:position x="140" y="990"/>
-				<kactus2:position x="740" y="460"/>
+				<kactus2:position x="140" y="930"/>
+				<kactus2:position x="740" y="500"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_s0" kactus2:offPage="true">
-				<kactus2:position x="460" y="460"/>
-				<kactus2:position x="420" y="600"/>
+				<kactus2:position x="460" y="500"/>
+				<kactus2:position x="420" y="540"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_s1" kactus2:offPage="true">
-				<kactus2:position x="740" y="490"/>
-				<kactus2:position x="420" y="870"/>
+				<kactus2:position x="740" y="530"/>
+				<kactus2:position x="420" y="810"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_s2" kactus2:offPage="true">
-				<kactus2:position x="460" y="490"/>
-				<kactus2:position x="420" y="480"/>
+				<kactus2:position x="460" y="530"/>
+				<kactus2:position x="420" y="420"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_s3" kactus2:offPage="true">
-				<kactus2:position x="740" y="520"/>
-				<kactus2:position x="1060" y="330"/>
+				<kactus2:position x="740" y="560"/>
+				<kactus2:position x="1060" y="130"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_s4" kactus2:offPage="true">
-				<kactus2:position x="460" y="520"/>
-				<kactus2:position x="420" y="360"/>
+				<kactus2:position x="460" y="560"/>
+				<kactus2:position x="420" y="300"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="ahb_s5" kactus2:offPage="true">
-				<kactus2:position x="740" y="550"/>
-				<kactus2:position x="420" y="220"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_decode_mst" kactus2:offPage="true">
-				<kactus2:position x="420" y="240"/>
-				<kactus2:position x="740" y="700"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_decode_slv" kactus2:offPage="true">
-				<kactus2:position x="460" y="700"/>
-				<kactus2:position x="1380" y="240"/>
+				<kactus2:position x="740" y="590"/>
+				<kactus2:position x="140" y="180"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="serial_rx" kactus2:offPage="true">
-				<kactus2:position x="1380" y="460"/>
+				<kactus2:position x="1380" y="330"/>
 				<kactus2:position x="90" y="310"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="serial_tx" kactus2:offPage="true">
-				<kactus2:position x="1100" y="410"/>
+				<kactus2:position x="1100" y="330"/>
 				<kactus2:position x="90" y="270"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="jtag_in" kactus2:offPage="true">
-				<kactus2:position x="420" y="1260"/>
+				<kactus2:position x="420" y="1200"/>
 				<kactus2:position x="90" y="230"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="jtag_tdo" kactus2:offPage="true">
-				<kactus2:position x="140" y="1260"/>
+				<kactus2:position x="140" y="1200"/>
 				<kactus2:position x="90" y="190"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="dmi" kactus2:offPage="true">
-				<kactus2:position x="420" y="1290"/>
-				<kactus2:position x="420" y="730"/>
+				<kactus2:position x="420" y="1230"/>
+				<kactus2:position x="420" y="670"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="sb" kactus2:offPage="true">
-				<kactus2:position x="140" y="720"/>
-				<kactus2:position x="420" y="990"/>
+				<kactus2:position x="140" y="660"/>
+				<kactus2:position x="420" y="930"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="sba" kactus2:offPage="true">
-				<kactus2:position x="140" y="870"/>
-				<kactus2:position x="420" y="750"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_paddr_gpio" kactus2:offPage="true">
-				<kactus2:position x="420" y="160"/>
-				<kactus2:position x="1380" y="200"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_penable_gpio" kactus2:offPage="true">
-				<kactus2:position x="420" y="140"/>
-				<kactus2:position x="1380" y="180"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwrite_gpio" kactus2:offPage="true">
-				<kactus2:position x="420" y="100"/>
-				<kactus2:position x="1380" y="140"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwdata_gpio" kactus2:offPage="true">
-				<kactus2:position x="420" y="120"/>
-				<kactus2:position x="1380" y="160"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_paddr_apb_uart" kactus2:offPage="true">
-				<kactus2:position x="420" y="160"/>
-				<kactus2:position x="1380" y="400"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_penable_apb_uart" kactus2:offPage="true">
-				<kactus2:position x="420" y="140"/>
-				<kactus2:position x="1380" y="380"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwrite_apb_uart" kactus2:offPage="true">
-				<kactus2:position x="420" y="100"/>
-				<kactus2:position x="1380" y="340"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwdata_apb_uart" kactus2:offPage="true">
-				<kactus2:position x="420" y="120"/>
-				<kactus2:position x="1380" y="360"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_paddr_apb_timer" kactus2:offPage="true">
-				<kactus2:position x="420" y="160"/>
-				<kactus2:position x="1060" y="150"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_penable_apb_timer" kactus2:offPage="true">
-				<kactus2:position x="420" y="140"/>
-				<kactus2:position x="1060" y="130"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwrite_apb_timer" kactus2:offPage="true">
-				<kactus2:position x="420" y="100"/>
-				<kactus2:position x="1060" y="90"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwdata_apb_timer" kactus2:offPage="true">
-				<kactus2:position x="420" y="120"/>
-				<kactus2:position x="1060" y="110"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_paddr_apb_event_unit" kactus2:offPage="true">
-				<kactus2:position x="420" y="160"/>
-				<kactus2:position x="1380" y="660"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_penable_apb_event_unit" kactus2:offPage="true">
-				<kactus2:position x="420" y="140"/>
-				<kactus2:position x="1380" y="640"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwrite_apb_event_unit" kactus2:offPage="true">
-				<kactus2:position x="420" y="100"/>
-				<kactus2:position x="1380" y="600"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwdata_apb_event_unit" kactus2:offPage="true">
-				<kactus2:position x="420" y="120"/>
-				<kactus2:position x="1380" y="620"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_paddr_rst_ctrl" kactus2:offPage="true">
-				<kactus2:position x="420" y="160"/>
-				<kactus2:position x="1060" y="500"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_penable_rst_ctrl" kactus2:offPage="true">
-				<kactus2:position x="420" y="140"/>
-				<kactus2:position x="1060" y="480"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwrite_rst_ctrl" kactus2:offPage="true">
-				<kactus2:position x="420" y="100"/>
-				<kactus2:position x="1060" y="440"/>
-			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_pwdata_rst_ctrl" kactus2:offPage="true">
-				<kactus2:position x="420" y="120"/>
-				<kactus2:position x="1060" y="460"/>
+				<kactus2:position x="140" y="810"/>
+				<kactus2:position x="420" y="690"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="fetch_enable" kactus2:offPage="true">
 				<kactus2:position x="90" y="150"/>
-				<kactus2:position x="1380" y="560"/>
+				<kactus2:position x="740" y="320"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="boot_addr" kactus2:offPage="true">
-				<kactus2:position x="1060" y="420"/>
-				<kactus2:position x="740" y="150"/>
+				<kactus2:position x="1060" y="220"/>
+				<kactus2:position x="740" y="280"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="debug_req" kactus2:offPage="true">
-				<kactus2:position x="420" y="690"/>
-				<kactus2:position x="740" y="110"/>
+				<kactus2:position x="420" y="630"/>
+				<kactus2:position x="740" y="300"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="core_busy" kactus2:offPage="true">
-				<kactus2:position x="740" y="130"/>
-				<kactus2:position x="1380" y="580"/>
+				<kactus2:position x="740" y="350"/>
+				<kactus2:position x="1060" y="360"/>
 			</kactus2:route>
 			<kactus2:route kactus2:connRef="gpio_out" kactus2:offPage="true">
 				<kactus2:position x="90" y="110"/>
@@ -1349,25 +1196,81 @@
 				<kactus2:position x="90" y="70"/>
 				<kactus2:position x="1380" y="120"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_decode_mst_paddr" kactus2:offPage="true">
+			<kactus2:route kactus2:connRef="apb_uart_irq_to_apb_event_unit_if_irq" kactus2:offPage="true">
+				<kactus2:position x="1380" y="360"/>
+				<kactus2:position x="1060" y="440"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="gpio_irq_to_apb_event_unit_if_irq" kactus2:offPage="true">
+				<kactus2:position x="1380" y="180"/>
+				<kactus2:position x="1060" y="440"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="apb_timer_irq0_to_apb_event_unit_if_irq" kactus2:offPage="true">
+				<kactus2:position x="1100" y="550"/>
+				<kactus2:position x="1060" y="440"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="apb_timer_irq1_to_apb_event_unit_if_irq" kactus2:offPage="true">
+				<kactus2:position x="1100" y="520"/>
+				<kactus2:position x="1060" y="440"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="apb_if_apb_w" kactus2:offPage="true">
+				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="460" y="740"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="apb_mst_if_apb_r" kactus2:offPage="true">
 				<kactus2:position x="420" y="160"/>
-				<kactus2:position x="740" y="660"/>
+				<kactus2:position x="740" y="740"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_bus_slv_to_rst_ctrl_decode" kactus2:offPage="true">
-				<kactus2:position x="460" y="700"/>
-				<kactus2:position x="1060" y="540"/>
+			<kactus2:route kactus2:connRef="apb_slv0_gpio_if_apb_r" kactus2:offPage="true">
+				<kactus2:position x="740" y="770"/>
+				<kactus2:position x="1100" y="130"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_bus_slv_to_apb_event_unit_decode" kactus2:offPage="true">
-				<kactus2:position x="460" y="700"/>
-				<kactus2:position x="1380" y="700"/>
+			<kactus2:route kactus2:connRef="apb_slv1_apb_uart_if_apb_r" kactus2:offPage="true">
+				<kactus2:position x="460" y="770"/>
+				<kactus2:position x="1100" y="300"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_bus_slv_to_apb_timer_decode" kactus2:offPage="true">
-				<kactus2:position x="460" y="700"/>
-				<kactus2:position x="1060" y="190"/>
+			<kactus2:route kactus2:connRef="apb_slv2_apb_timer_if_apb_r" kactus2:offPage="true">
+				<kactus2:position x="740" y="800"/>
+				<kactus2:position x="1100" y="480"/>
 			</kactus2:route>
-			<kactus2:route kactus2:connRef="apb_bus_slv_to_apb_uart_decode" kactus2:offPage="true">
-				<kactus2:position x="460" y="700"/>
-				<kactus2:position x="1380" y="440"/>
+			<kactus2:route kactus2:connRef="apb_slv3_apb_event_unit_if_apb_r" kactus2:offPage="true">
+				<kactus2:position x="460" y="800"/>
+				<kactus2:position x="780" y="380"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="apb_slv4_rst_ctrl_if_apb_r" kactus2:offPage="true">
+				<kactus2:position x="740" y="830"/>
+				<kactus2:position x="780" y="250"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_to_apb_if_apb_w_to_gpio_if_apb_w" kactus2:offPage="true">
+				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="1380" y="160"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_to_apb_if_apb_w_to_apb_uart_if_apb_w" kactus2:offPage="true">
+				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="1380" y="300"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_to_apb_if_apb_w_to_apb_timer_if_apb_w" kactus2:offPage="true">
+				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="1380" y="480"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_to_apb_if_apb_w_to_apb_event_unit_if_apb_w" kactus2:offPage="true">
+				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="1060" y="400"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="ahb_to_apb_if_apb_w_to_rst_ctrl_if_apb_w" kactus2:offPage="true">
+				<kactus2:position x="420" y="180"/>
+				<kactus2:position x="1060" y="260"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="periph_clk_mux_out" kactus2:offPage="true">
+				<kactus2:position x="1060" y="720"/>
+				<kactus2:position x="1100" y="450"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="event_irq_out" kactus2:offPage="true">
+				<kactus2:position x="1060" y="460"/>
+				<kactus2:position x="1060" y="580"/>
+			</kactus2:route>
+			<kactus2:route kactus2:connRef="cpu_irq" kactus2:offPage="true">
+				<kactus2:position x="780" y="580"/>
+				<kactus2:position x="740" y="220"/>
 			</kactus2:route>
 		</kactus2:routes>
 		<kactus2:adHocVisibilities>

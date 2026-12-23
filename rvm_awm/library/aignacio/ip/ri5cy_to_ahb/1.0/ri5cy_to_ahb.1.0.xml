@@ -7,15 +7,15 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk</ipxact:name>
-			<ipxact:description>clk_en or any enable logical is required on some abstractions and has no pin here, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>asicland:if_clock:cpu:hclk0. Maps the RTL clock pin to cpu_00_hclk.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="cpu" version="hclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hclk</ipxact:name>
+								<ipxact:name>cpu_00_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>clk</ipxact:name>
@@ -28,25 +28,19 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is not in the portMap.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
+			<ipxact:description>Active-low HW reset. asicland:if_reset_hw:cpu:cm3_sysresetn0. Maps rstn to cpu_00_cm3_sysresetn.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_reset_hw" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset_hw" name="cpu" version="cm3_sysresetn0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hresetn_hw</ipxact:name>
+								<ipxact:name>cpu_00_cm3_sysresetn</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>rstn</ipxact:name>
 							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hresetn_sw</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:logicalTieOff>1'h1</ipxact:logicalTieOff>
 						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
@@ -131,14 +125,14 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>ahb</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="aignacio" library="if_ahb" name="ahb3lite_rtl" version="intr_ahb"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite" version="a0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HADDR</ipxact:name>
+								<ipxact:name>ahb3lite_00_HADDR</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>haddr_o</ipxact:name>
@@ -146,7 +140,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HWDATA</ipxact:name>
+								<ipxact:name>ahb3lite_00_HWDATA</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hwdata_o</ipxact:name>
@@ -154,7 +148,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HRDATA</ipxact:name>
+								<ipxact:name>ahb3lite_00_HRDATA</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hrdata_i</ipxact:name>
@@ -162,7 +156,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HWRITE</ipxact:name>
+								<ipxact:name>ahb3lite_00_HWRITE</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hwrite_o</ipxact:name>
@@ -170,7 +164,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HSIZE</ipxact:name>
+								<ipxact:name>ahb3lite_00_HSIZE</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hsize_o</ipxact:name>
@@ -178,7 +172,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HBURST</ipxact:name>
+								<ipxact:name>ahb3lite_00_HBURST</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hburst_o</ipxact:name>
@@ -186,7 +180,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HPROT</ipxact:name>
+								<ipxact:name>ahb3lite_00_HPROT</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hprot_o</ipxact:name>
@@ -194,7 +188,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HTRANS</ipxact:name>
+								<ipxact:name>ahb3lite_00_HTRANS</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>htrans_o</ipxact:name>
@@ -202,7 +196,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HMASTLOCK</ipxact:name>
+								<ipxact:name>ahb3lite_00_HMASTLOCK</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hmastlock_o</ipxact:name>
@@ -210,7 +204,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HREADY</ipxact:name>
+								<ipxact:name>ahb3lite_00_HREADY</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hready_o</ipxact:name>
@@ -218,7 +212,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HREADYOUT</ipxact:name>
+								<ipxact:name>ahb3lite_00_HREADYOUT</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hreadyout_i</ipxact:name>
@@ -226,7 +220,7 @@
 						</ipxact:portMap>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HRESP</ipxact:name>
+								<ipxact:name>ahb3lite_00_HRESP</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hresp_i</ipxact:name>
@@ -240,14 +234,14 @@
 		<ipxact:busInterface>
 			<ipxact:name>hsel</ipxact:name>
 			<ipxact:description>HSEL is not on ahb. instr_hsel and data_hsel connect this master to filter_oor hsel_i.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb3lite" version="1.0"/>
+			<ipxact:busType vendor="asicland" library="if_ahb" name="ahb" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite_rtl" version="hsel"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_ahb" name="ahb3lite" version="HSEL0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>HSEL</ipxact:name>
+								<ipxact:name>ahb3lite_00_HSEL</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>hsel_o</ipxact:name>
@@ -563,7 +557,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>RI5CY memory slave to AHB master. Instances are debug_unit_ahb_master, instr_ahb, and data_ahb. ahb uses aignacio:if_ahb:ahb3lite_rtl:intr_ahb. hsel uses asicland:if_ahb:ahb3lite_rtl:hsel. Active-low rstn.</ipxact:description>
+	<ipxact:description>RI5CY memory slave to AHB master. Instances are debug_unit_ahb_master, instr_ahb, and data_ahb. ahb uses asicland:if_ahb:ahb3lite:a0. HSEL is omitted from the ahb portMap because hsel_o is mapped on hsel. hsel uses asicland:if_ahb:ahb3lite:HSEL0. Active-low rstn.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="AHB_ADDR_WIDTH" resolve="user" type="longint">
 			<ipxact:name>AHB_ADDR_WIDTH</ipxact:name>

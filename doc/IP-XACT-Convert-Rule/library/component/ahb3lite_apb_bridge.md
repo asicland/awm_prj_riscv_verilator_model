@@ -45,41 +45,37 @@ flat component. VLNV `aignacio:ip:ahb3lite_apb_bridge:1.0`. `chip` `riscv_soc` �
 
 ## IP-XACT 버스
 
-`clk`와 `rst`는 `HCLK`, `HRESETn`의 slave다. `clk_apb`와 `rst_apb`는 `PCLK`, `PRESETn`의 slave다. 둘 다 `ahb_bus` absDef를 쓴다. `ahb`는 AHB slave이고 abstraction은 `asicland:if_ahb:ahb3lite_rtl:all`이다. `HMASTLOCK`을 포함한다. 그 logical presence는 required다. `apb`는 `apb4_rtl` master다. 물리 포트 하나마다 logical은 `이름_0`부터 `이름_9`다. `PADDR_0`부터 `PADDR_9`는 `isPresent` 없이 항상 연다. 나머지 `이름_n`의 `isPresent`는 `IP_ID == n`이다. `n`은 0부터 9다. `decode`는 `asicland:if_apb:apb4_rtl:dec_r_0` master이고 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0`만 담는다. `IP_ID`를 쓰지 않는다. `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`, `PPROT`, `PSTRB`는 `apb`에만 둔다. memory map `mem`의 address block `window` range는 `'h100000`이다. `addressUnitBits`는 8이다.
+`clk`와 `rst`는 `HCLK`, `HRESETn`의 slave다. `clk_apb`와 `rst_apb`는 `PCLK`, `PRESETn`의 slave다. 둘 다 `ahb_bus` absDef를 쓴다. `ahb`는 AHB slave이고 abstraction은 `asicland:if_ahb:ahb3lite:a0`이다. logical은 `ahb3lite_00_*`다. `HMASTLOCK`을 포함한다. `apb`는 `asicland:if_apb:apb3:a0` master다. `PPROT`와 `PSTRB`는 portMap에 넣지 않는다. `if_apb_w`는 `aignacio:riscv_soc:ahb_to_apb:if_apb_w` master이고 `PWRITE`/`PWDATA`/`PENABLE`/`PADDR`를 매핑한다. `if_apb_r`는 `aignacio:riscv_soc:ahb_to_apb:if_apb_r` master이고 `PSEL`/`PRDATA`/`PREADY`/`PSLVERR`를 매핑한다. memory map `mem`의 address block `window` range는 `'h100000`이다. `addressUnitBits`는 8이다.
 
 | 물리 포트 | 버스 | logical |
 |---|---|---|
-| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `HCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:ahb_bus_hclk0` | `cpu_00_ahb_bus_hclk` |
 | `HRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:ahb_bus:1.0` | `ahb_bus_hclk` |
+| `PCLK` | `asicland:if_clock:clock:1.0` / `asicland:if_clock:cpu:apb_ss_hclk0` | `cpu_00_apb_ss_hclk` |
 | `PRESETn` | `asicland:if_reset:reset:1.0` / `asicland:if_reset:ahb_bus:1.0` | `ahb_bus_hresetn_hw` |
-| `HSEL` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSEL` |
-| `HADDR` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HADDR` |
-| `HWDATA` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWDATA` |
-| `HRDATA` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRDATA` |
-| `HWRITE` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HWRITE` |
-| `HSIZE` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HSIZE` |
-| `HBURST` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HBURST` |
-| `HPROT` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HPROT` |
-| `HTRANS` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HTRANS` |
-| `HMASTLOCK` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HMASTLOCK` |
-| `HREADYOUT` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADYOUT` |
-| `HREADY` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HREADY` |
-| `HRESP` | `asicland:if_ahb:ahb3lite:1.0` / `asicland:if_ahb:ahb3lite_rtl:all` | `HRESP` |
-| `PSEL` | `asicland:if_apb:apb4_rtl:all` | `PSEL_0`–`PSEL_9` |
-| `PENABLE` | `asicland:if_apb:apb4_rtl:all` | `PENABLE_0`–`PENABLE_9` |
-| `PPROT` | `asicland:if_apb:apb4_rtl:all` | `PPROT_0`–`PPROT_9` |
-| `PWRITE` | `asicland:if_apb:apb4_rtl:all` | `PWRITE_0`–`PWRITE_9` |
-| `PSTRB` | `asicland:if_apb:apb4_rtl:all` | `PSTRB_0`–`PSTRB_9` |
-| `PADDR` | `asicland:if_apb:apb4_rtl:all` | `PADDR_0`–`PADDR_9`. `isPresent` 없음 |
-| `PWDATA` | `asicland:if_apb:apb4_rtl:all` | `PWDATA_0`–`PWDATA_9` |
-| `PRDATA` | `asicland:if_apb:apb4_rtl:all` | `PRDATA_0`–`PRDATA_9` |
-| `PREADY` | `asicland:if_apb:apb4_rtl:all` | `PREADY_0`–`PREADY_9` |
-| `PSLVERR` | `asicland:if_apb:apb4_rtl:all` | `PSLVERR_0`–`PSLVERR_9` |
-| `PSEL` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PSEL_0` |
-| `PRDATA` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PRDATA_0` |
-| `PREADY` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PREADY_0` |
-| `PSLVERR` | `asicland:if_apb:apb4:1.0` / `asicland:if_apb:apb4_rtl:dec_r_0` | `PSLVERR_0` |
+| `HSEL` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSEL` |
+| `HADDR` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HADDR` |
+| `HWDATA` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWDATA` |
+| `HRDATA` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRDATA` |
+| `HWRITE` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HWRITE` |
+| `HSIZE` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HSIZE` |
+| `HBURST` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HBURST` |
+| `HPROT` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HPROT` |
+| `HTRANS` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HTRANS` |
+| `HMASTLOCK` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HMASTLOCK` |
+| `HREADYOUT` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADYOUT` |
+| `HREADY` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HREADY` |
+| `HRESP` | `asicland:if_ahb:ahb:1.0` / `asicland:if_ahb:ahb3lite:a0` | `ahb3lite_00_HRESP` |
+| `PSEL` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_r` (`if_apb_r`) | `apb3_00_PSEL` |
+| `PENABLE` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_w` (`if_apb_w`) | `apb3_00_PENABLE` |
+| `PWRITE` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_w` (`if_apb_w`) | `apb3_00_PWRITE` |
+| `PADDR` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_w` (`if_apb_w`) | `apb3_00_PADDR` |
+| `PWDATA` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_w` (`if_apb_w`) | `apb3_00_PWDATA` |
+| `PRDATA` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_r` (`if_apb_r`) | `apb3_00_PRDATA` |
+| `PREADY` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_r` (`if_apb_r`) | `apb3_00_PREADY` |
+| `PSLVERR` | `asicland:if_apb:apb:1.0` / `asicland:if_apb:apb3:a0` (`apb`) 및 `aignacio:riscv_soc:ahb_to_apb:if_apb_r` (`if_apb_r`) | `apb3_00_PSLVERR` |
+| `PPROT` | 없음. portMap에 넣지 않는다 | |
+| `PSTRB` | 없음. portMap에 넣지 않는다 | |
 
 `HRESETn`과 `PRESETn`은 active-low다. polarity는 각 리셋 인터페이스 description에 적는다. `ahb_bus_hresetn_sw`는 required이지만 핀이 없으므로 두 리셋 portMap 모두에서 뺀다. design의 `PADDR_SIZE`와 `PDATA_SIZE`는 32라 logical 폭과 같다.
 

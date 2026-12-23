@@ -1,18 +1,16 @@
 # `riscv_soc` design 연결
 
-design VLNV는 `aignacio:platform:riscv_soc.design:1.0`이다. designConfig VLNV는 `aignacio:platform:riscv_soc.designcfg:1.0`이고, designRef는 위 design이다. 모든 인스턴스 view는 `rtl`이다.
+design VLNV는 `aignacio:chip:riscv_soc.design:1.0`이다. designConfig VLNV는 `aignacio:chip:riscv_soc.designcfg:1.0`이고, designRef는 위 design이다. 모든 인스턴스 view는 `rtl`이다.
 
 인스턴스 이름과 component는 [05-component-catalog.md](05-component-catalog.md)와 같다. 인스턴스를 추가하거나 이름을 바꾸지 않는다.
 
 ## 클록
 
-버스는 `asicland:if_clock:clock:1.0`, abstraction은 `asicland:if_clock:wire_1ch:1.0`이다. logical `clk`를 연결한다.
+버스는 `asicland:if_clock:clock:1.0`이다. hier `core_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:core_clk`이고, hier `periph_clk`는 프로젝트 absDef `aignacio:riscv_soc:riscv_soc:peri_clk`다. leaf는 각자 단일 클럭 absDef다. 계층 required logical과 leaf logical이 이름으로 이어진다.
 
-기본 구성(`USE_SAME_CLOCK_CORE_PERIPH=1`)에서 내부 클록은 전부 hier `core_clk`다.
+interconnection `core_clk` 연결 대상: `riscv_cpu.clk`, `i_dmi_jtag.clk`, `i_dm_top.clk`, `i_rstgen_main.clk`, `debug_unit_ahb_master.clk`, `ahb_slave_debug_unit.clk`, `ahb_interconnect.clk`, `ahb_riscv_rom.clk`, `printf_verilator.clk`, `instr_ram.clk`, `data_ram.clk`, `ahb_to_apb`의 AHB 클록과 APB 클록, `apb_bus.clk`, `apb_event_unit.clk`, `rst_ctrl.clk`.
 
-연결 대상: `riscv_cpu.clk`, `i_dmi_jtag.clk`, `i_dm_top.clk`, `i_rstgen_main.clk`, `debug_unit_ahb_master.clk`, `ahb_slave_debug_unit.clk`, `ahb_interconnect.clk`, `ahb_riscv_rom.clk`, `printf_verilator.clk`, `instr_ram.clk`, `data_ram.clk`, `ahb_to_apb`의 AHB 클록과 APB 클록, `apb_bus.clk`, `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`, `apb_event_unit.clk`, `rst_ctrl.clk`.
-
-hier `periph_clk`에는 아무것도 연결하지 않는다. 포트는 component에 남겨 둔다.
+interconnection `periph_clk` 연결 대상: `gpio.clk`, `apb_uart.clk`, `apb_timer.clk`.
 
 ## 리셋
 
@@ -34,7 +32,7 @@ interconnect의 slave 인터페이스가 마스터 장치에 붙는다.
 |---|---|---|
 | `ahb_m0` | `riscv_cpu.ahb_instr` | `ahb_interconnect.mst0` |
 | `ahb_m1` | `riscv_cpu.ahb_data` | `ahb_interconnect.mst1` |
-| `ahb_m2` | `debug_unit_ahb_master.ahb` | `ahb_interconnect.mst2` |
+| `ahb_m2` | `debug_unit_ahb_master.ahb`, `debug_unit_ahb_master.hsel` | `ahb_interconnect.mst2` |
 | `ahb_s0` | `ahb_interconnect.slv0` | `ahb_riscv_rom.ahb` |
 | `ahb_s1` | `ahb_interconnect.slv1` | `ahb_slave_debug_unit.ahb` |
 | `ahb_s2` | `ahb_interconnect.slv2` | `printf_verilator.ahb` |
@@ -44,16 +42,21 @@ interconnect의 slave 인터페이스가 마스터 장치에 붙는다.
 
 `ahb_interconnect`의 `slv_addr_base[n]`, `slv_addr_mask[n]`, `mst_priority[n]`은 [03-soc-inventory.md](03-soc-inventory.md)의 숫자다. priority는 3개 모두 1이다.
 
-## APB 디코드
+## APB
+
+한 busInterface는 absDef 하나만 참조한다. broadcast는 `if_apb_w`, decode/응답은 `if_apb_r`다. mux `paddr`는 `asicland:if_apb:apb3:PADDR0`라 `if_apb_w`와 같은 interconnection에 붙고, 논리 이름 `apb3_00_PADDR`만 이어진다.
 
 | interconnection | 쪽 A | 쪽 B |
 |---|---|---|
-| `apb_decode_mst` | `ahb_to_apb.decode` | `apb_bus.mst`. absDef `asicland:if_apb:apb4_rtl:dec_r_0`. logical은 `PSEL_0`, `PRDATA_0`, `PREADY_0`, `PSLVERR_0` |
-| `apb_bus.slv` | `asicland:if_apb:apb4_rtl:dec_r` master 하나 | logical `0` `gpio.decode`, `1` `apb_uart.decode`, `2` `apb_timer.decode`, `3` `apb_event_unit.decode`, `4` `rst_ctrl.decode`. 각 번호는 `PSEL_n`, `PRDATA_n`, `PREADY_n`, `PSLVERR_n` |
+| `apb_if_apb_w` | `ahb_to_apb.if_apb_w` | `apb_bus.paddr`, `gpio.if_apb_w`, `apb_uart.if_apb_w`, `apb_timer.if_apb_w`, `apb_event_unit.if_apb_w`, `rst_ctrl.if_apb_w`. master absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_w`. mux는 `asicland:if_apb:apb3:PADDR0` |
+| `apb_mst_if_apb_r` | `ahb_to_apb.if_apb_r` | `apb_bus.if_apb_r`. absDef `aignacio:riscv_soc:ahb_to_apb:if_apb_r` |
+| `apb_slv0_gpio_if_apb_r` | `apb_bus.slv0_if_apb_r` | `gpio.if_apb_r`. absDef `aignacio:riscv_soc:apb_bus:if_apb_r` |
+| `apb_slv1_apb_uart_if_apb_r` | `apb_bus.slv1_if_apb_r` | `apb_uart.if_apb_r` |
+| `apb_slv2_apb_timer_if_apb_r` | `apb_bus.slv2_if_apb_r` | `apb_timer.if_apb_r` |
+| `apb_slv3_apb_event_unit_if_apb_r` | `apb_bus.slv3_if_apb_r` | `apb_event_unit.if_apb_r` |
+| `apb_slv4_rst_ctrl_if_apb_r` | `apb_bus.slv4_if_apb_r` | `rst_ctrl.if_apb_r` |
 
-`gpio`, `apb_uart`, `apb_timer`, `apb_event_unit`의 `PADDR`, `PENABLE`, `PWRITE`, `PWDATA`는 `ahb_to_apb`의 APB master에서 ad-hoc 연결한다. `PADDR`는 그 슬레이브에서 하위 16비트만 받는다. `rst_ctrl`의 그 네 신호는 포트별 버스다. interconnection은 `apb_paddr_rst_ctrl`, `apb_penable_rst_ctrl`, `apb_pwrite_rst_ctrl`, `apb_pwdata_rst_ctrl`이고 absDef는 `asicland:if_apb:apb4_rtl:paddr`, `penable`, `pwrite`, `pwdata`다. `rst_ctrl`의 `PADDR`에는 partSelect가 없다. RTL은 하위 16비트다. `PPROT`와 `PSTRB`는 슬레이브에 연결하지 않는다.
-
-`apb_bus.MST_PADDR`는 `ahb_to_apb.PADDR`에 ad-hoc `apb_decode_mst_paddr`다. `dec_r_0`와 `dec_r`에 `PADDR`는 없다. `apb_bus.slv_addr`와 `slv_mask`는 APB 표의 베이스와 `0xFFFF0000`이다.
+`PPROT`와 `PSTRB`는 슬레이브에 연결하지 않는다. `apb_bus.slv_addr`와 `slv_mask`는 APB 표의 베이스와 `0xFFFF0000`이다. gpio/uart/timer/event `PADDR` 물리 폭은 16이고 logical은 32다.
 
 ## 핀, IRQ, debug
 

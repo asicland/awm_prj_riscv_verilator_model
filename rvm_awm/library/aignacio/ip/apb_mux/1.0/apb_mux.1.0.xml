@@ -7,15 +7,15 @@
 	<ipxact:busInterfaces>
 		<ipxact:busInterface>
 			<ipxact:name>clk</ipxact:name>
-			<ipxact:description>clk_en or any enable logical is required on some abstractions and has no pin here, so it is not in the portMap.</ipxact:description>
+			<ipxact:description>asicland:if_clock:cpu:apb_ss_hclk0. Maps the RTL clock pin to cpu_00_apb_ss_hclk.</ipxact:description>
 			<ipxact:busType vendor="asicland" library="if_clock" name="clock" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_clock" name="cpu" version="apb_ss_hclk0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hclk</ipxact:name>
+								<ipxact:name>cpu_00_apb_ss_hclk</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PCLK</ipxact:name>
@@ -29,15 +29,15 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. asicland:if_reset:ahb_bus:hw. ahb_bus_hresetn_sw stays illegal and is not in the portMap.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
+			<ipxact:description>Active-low HW reset. asicland:if_reset_hw:cpu:apb_ss_hresetn0. Maps PRESETn to cpu_00_apb_ss_hresetn.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_reset_hw" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="hw"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset_hw" name="cpu" version="apb_ss_hresetn0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hresetn_hw</ipxact:name>
+								<ipxact:name>cpu_00_apb_ss_hresetn</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>PRESETn</ipxact:name>
@@ -50,44 +50,45 @@
 			</ipxact:slave>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>mst</ipxact:name>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
+			<ipxact:name>if_apb_r</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:ahb_to_apb:if_apb_r slave. Maps MST_PSEL, MST_PRDATA, MST_PREADY, and MST_PSLVERR.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_0"/>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="ahb_to_apb" version="if_apb_r"/>
 					<ipxact:portMaps>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSEL_0</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>MST_PSEL</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA_0</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>MST_PRDATA</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PREADY_0</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>MST_PREADY</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR_0</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>MST_PSLVERR</ipxact:name>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSEL</ipxact:name>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>MST_PSEL</ipxact:name>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PRDATA</ipxact:name>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>MST_PRDATA</ipxact:name>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PREADY</ipxact:name>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>MST_PREADY</ipxact:name>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSLVERR</ipxact:name>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>MST_PSLVERR</ipxact:name>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
@@ -95,433 +96,507 @@
 			</ipxact:slave>
 		</ipxact:busInterface>
 		<ipxact:busInterface>
-			<ipxact:name>slv</ipxact:name>
-			<ipxact:description>One asicland:if_apb:apb4_rtl:dec_r_0_4 master. Index 0 is gpio, 1 is apb_uart, 2 is apb_timer, 3 is apb_event_unit, 4 is rst_ctrl. PADDR is not on this absDef. Indices 5 through 9 stay illegal.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_apb" name="apb4" version="1.0"/>
+			<ipxact:name>paddr</ipxact:name>
+			<ipxact:description>absDef asicland:if_apb:apb3:PADDR0 slave. Maps apb3_00_PADDR to MST_PADDR.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb4_rtl" version="dec_r_0_4"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_apb" name="apb3" version="PADDR0"/>
 					<ipxact:portMaps>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSEL_0</ipxact:name>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PADDR</ipxact:name>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>MST_PADDR</ipxact:name>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:slave>
+			</ipxact:slave>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>slv0_if_apb_r</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:apb_bus:if_apb_r master for gpio. Maps SLV_*[0].</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="apb_bus" version="if_apb_r"/>
+					<ipxact:portMaps>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSEL</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSEL</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSEL</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>0</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA_0</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>0</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PRDATA</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>31</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PRDATA</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>31</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PRDATA</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>31</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>0</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PREADY_0</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>0</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PREADY</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PREADY</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PREADY</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>0</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR_0</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>0</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSLVERR</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSLVERR</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSLVERR</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>0</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSEL_1</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>0</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>slv1_if_apb_r</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:apb_bus:if_apb_r master for apb_uart. Maps SLV_*[1].</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="apb_bus" version="if_apb_r"/>
+					<ipxact:portMaps>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSEL</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSEL</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSEL</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>1</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA_1</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>1</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PRDATA</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>31</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PRDATA</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>31</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PRDATA</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>31</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>1</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PREADY_1</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>1</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PREADY</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PREADY</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PREADY</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>1</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR_1</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>1</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSLVERR</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSLVERR</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSLVERR</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>1</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSEL_2</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>1</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>slv2_if_apb_r</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:apb_bus:if_apb_r master for apb_timer. Maps SLV_*[2].</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="apb_bus" version="if_apb_r"/>
+					<ipxact:portMaps>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSEL</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSEL</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSEL</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>2</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA_2</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>2</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PRDATA</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>31</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PRDATA</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>31</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PRDATA</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>31</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>2</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PREADY_2</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>2</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PREADY</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PREADY</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PREADY</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>2</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR_2</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>2</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSLVERR</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSLVERR</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSLVERR</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>2</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSEL_3</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>2</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>slv3_if_apb_r</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:apb_bus:if_apb_r master for apb_event_unit. Maps SLV_*[3].</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="apb_bus" version="if_apb_r"/>
+					<ipxact:portMaps>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSEL</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSEL</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSEL</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>3</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA_3</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>3</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PRDATA</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>31</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PRDATA</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>31</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PRDATA</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>31</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>3</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PREADY_3</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>3</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PREADY</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PREADY</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PREADY</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>3</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR_3</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>3</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSLVERR</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSLVERR</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSLVERR</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>3</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSEL_4</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>3</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					</ipxact:portMaps>
+				</ipxact:abstractionType>
+			</ipxact:abstractionTypes>
+			<ipxact:master/>
+		</ipxact:busInterface>
+		<ipxact:busInterface>
+			<ipxact:name>slv4_if_apb_r</ipxact:name>
+			<ipxact:description>absDef aignacio:riscv_soc:apb_bus:if_apb_r master for rst_ctrl. Maps SLV_*[4].</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_apb" name="apb" version="1.0"/>
+			<ipxact:abstractionTypes>
+				<ipxact:abstractionType>
+					<ipxact:abstractionRef vendor="aignacio" library="riscv_soc" name="apb_bus" version="if_apb_r"/>
+					<ipxact:portMaps>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSEL</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSEL</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSEL</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>4</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PRDATA_4</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>4</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PRDATA</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>31</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PRDATA</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>31</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PRDATA</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>31</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>4</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PREADY_4</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>4</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PREADY</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PREADY</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PREADY</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>4</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>PSLVERR_4</ipxact:name>
+								<ipxact:indices>
+									<ipxact:index>4</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
+					<ipxact:portMap>
+						<ipxact:logicalPort>
+							<ipxact:name>apb3_00_PSLVERR</ipxact:name>
+							<ipxact:range>
+								<ipxact:left>0</ipxact:left>
+								<ipxact:right>0</ipxact:right>
+							</ipxact:range>
+						</ipxact:logicalPort>
+						<ipxact:physicalPort>
+							<ipxact:name>SLV_PSLVERR</ipxact:name>
+							<ipxact:partSelect>
 								<ipxact:range>
 									<ipxact:left>0</ipxact:left>
 									<ipxact:right>0</ipxact:right>
 								</ipxact:range>
-							</ipxact:logicalPort>
-							<ipxact:physicalPort>
-								<ipxact:name>SLV_PSLVERR</ipxact:name>
-								<ipxact:partSelect>
-									<ipxact:range>
-										<ipxact:left>0</ipxact:left>
-										<ipxact:right>0</ipxact:right>
-									</ipxact:range>
-									<ipxact:indices>
-										<ipxact:index>4</ipxact:index>
-									</ipxact:indices>
-								</ipxact:partSelect>
-							</ipxact:physicalPort>
-						</ipxact:portMap>
+								<ipxact:indices>
+									<ipxact:index>4</ipxact:index>
+								</ipxact:indices>
+							</ipxact:partSelect>
+						</ipxact:physicalPort>
+					</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>
 			</ipxact:abstractionTypes>
@@ -752,7 +827,7 @@
 			</ipxact:file>
 		</ipxact:fileSet>
 	</ipxact:fileSets>
-	<ipxact:description>APB decode mux. slv_addr and slv_mask are ad-hoc. Design SLAVES is 5. RTL default is 8. RTL PADDR_SIZE and PDATA_SIZE defaults are 8. This SoC uses 32. Active-low PRESETn.</ipxact:description>
+	<ipxact:description>APB decode mux. APB uses busDef asicland:if_apb:apb:1.0. Master-side decode uses if_apb_r (absDef aignacio:riscv_soc:ahb_to_apb:if_apb_r). MST_PADDR uses absDef asicland:if_apb:apb3:PADDR0. Slave-side decode uses slvN_if_apb_r (absDef aignacio:riscv_soc:apb_bus:if_apb_r). slv_addr and slv_mask are ad-hoc. Design SLAVES is 5. RTL default is 8. RTL PADDR_SIZE and PDATA_SIZE defaults are 8. This SoC uses 32. Active-low PRESETn.</ipxact:description>
 	<ipxact:parameters>
 		<ipxact:parameter parameterId="PADDR_SIZE" resolve="user" type="longint">
 			<ipxact:name>PADDR_SIZE</ipxact:name>
