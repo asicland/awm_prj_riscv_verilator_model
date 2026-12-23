@@ -2,7 +2,7 @@
 <Root>
     <Testcases>
         <Testcase>hello_world</Testcase>
-        <Plusarg></Plusarg>
+        <Plusarg>VERILAT=1</Plusarg>
     </Testcases>
     
     <Testcases>

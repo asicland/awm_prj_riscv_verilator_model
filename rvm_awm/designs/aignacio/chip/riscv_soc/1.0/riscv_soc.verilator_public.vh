@@ -2,14 +2,14 @@
   function [7:0] getbufferReq;
     /* verilator public */
     begin
-      getbufferReq = (ahb_m1_HWDATA);
+      getbufferReq = (ahb_m1_ahb3lite_00_HWDATA);
     end
   endfunction
 
   function printfbufferReq;
     /* verilator public */
     begin
-      printfbufferReq = ((ahb_m1_HADDR == 32'h1C00_0000) && ahb_m1_HWRITE);
+      printfbufferReq = ((ahb_m1_ahb3lite_00_HADDR == 32'h1C00_0000) && ahb_m1_ahb3lite_00_HWRITE);
     end
   endfunction
 
