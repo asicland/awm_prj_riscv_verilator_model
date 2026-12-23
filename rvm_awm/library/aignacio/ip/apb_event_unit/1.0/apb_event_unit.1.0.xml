@@ -28,25 +28,19 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low reset. Logical name stays reset_hw or ahb_bus_hresetn_hw. ahb_bus_hresetn_sw is required and has no pin, so it is tied to 1'h1.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
+			<ipxact:description>Active-low HW reset. asicland:if_reset_hw:sfr:presetn0. Maps HRESETn to sfr_00_presetn.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_reset_hw" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="ahb_bus" version="1.0"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset_hw" name="sfr" version="presetn0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hresetn_hw</ipxact:name>
+								<ipxact:name>sfr_00_presetn</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>HRESETn</ipxact:name>
 							</ipxact:physicalPort>
-						</ipxact:portMap>
-						<ipxact:portMap>
-							<ipxact:logicalPort>
-								<ipxact:name>ahb_bus_hresetn_sw</ipxact:name>
-							</ipxact:logicalPort>
-							<ipxact:logicalTieOff>1'h1</ipxact:logicalTieOff>
 						</ipxact:portMap>
 					</ipxact:portMaps>
 				</ipxact:abstractionType>

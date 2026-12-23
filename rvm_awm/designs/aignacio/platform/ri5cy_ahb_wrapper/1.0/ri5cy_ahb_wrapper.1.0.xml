@@ -28,15 +28,15 @@
 		</ipxact:busInterface>
 		<ipxact:busInterface>
 			<ipxact:name>rst</ipxact:name>
-			<ipxact:description>Active-low core_rstn. wire:hw has no reset_sw.</ipxact:description>
-			<ipxact:busType vendor="asicland" library="if_reset" name="reset" version="1.0"/>
+			<ipxact:description>Active-low HW reset. asicland:if_reset_hw:cpu:cm3_sysresetn0. Maps core_rstn to cpu_00_cm3_sysresetn.</ipxact:description>
+			<ipxact:busType vendor="asicland" library="if_reset_hw" name="reset" version="1.0"/>
 			<ipxact:abstractionTypes>
 				<ipxact:abstractionType>
-					<ipxact:abstractionRef vendor="asicland" library="if_reset" name="wire" version="hw"/>
+					<ipxact:abstractionRef vendor="asicland" library="if_reset_hw" name="cpu" version="cm3_sysresetn0"/>
 					<ipxact:portMaps>
 						<ipxact:portMap>
 							<ipxact:logicalPort>
-								<ipxact:name>reset_hw</ipxact:name>
+								<ipxact:name>cpu_00_cm3_sysresetn</ipxact:name>
 							</ipxact:logicalPort>
 							<ipxact:physicalPort>
 								<ipxact:name>core_rstn</ipxact:name>
